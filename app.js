@@ -11,7 +11,7 @@ const metadataSelectAllButtons = Array.from(document.querySelectorAll('.metadata
 const letterSpecificQuestions = document.querySelector('#letter-specific-questions');
 const letterQuestionGroups = Array.from(document.querySelectorAll('[data-letter-question]'));
 const dependentQuestionGroups = Array.from(document.querySelectorAll('[data-dependent-question]'));
-const additionalPodFields = document.querySelector('#additional-pod-fields');
+const additionalPodFieldContainers = Array.from(document.querySelectorAll('.additional-pod-fields'));
 const templateCache = {};
 const sampleXmlCache = {};
 let toastTimeoutId = null;
@@ -411,7 +411,7 @@ width:100%; text-shadow:1px 1px 1px #333; color:#fff; margin-top:1em;  font-weig
 		<xsl:attribute name="style">
 			<xsl:call-template name="listStyleCss" />
 		</xsl:attribute>
-			<td align="center"><xsl:value-of select="name"/>&#160;<xsl:value-of select="line1"/>&#160;<xsl:value-of select="line2"/>&#160;<xsl:value-of select="city"/>&#160;<xsl:value-of select="postal_code"/>&#160;<xsl:value-of select="country"/></td>
+			<xsl:if test="name != '' or line1 != '' or line2 != '' or city != '' or postal_code != '' or country != ''"><td align="center"><xsl:if test="name != ''"><xsl:value-of select="name"/></xsl:if><xsl:if test="name != '' and line1 != ''">&#160;</xsl:if><xsl:if test="line1 != ''"><xsl:value-of select="line1"/></xsl:if><xsl:if test="line1 != '' and line2 != ''">&#160;</xsl:if><xsl:if test="line2 != ''"><xsl:value-of select="line2"/></xsl:if><xsl:if test="line2 != '' and city != ''">&#160;</xsl:if><xsl:if test="city != ''"><xsl:value-of select="city"/></xsl:if><xsl:if test="city != '' and postal_code != ''">&#160;</xsl:if><xsl:if test="postal_code != ''"><xsl:value-of select="postal_code"/></xsl:if><xsl:if test="postal_code != '' and country != ''">&#160;</xsl:if><xsl:if test="country != ''"><xsl:value-of select="country"/></xsl:if></td></xsl:if>
 	</xsl:for-each>
 	</tr>
 	</table>
@@ -447,7 +447,7 @@ width:100%; text-shadow:1px 1px 1px #333; color:#fff; margin-top:1em;  font-weig
 		<xsl:attribute name="style">
 			<xsl:call-template name="listStyleCss" />
 		</xsl:attribute>
-			<tr><td><b><xsl:value-of select="notification_data/user_for_printing/name"/></b></td></tr>
+			<xsl:if test="notification_data/user_for_printing/name != ''"><tr><td><b><xsl:value-of select="notification_data/user_for_printing/name"/></b></td></tr></xsl:if>
 			<xsl:variable name="address1" select="notification_data/user_for_printing/address1"></xsl:variable>
 			<xsl:if test="$address1 != ''"><tr><td><xsl:value-of select="$address1"/></td></tr></xsl:if>
 			<xsl:variable name="address2" select="notification_data/user_for_printing/address2"></xsl:variable>
@@ -458,8 +458,8 @@ width:100%; text-shadow:1px 1px 1px #333; color:#fff; margin-top:1em;  font-weig
 			<xsl:if test="$address4 != ''"><tr><td><xsl:value-of select="$address4"/></td></tr></xsl:if>
 			<xsl:variable name="address5" select="notification_data/user_for_printing/address5"></xsl:variable>
 			<xsl:if test="$address5 != ''"><tr><td><xsl:value-of select="$address5"/></td></tr></xsl:if>
-			<tr><td><xsl:value-of select="notification_data/user_for_printing/city"/>&#160;<xsl:value-of select="notification_data/user_for_printing/postal_code"/></td></tr>
-			<tr><td><xsl:value-of select="notification_data/user_for_printing/state"/>&#160;<xsl:value-of select="notification_data/user_for_printing/country"/></td></tr>
+			<xsl:if test="notification_data/user_for_printing/city != '' or notification_data/user_for_printing/postal_code != ''"><tr><td><xsl:value-of select="notification_data/user_for_printing/city"/><xsl:if test="notification_data/user_for_printing/city != '' and notification_data/user_for_printing/postal_code != ''">&#160;</xsl:if><xsl:value-of select="notification_data/user_for_printing/postal_code"/></td></tr></xsl:if>
+			<xsl:if test="notification_data/user_for_printing/state != '' or notification_data/user_for_printing/country != ''"><tr><td><xsl:value-of select="notification_data/user_for_printing/state"/><xsl:if test="notification_data/user_for_printing/state != '' and notification_data/user_for_printing/country != ''">&#160;</xsl:if><xsl:value-of select="notification_data/user_for_printing/country"/></td></tr></xsl:if>
 		</table>
 		</xsl:when>
 		<xsl:when test="notification_data/receivers/receiver/user">
@@ -468,11 +468,11 @@ width:100%; text-shadow:1px 1px 1px #333; color:#fff; margin-top:1em;  font-weig
 		<xsl:attribute name="style">
 			<xsl:call-template name="listStyleCss" />
 		</xsl:attribute>
-			<tr><td><b><xsl:value-of select="last_name"/>&#160;<xsl:value-of select="first_name"/></b></td></tr>
-			<tr><td><xsl:value-of select="user_address_list/user_address/line1"/></td></tr>
-			<tr><td><xsl:value-of select="user_address_list/user_address/line2"/></td></tr>
-			<tr><td><xsl:value-of select="user_address_list/user_address/city"/>&#160;<xsl:value-of select="user_address_list/user_address/postal_code"/></td></tr>
-			<tr><td><xsl:value-of select="user_address_list/user_address/state_province"/>&#160;<xsl:value-of select="user_address_list/user_address/country"/></td></tr>
+			<xsl:if test="last_name != '' or first_name != ''"><tr><td><b><xsl:value-of select="last_name"/><xsl:if test="last_name != '' and first_name != ''">&#160;</xsl:if><xsl:value-of select="first_name"/></b></td></tr></xsl:if>
+			<xsl:if test="user_address_list/user_address/line1 != ''"><tr><td><xsl:value-of select="user_address_list/user_address/line1"/></td></tr></xsl:if>
+			<xsl:if test="user_address_list/user_address/line2 != ''"><tr><td><xsl:value-of select="user_address_list/user_address/line2"/></td></tr></xsl:if>
+			<xsl:if test="user_address_list/user_address/city != '' or user_address_list/user_address/postal_code != ''"><tr><td><xsl:value-of select="user_address_list/user_address/city"/><xsl:if test="user_address_list/user_address/city != '' and user_address_list/user_address/postal_code != ''">&#160;</xsl:if><xsl:value-of select="user_address_list/user_address/postal_code"/></td></tr></xsl:if>
+			<xsl:if test="user_address_list/user_address/state_province != '' or user_address_list/user_address/country != ''"><tr><td><xsl:value-of select="user_address_list/user_address/state_province"/><xsl:if test="user_address_list/user_address/state_province != '' and user_address_list/user_address/country != ''">&#160;</xsl:if><xsl:value-of select="user_address_list/user_address/country"/></td></tr></xsl:if>
 		</table>
 	</xsl:for-each>
 		</xsl:when>
@@ -486,12 +486,12 @@ width:100%; text-shadow:1px 1px 1px #333; color:#fff; margin-top:1em;  font-weig
 		<xsl:attribute name="style">
 			<xsl:call-template name="listStyleCss" />
 		</xsl:attribute>
-			<tr><td><xsl:value-of select="name"/></td></tr>
-			<tr><td><xsl:value-of select="address/line1"/></td></tr>
-			<tr><td><xsl:value-of select="address/line2"/></td></tr>
-			<tr><td><xsl:value-of select="address/city"/></td></tr>
-			<tr><td><xsl:value-of select="address/postal_code"/></td></tr>
-			<tr><td><xsl:value-of select="address/country"/></td></tr>
+			<xsl:if test="name != ''"><tr><td><xsl:value-of select="name"/></td></tr></xsl:if>
+			<xsl:if test="address/line1 != ''"><tr><td><xsl:value-of select="address/line1"/></td></tr></xsl:if>
+			<xsl:if test="address/line2 != ''"><tr><td><xsl:value-of select="address/line2"/></td></tr></xsl:if>
+			<xsl:if test="address/city != ''"><tr><td><xsl:value-of select="address/city"/></td></tr></xsl:if>
+			<xsl:if test="address/postal_code != ''"><tr><td><xsl:value-of select="address/postal_code"/></td></tr></xsl:if>
+			<xsl:if test="address/country != ''"><tr><td><xsl:value-of select="address/country"/></td></tr></xsl:if>
 		</table>
 	</xsl:for-each>
 		</td>
@@ -544,6 +544,10 @@ const previewSampleDefinitions = {
   'resource-sharing-return-slip': {
     label: 'Resource Sharing Return Slip',
     file: './letters/resource-sharing-return-slip-letter/sample-resource-sharing-return-slip.xml'
+  },
+  'resource-sharing-shipping-slip': {
+    label: 'Resource Sharing Shipping Slip',
+    file: './letters/resource-sharing-shipping-slip-letter/sample-resource-sharing-shipping-slip.xml'
   }
 };
 
@@ -551,7 +555,8 @@ const previewSamplesByLetter = {
   'pull-slip-letter': ['book', 'book-chapter', 'article'],
   'pick-from-shelf': ['resource-sharing', 'hold-shelf'],
   'borrowing-receive-slip': ['borrowing-receive-slip'],
-  'resource-sharing-return-slip-letter': ['resource-sharing-return-slip']
+  'resource-sharing-return-slip-letter': ['resource-sharing-return-slip'],
+  'resource-sharing-shipping-slip-letter': ['resource-sharing-shipping-slip']
 };
 
 const letterDefinitions = {
@@ -583,20 +588,27 @@ const letterDefinitions = {
     chunks: ['shell', 'real-template-file'],
     templateFile: './letters/resource-sharing-return-slip-letter/resource-sharing-return-slip-letter.xsl'
   },
-  'query-to-patron': {
+  'resource-sharing-shipping-slip-letter': {
     code: 'E',
+    shortName: 'Resource Sharing Shipping Slip Letter',
+    almaLetter: 'Resource Sharing Shipping Slip Letter',
+    chunks: ['shell', 'real-template-file'],
+    templateFile: './letters/resource-sharing-shipping-slip-letter/resource-sharing-shipping-slip-letter.xsl'
+  },
+  'query-to-patron': {
+    code: 'F',
     shortName: 'Query to Patron Letter',
     almaLetter: 'Query to Patron Letter',
     chunks: ['shell', 'letter-meta', 'library-header', 'request-fields', 'patron-message', 'staff-contact', 'closing']
   },
   'cancellation-letter': {
-    code: 'F',
+    code: 'G',
     shortName: 'Cancellation Letter',
     almaLetter: 'Ful Cancel Request Letter',
     chunks: ['shell', 'letter-meta', 'library-header', 'request-fields', 'cancellation-note', 'staff-contact', 'closing']
   },
   'hold-shelf-letter': {
-    code: 'G',
+    code: 'H',
     shortName: 'Hold Shelf Letter',
     almaLetter: 'On Hold Shelf Letter',
     chunks: ['shell', 'letter-meta', 'library-header', 'request-fields', 'hold-shelf', 'staff-contact', 'closing']
@@ -742,11 +754,24 @@ function getActiveMetadataOptions(selectedLetter) {
 }
 
 function getAdditionalPreventSpecificPodNames(selectedLetter) {
-  if (selectedLetter !== 'resource-sharing-return-slip-letter') {
+  const lettersWithPodPrevention = [
+    'resource-sharing-return-slip-letter',
+    'resource-sharing-shipping-slip-letter'
+  ];
+
+  if (!lettersWithPodPrevention.includes(selectedLetter)) {
     return [];
   }
 
   return Array.from(form.querySelectorAll('input[name="additionalPreventSpecificPodName"]'))
+    .filter((input) => {
+      const questionGroup = input.closest('[data-letter-question]');
+
+      return questionGroup
+        && questionAppliesToLetter(questionGroup, selectedLetter)
+        && !questionGroup.hidden
+        && questionGroup.style.display !== 'none';
+    })
     .map((input) => input.value.trim())
     .filter(Boolean);
 }
@@ -770,21 +795,21 @@ function readFormState() {
       preventSpecificPodName: getActiveFieldValue('preventSpecificPodName', selectedLetter).trim(),
       additionalPreventSpecificPodNames: getAdditionalPreventSpecificPodNames(selectedLetter),
       labelChoice: getActiveFieldValue('labelChoice', selectedLetter),
-    includeCreateDate: form.elements.includeCreateDate.value,
-    createDateFormat: form.elements.createDateFormat.value,
-    noteAreaType: form.elements.noteAreaType.value,
+    includeCreateDate: getActiveFieldValue('includeCreateDate', selectedLetter),
+    createDateFormat: getActiveFieldValue('createDateFormat', selectedLetter),
+    noteAreaType: getActiveFieldValue('noteAreaType', selectedLetter),
     includeCustomMessage: getActiveFieldValue('includeCustomMessage', selectedLetter),
-    customMessageText: form.elements.customMessageText?.value || '',
+    customMessageText: getActiveFieldValue('customMessageText', selectedLetter),
     digitalBarcodesAtBottom: getActiveFieldValue('digitalBarcodesAtBottom', selectedLetter),
     removeDigitalLogo: getActiveFieldValue('removeDigitalLogo', selectedLetter),
     includeAccessibilityStatement: getActiveFieldValue('includeAccessibilityStatement', selectedLetter),
     accessibilityStatementMode: getActiveFieldValue('accessibilityStatementMode', selectedLetter),
-    accessibilityContact: form.elements.accessibilityContact?.value || '',
-    accessibilityPhone: form.elements.accessibilityPhone?.value || '',
-    accessibilityEmail: form.elements.accessibilityEmail?.value || '',
-    accessibilityCustomStatementText: form.elements.accessibilityCustomStatementText?.value || '',
+    accessibilityContact: getActiveFieldValue('accessibilityContact', selectedLetter),
+    accessibilityPhone: getActiveFieldValue('accessibilityPhone', selectedLetter),
+    accessibilityEmail: getActiveFieldValue('accessibilityEmail', selectedLetter),
+    accessibilityCustomStatementText: getActiveFieldValue('accessibilityCustomStatementText', selectedLetter),
     includeCopyrightStatement: getActiveFieldValue('includeCopyrightStatement', selectedLetter),
-    copyrightStatementText: form.elements.copyrightStatementText?.value || DEFAULT_COPYRIGHT_STATEMENT,
+    copyrightStatementText: getActiveFieldValue('copyrightStatementText', selectedLetter) || DEFAULT_COPYRIGHT_STATEMENT,
     libraryGroup: getActiveFieldValue('libraryGroup', selectedLetter),
     metadataOptions: getActiveMetadataOptions(selectedLetter)
   };
@@ -958,10 +983,20 @@ function clearAllFieldErrors() {
   });
 }
 
+function getActiveAdditionalPodFields() {
+  const selectedLetter = form.elements.letterType.value;
+
+  return additionalPodFieldContainers.find((container) => (
+    questionAppliesToLetter(container, selectedLetter)
+    && !container.hidden
+    && container.style.display !== 'none'
+  )) || null;
+}
+
 function clearAdditionalPodFields() {
-  if (additionalPodFields) {
-    additionalPodFields.innerHTML = '';
-  }
+  additionalPodFieldContainers.forEach((container) => {
+    container.innerHTML = '';
+  });
 }
 
 function removeFollowingAdditionalPodEntries(entry) {
@@ -1015,6 +1050,8 @@ function createAdditionalPodEntry() {
 }
 
 function appendAdditionalPodEntry() {
+  const additionalPodFields = getActiveAdditionalPodFields();
+
   if (!additionalPodFields) {
     return;
   }
@@ -1188,20 +1225,22 @@ function syncDependentQuestionAccessibility(selectedLetter) {
     && (
       !hasLetter
       || selectedLetter !== 'pull-slip-letter'
-      || form.elements.includeAccessibilityStatement?.value !== 'yes'
-      || form.elements.accessibilityStatementMode?.value !== 'default'
+      || getActiveFieldValue('includeAccessibilityStatement', selectedLetter) !== 'yes'
+      || getActiveFieldValue('accessibilityStatementMode', selectedLetter) !== 'default'
     )
   ) {
     form.elements.accessibilityStatementPreview.value = '';
   }
 
-  if (form.elements.accessibilityContact) {
+  const accessibilityContactField = getActiveField('accessibilityContact', selectedLetter);
+
+  if (accessibilityContactField) {
     const requiresAccessibilityContact = hasLetter
       && selectedLetter === 'pull-slip-letter'
-      && form.elements.includeAccessibilityStatement?.value === 'yes'
-      && form.elements.accessibilityStatementMode?.value === 'default';
+      && getActiveFieldValue('includeAccessibilityStatement', selectedLetter) === 'yes'
+      && getActiveFieldValue('accessibilityStatementMode', selectedLetter) === 'default';
 
-    form.elements.accessibilityContact.required = requiresAccessibilityContact;
+    accessibilityContactField.required = requiresAccessibilityContact;
   }
 
   syncDependentQuestionAccessibility(selectedLetter);
@@ -1553,24 +1592,49 @@ function applyNoteAreaChoice(templateText, state) {
   }
 
   if (state.noteAreaType === 'checkboxes') {
+    const checkboxRows = state.letterType === 'borrowing-receive-slip'
+      ? [
+        '                      <tr>',
+        '                        <td><b><span style="font-size:18px;">&#9633;</span> Binding Issues</b></td>',
+        '                      </tr>',
+        '                      <tr>',
+        '                        <td><b><span style="font-size:18px;">&#9633;</span> Writing</b></td>',
+        '                      </tr>',
+        '                      <tr>',
+        '                        <td><b><span style="font-size:18px;">&#9633;</span> Cover/Spine Issues</b></td>',
+        '                      </tr>',
+        '                      <tr>',
+        '                        <td><b><span style="font-size:18px;">&#9633;</span> Liquid/Stained</b></td>',
+        '                      </tr>',
+        '                      <tr>',
+        '                        <td><b><span style="font-size:18px;">&#9633;</span> Missing CD/DVD</b></td>',
+        '                      </tr>',
+        '                      <tr>',
+        '                        <td><b><span style="font-size:18px;">&#9633;</span> Other</b></td>',
+        '                      </tr>'
+      ]
+      : [
+        '                      <tr>',
+        '                        <td><b><span style="font-size:18px;">&#9633;</span> Binding Issues</b></td>',
+        '                        <td><b><span style="font-size:18px;">&#9633;</span> Writing</b></td>',
+        '                      </tr>',
+        '                      <tr>',
+        '                        <td><b><span style="font-size:18px;">&#9633;</span> Cover/Spine Issues</b></td>',
+        '                        <td><b><span style="font-size:18px;">&#9633;</span> Liquid/Stained</b></td>',
+        '                      </tr>',
+        '                      <tr>',
+        '                        <td><b><span style="font-size:18px;">&#9633;</span> Missing CD/DVD</b></td>',
+        '                        <td><b><span style="font-size:18px;">&#9633;</span> Other</b></td>',
+        '                      </tr>'
+      ];
+
     const checkboxBlock = [
       '                    <!-- BEGIN OPTIONAL NOTE AREA -->',
       '                    <tr>',
       '                      <td><b><span style="text-decoration:underline;">Item Condition Report:</span></b></td>',
       '                    </tr>',
       '                    <table cellspacing="0" cellpadding="5" border="0" style="width:350px; max-width:350px; table-layout:fixed; border-collapse:collapse;">',
-      '                      <tr>',
-      '                        <td><b><span style="font-size:18px;">&#9633;</span> Binding Issues</b></td>',
-      '                        <td><b><span style="font-size:18px;">&#9633;</span> Writing</b></td>',
-      '                      </tr>',
-      '                      <tr>',
-      '                        <td><b><span style="font-size:18px;">&#9633;</span> Cover/Spine Issues</b></td>',
-      '                        <td><b><span style="font-size:18px;">&#9633;</span> Liquid/Stained</b></td>',
-      '                      </tr>',
-      '                      <tr>',
-      '                        <td><b><span style="font-size:18px;">&#9633;</span> Missing CD/DVD</b></td>',
-      '                        <td><b><span style="font-size:18px;">&#9633;</span> Other</b></td>',
-      '                      </tr>',
+      ...checkboxRows,
       '                    </table>',
       '                    <xsl:call-template name="spacer" />',
       '                    <!-- END OPTIONAL NOTE AREA -->'
@@ -1702,10 +1766,7 @@ function shouldUseDigitalSectionSplitLayout(state) {
 }
 
 function shouldUseBorrowingReceiveSplitLayout(state) {
-  const metadataCount = (state.metadataOptions || []).filter((option) => BORROWING_RECEIVE_SPLIT_ELIGIBLE_METADATA.has(option)).length;
-  return state.letterType === 'borrowing-receive-slip'
-    && state.receiveSlipFormat !== 'book-wrap'
-    && metadataCount > 5;
+  return false;
 }
 
 function extractSelectedPhysicalLabelBlock(templateText) {
@@ -1776,14 +1837,20 @@ function buildSplitSideNoteBlock(state) {
       '                          <table cellspacing="0" cellpadding="5" border="0" style="width:350px; min-width:350px; max-width:350px; table-layout:fixed; border-collapse:collapse;">',
       '                            <tr>',
       '                              <td><b><span style="font-size:18px;">&#9633;</span> Binding Issues</b></td>',
+      '                            </tr>',
+      '                            <tr>',
       '                              <td><b><span style="font-size:18px;">&#9633;</span> Writing</b></td>',
       '                            </tr>',
       '                            <tr>',
       '                              <td><b><span style="font-size:18px;">&#9633;</span> Cover/Spine Issues</b></td>',
+      '                            </tr>',
+      '                            <tr>',
       '                              <td><b><span style="font-size:18px;">&#9633;</span> Liquid/Stained</b></td>',
       '                            </tr>',
       '                            <tr>',
       '                              <td><b><span style="font-size:18px;">&#9633;</span> Missing CD/DVD</b></td>',
+      '                            </tr>',
+      '                            <tr>',
       '                              <td><b><span style="font-size:18px;">&#9633;</span> Other</b></td>',
       '                            </tr>',
       '                          </table>',
@@ -3080,13 +3147,13 @@ function buildReturnSlipShippingLabelBlock(state) {
     `								<td style="${returnCellStyle}">`,
     `									<div style="${sectionLabelStyle}">Return To</div>`,
     '									<br/>',
-    '									<div><b><xsl:value-of select="notification_data/library/name"/></b></div>',
+    '									<xsl:if test="notification_data/library/name !=\'\'"><div><b><xsl:value-of select="notification_data/library/name"/></b></div></xsl:if>',
     '									<xsl:if test="notification_data/library/address/line1 !=\'\'"><div><xsl:value-of select="notification_data/library/address/line1"/></div></xsl:if>',
     '									<xsl:if test="notification_data/library/address/line2 !=\'\'"><div><xsl:value-of select="notification_data/library/address/line2"/></div></xsl:if>',
     '									<xsl:if test="notification_data/library/address/line3 !=\'\'"><div><xsl:value-of select="notification_data/library/address/line3"/></div></xsl:if>',
     '									<xsl:if test="notification_data/library/address/line4 !=\'\'"><div><xsl:value-of select="notification_data/library/address/line4"/></div></xsl:if>',
     '									<xsl:if test="notification_data/library/address/line5 !=\'\'"><div><xsl:value-of select="notification_data/library/address/line5"/></div></xsl:if>',
-    '									<xsl:if test="notification_data/library/address/city !=\'\'"><div><xsl:value-of select="notification_data/library/address/city"/></div></xsl:if>',
+    '									<xsl:if test="notification_data/library/address/city !=\'\' or notification_data/library/address/state_province !=\'\' or notification_data/library/address/postal_code !=\'\'"><div><xsl:value-of select="notification_data/library/address/city"/><xsl:if test="notification_data/library/address/city !=\'\' and notification_data/library/address/state_province !=\'\'">, </xsl:if><xsl:value-of select="notification_data/library/address/state_province"/><xsl:if test="notification_data/library/address/state_province !=\'\' and notification_data/library/address/postal_code !=\'\'">&#160;</xsl:if><xsl:value-of select="notification_data/library/address/postal_code"/></div></xsl:if>',
     '									<xsl:if test="notification_data/library/address/country !=\'\'"><div><xsl:value-of select="notification_data/library/address/country"/></div></xsl:if>',
     '								</td>',
     '							</tr>',
@@ -3094,13 +3161,13 @@ function buildReturnSlipShippingLabelBlock(state) {
     `								<td style="${shipCellStyle}">`,
     `									<div style="${sectionLabelStyle}">Ship To</div>`,
     '									<br/>',
-    '									<div><b><xsl:value-of select="notification_data/partner_name"/></b></div>',
+    '									<xsl:if test="notification_data/partner_name !=\'\'"><div><b><xsl:value-of select="notification_data/partner_name"/></b></div></xsl:if>',
     '									<xsl:if test="notification_data/partner_address/line1 !=\'\'"><div><b><xsl:value-of select="notification_data/partner_address/line1"/></b></div></xsl:if>',
     '									<xsl:if test="notification_data/partner_address/line2 !=\'\'"><div><b><xsl:value-of select="notification_data/partner_address/line2"/></b></div></xsl:if>',
     '									<xsl:if test="notification_data/partner_address/line3 !=\'\'"><div><b><xsl:value-of select="notification_data/partner_address/line3"/></b></div></xsl:if>',
     '									<xsl:if test="notification_data/partner_address/line4 !=\'\'"><div><b><xsl:value-of select="notification_data/partner_address/line4"/></b></div></xsl:if>',
     '									<xsl:if test="notification_data/partner_address/line5 !=\'\'"><div><b><xsl:value-of select="notification_data/partner_address/line5"/></b></div></xsl:if>',
-    '									<xsl:if test="notification_data/partner_address/city !=\'\'"><div><b><xsl:value-of select="notification_data/partner_address/city"/></b></div></xsl:if>',
+    '									<xsl:if test="notification_data/partner_address/city !=\'\' or notification_data/partner_address/state_province !=\'\' or notification_data/partner_address/postal_code !=\'\'"><div><b><xsl:value-of select="notification_data/partner_address/city"/><xsl:if test="notification_data/partner_address/city !=\'\' and notification_data/partner_address/state_province !=\'\'">, </xsl:if><xsl:value-of select="notification_data/partner_address/state_province"/><xsl:if test="notification_data/partner_address/state_province !=\'\' and notification_data/partner_address/postal_code !=\'\'">&#160;</xsl:if><xsl:value-of select="notification_data/partner_address/postal_code"/></b></div></xsl:if>',
     '									<xsl:if test="notification_data/partner_address/country !=\'\'"><div><b><xsl:value-of select="notification_data/partner_address/country"/></b></div></xsl:if>',
     '								</td>',
     '							</tr>',
@@ -3228,7 +3295,8 @@ function normalizeXmlForParsing(text) {
 function buildPreviewSafeXsl(xslText, state) {
   const needsInlinePreviewIncludes = [
     'pick-from-shelf',
-    'resource-sharing-return-slip-letter'
+    'resource-sharing-return-slip-letter',
+    'resource-sharing-shipping-slip-letter'
   ].includes(state.letterType);
 
   if (!needsInlinePreviewIncludes) {
@@ -3515,6 +3583,12 @@ function getXmlValue(xmlDoc, selector) {
   return xmlDoc.querySelector(selector)?.textContent?.trim() || '';
 }
 
+function formatPreviewCityStatePostal(city, state, postalCode) {
+  const cityState = [city, state].filter(Boolean).join(', ');
+
+  return [cityState, postalCode].filter(Boolean).join(' ');
+}
+
 function formatPreviewCreateDate(dateText, format) {
   const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dateText || '');
 
@@ -3645,11 +3719,260 @@ function buildPickFromShelfFallbackPreview(xmlText, state) {
           <tr><td><b>Item Condition Report</b></td></tr>
         </table>
         <table cellspacing="0" cellpadding="5" border="1">
-          <tr><td><b>__Binding Issues</b></td><td><b>__Writing/Highlighting</b></td></tr>
-          <tr><td><b>__Cover/Spine Issues</b></td><td><b>__Liquid Damage/Stained</b></td></tr>
-          <tr><td><b>__Other (describe below)</b></td><td><b>__Missing CD/DVD</b></td></tr>
+          <tr><td><b>__Binding Issues</b></td></tr>
+          <tr><td><b>__Writing/Highlighting</b></td></tr>
+          <tr><td><b>__Cover/Spine Issues</b></td></tr>
+          <tr><td><b>__Liquid Damage/Stained</b></td></tr>
+          <tr><td><b>__Missing CD/DVD</b></td></tr>
+          <tr><td><b>__Other (describe below)</b></td></tr>
         </table>
         <h1><font color="red">Do Not Remove Strap</font></h1>
+      </div>
+    </div>
+  `;
+}
+
+function buildShippingSlipFallbackLabel(xmlDoc, state) {
+  const isFullPage = state.returnSlipPrintMethod === 'full-page-multiple';
+  const includeReferenceBlock = !state.omitReferenceBlock;
+  const alignsWithBookMetadata = state.alignWithBookMetadata;
+  const isCompactBookInfoLabel = state.compactForBookInformation;
+  const referenceStyle = isFullPage
+    ? 'width:6.4in; max-width:6.4in; margin:0 auto 0.12in auto; font-size:22px; line-height:1.1;'
+    : 'width:350px; max-width:350px; margin:0 0 6px 0; font-size:10px; line-height:1.15;';
+  const tableStyle = isFullPage
+    ? 'width:6.4in; max-width:6.4in; height:8.8in; table-layout:fixed; border-collapse:collapse; margin:0 auto; page-break-after:always; border:2px solid #000;'
+    : `width:350px; max-width:350px; table-layout:fixed; border-collapse:collapse;${alignsWithBookMetadata ? ' margin-left:20px;' : ''} border:2px solid #000;`;
+  const returnCellStyle = isFullPage
+    ? 'font-size:24px;width:6.4in; height:2.2in; padding:0.28in; line-height:1.12; border-bottom:2px solid #000; text-align:left;'
+    : `font-size:10px;width:350px; padding:${isCompactBookInfoLabel ? '7px 14px' : '12px 16px'}; line-height:1.15; border-bottom:2px solid #000; text-align:left;`;
+  const shipCellStyle = isFullPage
+    ? 'font-size:42px;width:6.4in; height:5.8in; padding:0.28in; line-height:1.05; text-align:center;'
+    : `font-size:${isCompactBookInfoLabel ? '22px' : '24px'};width:350px; height:${isCompactBookInfoLabel ? '170px' : '210px'}; padding:10px 18px; line-height:1.05; text-align:center;`;
+  const sectionLabelStyle = isFullPage
+    ? 'font-size:20px; font-weight:bold; text-transform:uppercase;'
+    : 'font-size:9px; font-weight:bold; text-transform:uppercase;';
+  const lendingAddress = [
+    getXmlValue(xmlDoc, 'notification_data > item > owning_library_details > name'),
+    getXmlValue(xmlDoc, 'notification_data > item > owning_library_details > address1'),
+    getXmlValue(xmlDoc, 'notification_data > item > owning_library_details > address2'),
+    getXmlValue(xmlDoc, 'notification_data > item > owning_library_details > address3'),
+    getXmlValue(xmlDoc, 'notification_data > item > owning_library_details > address4'),
+    getXmlValue(xmlDoc, 'notification_data > item > owning_library_details > address5'),
+    formatPreviewCityStatePostal(
+      getXmlValue(xmlDoc, 'notification_data > item > owning_library_details > city'),
+      getXmlValue(xmlDoc, 'notification_data > item > owning_library_details > state'),
+      getXmlValue(xmlDoc, 'notification_data > item > owning_library_details > postal_code')
+    ),
+    getXmlValue(xmlDoc, 'notification_data > item > owning_library_details > country')
+  ].filter(Boolean);
+  const partnerAddress = [
+    getXmlValue(xmlDoc, 'notification_data > partner_name'),
+    getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > address1'),
+    getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > address2'),
+    getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > address3'),
+    getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > address4'),
+    getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > address5'),
+    formatPreviewCityStatePostal(
+      getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > city'),
+      getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > state'),
+      getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > postal_code')
+    ),
+    getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > country')
+  ].filter(Boolean);
+  const title = getXmlValue(xmlDoc, 'notification_data > metadata > title') || getXmlValue(xmlDoc, 'notification_data > item > title');
+  const externalId = getXmlValue(xmlDoc, 'notification_data > incoming_request > external_request_id').replace(/^.*\/\//, '');
+
+  return `
+    ${includeReferenceBlock ? `<div style="${referenceStyle}">
+      <b>Title: </b>${escapeHtml(title)}
+      <br/>
+      <b>External Identifier: </b>${escapeHtml(externalId)}
+    </div>` : ''}
+    <table class="shippingLabel" cellspacing="0" cellpadding="0" border="0" style="${tableStyle}">
+      <tr>
+        <td style="${returnCellStyle}">
+          <div style="${sectionLabelStyle}">Return To</div>
+          <br/>
+          ${lendingAddress.map((line, index) => `<div>${index === 0 ? `<b>${escapeHtml(line)}</b>` : escapeHtml(line)}</div>`).join('')}
+        </td>
+      </tr>
+      <tr>
+        <td style="${shipCellStyle}">
+          <div style="${sectionLabelStyle}">Ship To</div>
+          <br/>
+          ${partnerAddress.map((line) => `<div><b>${escapeHtml(line)}</b></div>`).join('')}
+        </td>
+      </tr>
+    </table>
+  `;
+}
+
+function buildShippingSlipPreviewLogo(state) {
+  if (state.includeLogo === 'alma-logo') {
+    return `
+      <tr>
+        <td style="padding:12px 0;">
+          <div style="width:350px; max-width:350px; height:94px; border:1px solid #9fb0c3; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background:#f8fafc;">
+            <strong>Library Logo</strong>
+            <span style="font-size:12px; color:#405369; margin-top:6px;">Configured in Alma</span>
+          </div>
+        </td>
+      </tr>
+    `;
+  }
+
+  if (state.includeLogo === 'yes' && state.logoUrl) {
+    return `
+      <tr>
+        <td style="padding:12px 0;">
+          <div style="width:350px; max-width:350px; text-align:center;">
+            <img src="${escapeHtml(state.logoUrl)}" alt="Library Logo" style="display:block; margin:0 auto; max-height:100px; max-width:350px;" />
+          </div>
+        </td>
+      </tr>
+    `;
+  }
+
+  return '';
+}
+
+function buildShippingSlipFallbackMetadataRows(xmlDoc, state) {
+  const selectedMetadata = new Set(state.metadataOptions || []);
+  const metadataDefinitions = [
+    ['title', 'Title', 'notification_data > metadata > title'],
+    ['author', 'Author', 'notification_data > metadata > author'],
+    ['isbn', 'ISBN', 'notification_data > metadata > isbn'],
+    ['oclc-number', 'OCLC Number', 'notification_data > metadata > oclc_number'],
+    ['place-of-publication', 'Place of Publication', 'notification_data > metadata > place_of_publication'],
+    ['publication-date', 'Publication Date', 'notification_data > metadata > publication_date'],
+    ['publisher', 'Publisher', 'notification_data > metadata > publisher'],
+    ['volume', 'Volume', 'notification_data > metadata > volume'],
+    ['issue', 'Issue', 'notification_data > metadata > issue'],
+    ['note-to-partner', 'Note to Partner', 'notification_data > note_to_partner']
+  ];
+
+  return metadataDefinitions
+    .filter(([option]) => selectedMetadata.has(option))
+    .map(([, label, selector]) => [label, getXmlValue(xmlDoc, selector)])
+    .filter(([, value]) => value)
+    .map(([label, value]) => `<tr><td style="padding:2px 4px;"><strong> ${escapeHtml(label)}: </strong>${escapeHtml(value)}</td></tr>`)
+    .join('');
+}
+
+function buildShippingSlipFallbackPreview(xmlText, state = {}) {
+  const parser = new DOMParser();
+  const xmlDoc = parser.parseFromString(normalizeXmlForParsing(xmlText), 'application/xml');
+
+  if (xmlDoc.querySelector('parsererror')) {
+    return '';
+  }
+
+  if (state.returnSlipContentMode === 'shipping-label-only') {
+    return buildShippingSlipFallbackLabel(xmlDoc, state);
+  }
+
+  if (state.returnSlipContentMode === 'include-book-information') {
+    const partnerName = getXmlValue(xmlDoc, 'notification_data > partner_name');
+    const email = getXmlValue(xmlDoc, 'notification_data > email');
+    const groupQualifier = getXmlValue(xmlDoc, 'notification_data > group_qualifier');
+    const metadataRows = buildShippingSlipFallbackMetadataRows(xmlDoc, state);
+    const defaultLabelState = {
+      ...state,
+      returnSlipPrintMethod: 'default-size',
+      omitReferenceBlock: true,
+      alignWithBookMetadata: true,
+      compactForBookInformation: true
+    };
+
+    return `
+      <div class="messageArea">
+        <div class="messageBody">
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="width:350px; max-width:350px; margin-left:20px; border-collapse:collapse; font-size:16px; line-height:1.35;">
+            <tr><td><h1 style="font-size:2em; margin:0 0 24px 0;">Ship to Borrowing Library</h1></td></tr>
+            ${partnerName ? `<tr><td><strong>Ship To: </strong>${escapeHtml(partnerName)}</td></tr>` : ''}
+            ${email ? `<tr><td style="padding-top:8px;"><strong>Email: </strong>${escapeHtml(email)}</td></tr>` : ''}
+            ${buildShippingSlipPreviewLogo(state)}
+            ${groupQualifier ? `<tr><td style="padding:14px 0 10px 0; text-align:center;"><img src="cid:group_qualifier.png" alt="group_qualifier" style="display:block; margin:0 auto;"/></td></tr>` : ''}
+            ${metadataRows ? `<tr><td><br/><table role="presentation" cellspacing="0" cellpadding="0" border="0" style="width:350px; max-width:350px; border:2px solid #000; border-collapse:collapse; font-size:13px; line-height:1.15;">${metadataRows}</table></td></tr>` : ''}
+          </table>
+          <br/>
+          ${buildShippingSlipFallbackLabel(xmlDoc, defaultLabelState)}
+        </div>
+      </div>
+    `;
+  }
+
+  const shippingAddressParts = [
+    getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > address1'),
+    getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > address2'),
+    getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > address3'),
+    getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > address4'),
+    getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > address5'),
+    [
+      getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > city'),
+      getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > state'),
+      getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > postal_code')
+    ].filter(Boolean).join(' '),
+    getXmlValue(xmlDoc, 'notification_data > partner_shipping_info_list > partner_shipping_info > country')
+  ].filter(Boolean);
+  const item = {
+    title: getXmlValue(xmlDoc, 'notification_data > metadata > title') || getXmlValue(xmlDoc, 'notification_data > item > title'),
+    author: getXmlValue(xmlDoc, 'notification_data > metadata > author') || getXmlValue(xmlDoc, 'notification_data > item > author'),
+    volume: getXmlValue(xmlDoc, 'notification_data > metadata > volume'),
+    issue: getXmlValue(xmlDoc, 'notification_data > metadata > issue'),
+    library: getXmlValue(xmlDoc, 'notification_data > item > library_name'),
+    location: getXmlValue(xmlDoc, 'notification_data > item > location_name'),
+    callNumber: getXmlValue(xmlDoc, 'notification_data > item > call_number') || getXmlValue(xmlDoc, 'notification_data > item > row_call_number'),
+    barcode: getXmlValue(xmlDoc, 'notification_data > incoming_request > item_barcode')
+      || getXmlValue(xmlDoc, 'notification_data > item > optional_barcodes > string')
+  };
+  const currentDate = getXmlValue(xmlDoc, 'notification_data > general_data > current_date');
+  const letterName = getXmlValue(xmlDoc, 'notification_data > general_data > letter_name') || 'Resource Sharing Shipping Slip Letter';
+  const partnerName = getXmlValue(xmlDoc, 'notification_data > partner_name');
+  const email = getXmlValue(xmlDoc, 'notification_data > email');
+  const phone = getXmlValue(xmlDoc, 'notification_data > phone');
+  const externalId = getXmlValue(xmlDoc, 'notification_data > incoming_request > external_request_id');
+  const requestFormat = getXmlValue(xmlDoc, 'notification_data > incoming_request > format');
+  const requestNote = getXmlValue(xmlDoc, 'notification_data > incoming_request > note');
+  const requesterEmail = getXmlValue(xmlDoc, 'notification_data > incoming_request > requester_email');
+  const qualifier = getXmlValue(xmlDoc, 'notification_data > qualifier');
+  const groupQualifier = getXmlValue(xmlDoc, 'notification_data > group_qualifier');
+
+  return `
+    <div class="messageArea">
+      <table cellspacing="0" cellpadding="5" border="0" style="background-color:#e9e9e9; width:100%; height:30px;">
+        <tr>
+          <td><h1>${escapeHtml(letterName)}</h1></td>
+          <td align="right">${escapeHtml(currentDate)}</td>
+        </tr>
+      </table>
+      <div class="messageBody">
+        <table cellspacing="0" cellpadding="5" border="0">
+          ${partnerName ? `<tr><td><b>Supplied To: </b>${escapeHtml(partnerName)}</td></tr>` : ''}
+          ${shippingAddressParts.length ? `<tr><td><b>Shipping Address: </b></td></tr>${shippingAddressParts.map((line) => `<tr><td>${escapeHtml(line)}</td></tr>`).join('')}` : ''}
+          ${email ? `<tr><td><b>Email: </b>${escapeHtml(email)}</td></tr>` : ''}
+          ${phone ? `<tr><td><b>Phone: </b>${escapeHtml(phone)}</td></tr>` : ''}
+          ${externalId ? `<tr><td><b>External ID: </b>${escapeHtml(externalId.replace(/^.*\/\//, ''))}</td></tr>` : ''}
+          <tr><td><b>My ID: </b><img src="cid:externalId.png" alt="externalId" /></td></tr>
+          ${qualifier ? `<tr><td><b>Qualifier: </b><img src="cid:qualifier.png" alt="qualifier" /></td></tr>` : ''}
+          ${groupQualifier ? `<tr><td><b>Group Qualifier: </b><img src="cid:group_qualifier.png" alt="group_qualifier" /></td></tr>` : ''}
+          ${requestFormat ? `<tr><td><b>Format: </b>${escapeHtml(requestFormat)}</td></tr>` : ''}
+          ${requestNote ? `<tr><td><b>Request Note: </b>${escapeHtml(requestNote)}</td></tr>` : ''}
+          ${requesterEmail ? `<tr><td><b>Requester Email: </b>${escapeHtml(requesterEmail)}</td></tr>` : ''}
+          ${item.barcode ? `<tr><td><b>Item Barcode: </b><img src="cid:Barcode1.png" alt="Barcode1" /></td></tr>` : ''}
+          ${item.library ? `<tr><td><b>Library: </b>${escapeHtml(item.library)}</td></tr>` : ''}
+          ${item.location ? `<tr><td><b>Location: </b>${escapeHtml(item.location)}</td></tr>` : ''}
+          ${item.callNumber ? `<tr><td><b>Call Number: </b>${escapeHtml(item.callNumber)}</td></tr>` : ''}
+          <tr>
+            <td>
+              ${item.title ? `<b>Title: </b>${escapeHtml(item.title)}&#160;` : ''}
+              ${item.author ? `<b>Author: </b>${escapeHtml(item.author)}&#160;` : ''}
+              ${item.volume ? `<b>Volume: </b>${escapeHtml(item.volume)}&#160;` : ''}
+              ${item.issue ? `<b>Issue: </b>${escapeHtml(item.issue)}` : ''}
+            </td>
+          </tr>
+        </table>
       </div>
     </div>
   `;
@@ -3691,12 +4014,17 @@ function replacePreviewBarcodeImages(root) {
     const isAlmaLogo = src === ALMA_CONFIGURED_LOGO_SRC;
     const isInternalIdBarcode = src.includes('resource_sharing_request_id');
     const isBorrowingReceiveBarcode = src.includes('Barcode.png') || altText === 'Barcode';
+    const isShippingSlipBarcode = altText === 'Barcode1'
+      || altText === 'qualifier'
+      || src.includes('Barcode1')
+      || src.includes('qualifier');
     const isPreviewBarcode = altText === 'group_qualifier'
       || altText === 'externalId'
       || src.includes('group_qualifier')
       || src.includes('externalId')
       || src.includes('resource_sharing_request_id')
-      || isBorrowingReceiveBarcode;
+      || isBorrowingReceiveBarcode
+      || isShippingSlipBarcode;
 
     if (isAlmaLogo) {
       image.setAttribute('src', PREVIEW_ALMA_LOGO_SRC);
@@ -3904,6 +4232,14 @@ async function renderTransformedOutput(xslText, state) {
       }
     }
 
+    if (state.letterType === 'resource-sharing-shipping-slip-letter' && !renderedPreview.textContent.trim() && !renderedPreview.querySelector('*')) {
+      const fallbackMarkup = buildShippingSlipFallbackPreview(xmlText, state);
+
+      if (fallbackMarkup) {
+        renderedPreview.innerHTML = fallbackMarkup;
+      }
+    }
+
     cleanPreviewPlaceholderLabels(renderedPreview);
     replacePreviewBarcodeImages(renderedPreview);
     buildPaginatedPreview(renderedPreview, state);
@@ -3912,6 +4248,19 @@ async function renderTransformedOutput(xslText, state) {
     if (state.letterType === 'pick-from-shelf') {
       const xmlText = applyCurrentDateToPreviewXml(applyLibraryNameToPreviewXml(await getSampleXml(selectedPreviewSample), state));
       const fallbackMarkup = buildPickFromShelfFallbackPreview(xmlText, state);
+
+      if (fallbackMarkup) {
+        renderedPreview.innerHTML = fallbackMarkup;
+        cleanPreviewPlaceholderLabels(renderedPreview);
+        replacePreviewBarcodeImages(renderedPreview);
+        buildPaginatedPreview(renderedPreview, state);
+        return;
+      }
+    }
+
+    if (state.letterType === 'resource-sharing-shipping-slip-letter') {
+      const xmlText = applyCurrentDateToPreviewXml(applyLibraryNameToPreviewXml(await getSampleXml(selectedPreviewSample), state));
+      const fallbackMarkup = buildShippingSlipFallbackPreview(xmlText, state);
 
       if (fallbackMarkup) {
         renderedPreview.innerHTML = fallbackMarkup;
@@ -3944,15 +4293,17 @@ async function render() {
   }
 
   if (!hasValidAccessibilityContactInfo(state)) {
-    setFieldError(form.elements.accessibilityPhone, 'Phone or email is required');
-    setFieldError(form.elements.accessibilityEmail, 'Phone or email is required');
-    form.elements.accessibilityPhone?.focus();
+    const accessibilityPhoneField = getActiveField('accessibilityPhone', state.letterType);
+    const accessibilityEmailField = getActiveField('accessibilityEmail', state.letterType);
+    setFieldError(accessibilityPhoneField, 'Phone or email is required');
+    setFieldError(accessibilityEmailField, 'Phone or email is required');
+    accessibilityPhoneField?.focus();
     showToast('Phone or email is required', 'error');
     return;
   }
 
   if (!hasValidAccessibilityContactName(state)) {
-    announceFieldError(form.elements.accessibilityContact, 'Accessibility Contact is required');
+    announceFieldError(getActiveField('accessibilityContact', state.letterType), 'Accessibility Contact is required');
     return;
   }
 
@@ -4027,9 +4378,11 @@ form.elements.letterType.addEventListener('change', () => {
   resetFormForLetterChange(form.elements.letterType.value);
 });
 
-form.elements.includeCreateDate.addEventListener('change', () => {
-  syncQuestionsFromChange('includeCreateDate');
-  refreshGeneratedPreviewFromCurrentState();
+form.querySelectorAll('select[name="includeCreateDate"]').forEach((field) => {
+  field.addEventListener('change', () => {
+    syncQuestionsFromChange('includeCreateDate');
+    refreshGeneratedPreviewFromCurrentState();
+  });
 });
 
 form.elements.hasCustomHoldShelfLetter.addEventListener('change', () => {
@@ -4044,43 +4397,57 @@ form.querySelectorAll('select[name="includeLogo"]').forEach((field) => {
   });
 });
 
-form.elements.returnSlipContentMode?.addEventListener('change', () => {
-  syncQuestionsFromChange('returnSlipContentMode');
-  refreshGeneratedPreviewFromCurrentState();
+form.querySelectorAll('select[name="returnSlipContentMode"]').forEach((field) => {
+  field.addEventListener('change', () => {
+    syncQuestionsFromChange('returnSlipContentMode');
+    refreshGeneratedPreviewFromCurrentState();
+  });
 });
 
-form.elements.preventSpecificPods?.addEventListener('change', () => {
-  syncQuestionsFromChange('preventSpecificPods');
-  if (form.elements.preventSpecificPods.value !== 'yes') {
-    clearAdditionalPodFields();
-  } else if (form.elements.preventAdditionalPods?.value === 'yes') {
-    appendAdditionalPodEntry();
-  }
-  refreshGeneratedPreviewFromCurrentState();
+form.querySelectorAll('select[name="preventSpecificPods"]').forEach((field) => {
+  field.addEventListener('change', () => {
+    const selectedLetter = form.elements.letterType.value;
+    syncQuestionsFromChange('preventSpecificPods');
+    if (getActiveFieldValue('preventSpecificPods', selectedLetter) !== 'yes') {
+      clearAdditionalPodFields();
+    } else if (getActiveFieldValue('preventAdditionalPods', selectedLetter) === 'yes') {
+      appendAdditionalPodEntry();
+    }
+    refreshGeneratedPreviewFromCurrentState();
+  });
 });
 
-form.elements.preventAdditionalPods?.addEventListener('change', () => {
-  if (form.elements.preventAdditionalPods.value === 'yes') {
-    appendAdditionalPodEntry();
-  } else {
-    clearAdditionalPodFields();
-  }
-  refreshGeneratedPreviewFromCurrentState();
+form.querySelectorAll('select[name="preventAdditionalPods"]').forEach((field) => {
+  field.addEventListener('change', () => {
+    const selectedLetter = form.elements.letterType.value;
+    if (getActiveFieldValue('preventAdditionalPods', selectedLetter) === 'yes') {
+      appendAdditionalPodEntry();
+    } else {
+      clearAdditionalPodFields();
+    }
+    refreshGeneratedPreviewFromCurrentState();
+  });
 });
 
-form.elements.includeCopyrightStatement.addEventListener('change', () => {
-  syncQuestionsFromChange('includeCopyrightStatement');
-  refreshGeneratedPreviewFromCurrentState();
+form.querySelectorAll('select[name="includeCopyrightStatement"]').forEach((field) => {
+  field.addEventListener('change', () => {
+    syncQuestionsFromChange('includeCopyrightStatement');
+    refreshGeneratedPreviewFromCurrentState();
+  });
 });
 
-form.elements.includeAccessibilityStatement.addEventListener('change', () => {
-  syncQuestionsFromChange('includeAccessibilityStatement');
-  refreshGeneratedPreviewFromCurrentState();
+form.querySelectorAll('select[name="includeAccessibilityStatement"]').forEach((field) => {
+  field.addEventListener('change', () => {
+    syncQuestionsFromChange('includeAccessibilityStatement');
+    refreshGeneratedPreviewFromCurrentState();
+  });
 });
 
-form.elements.includeCustomMessage?.addEventListener('change', () => {
-  syncQuestionsFromChange('includeCustomMessage');
-  refreshGeneratedPreviewFromCurrentState();
+form.querySelectorAll('select[name="includeCustomMessage"]').forEach((field) => {
+  field.addEventListener('change', () => {
+    syncQuestionsFromChange('includeCustomMessage');
+    refreshGeneratedPreviewFromCurrentState();
+  });
 });
 
 form.elements.libraryGroup?.addEventListener('change', () => {
@@ -4089,9 +4456,11 @@ form.elements.libraryGroup?.addEventListener('change', () => {
   refreshGeneratedPreviewFromCurrentState();
 });
 
-form.elements.accessibilityStatementMode?.addEventListener('change', () => {
-  syncQuestionsFromChange('accessibilityStatementMode');
-  refreshGeneratedPreviewFromCurrentState();
+form.querySelectorAll('select[name="accessibilityStatementMode"]').forEach((field) => {
+  field.addEventListener('change', () => {
+    syncQuestionsFromChange('accessibilityStatementMode');
+    refreshGeneratedPreviewFromCurrentState();
+  });
 });
 
 generateAccessibilityStatementButton?.addEventListener('click', () => {

@@ -20,13 +20,13 @@
     <string>en</string>
   </languages>
   <organization_unit>
-    <name>Library Name</name>
+    <name>Olympus State University</name>
     <address>
-      <line1>Library Name</line1>
-      <line2>Address</line2>
-      <city>City</city>
-      <state_province>State</state_province>
-      <postal_code>Postal Code</postal_code>
+      <line1>12 Thunder Ave</line1>
+      <line2></line2>
+      <city>Mt. Olympus</city>
+      <state_province>BC</state_province>
+      <postal_code>3000</postal_code>
       <country_display>Yggdrasil</country_display>
     </address>
     <email>
@@ -46,7 +46,7 @@
         <call_number>PS3607.O5979 W58 2021</call_number>
         <item_policy>Book</item_policy>
         <library_code>MCUA</library_code>
-        <library_name>Library Name</library_name>
+        <library_name>Olympus State University</library_name>
         <location_code>MAIN</location_code>
         <location_name>900th Floor</location_name>
         <material_type>BOOK</material_type>
@@ -65,14 +65,14 @@
       <string>00000000000002</string>
     </optional_barcodes>
     <owning_library_details>
-      <address1>Library Name</address1>
-      <address2>Address</address2>
-      <city>City</city>
-      <country>USA</country>
-      <name>Library Name</name>
+      <address1>12 Thunder Ave</address1>
+      <address2></address2>
+      <city>Mt. Olympus</city>
+      <country>Greece</country>
+      <name>Olympus State University</name>
       <phone>(999) 999-9999</phone>
-      <postal_code>Postal Code</postal_code>
-      <state>State</state>
+      <postal_code>3000</postal_code>
+      <state>BC</state>
     </owning_library_details>
     <publication_date>2021</publication_date>
     <publication_place>New York :</publication_place>

@@ -43,27 +43,27 @@
   <letter_texts />
   <loans_by_library />
   <metadata>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;dc:record xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;&lt;dc:lcc_number&gt;  2016025659&lt;/dc:lcc_number&gt;&lt;dc:rlterms_placeOfPublication&gt;New York :&lt;/dc:rlterms_placeOfPublication&gt;&lt;dc:rlterms_edition&gt;Second edition.&lt;/dc:rlterms_edition&gt;&lt;dc:title&gt;The Witch&apos;s Heart&lt;/dc:title&gt;&lt;dc:oclc_number&gt;(OCoLC)952195819&lt;/dc:oclc_number&gt;&lt;dc:source&gt;Alma&lt;/dc:source&gt;&lt;dc:identifier_isbn&gt;9780190200787&lt;/dc:identifier_isbn&gt;&lt;dc:date&gt;2021&lt;/dc:date&gt;&lt;dc:creator&gt;Gornichec, Genevieve&lt;/dc:creator&gt;&lt;dc:publisher&gt;Oxford University Press,&lt;/dc:publisher&gt;&lt;dc:rlterms_callNumberType&gt;0&lt;/dc:rlterms_callNumberType&gt;&lt;/dc:record&gt;</metadata>
+&lt;dc:record xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;&lt;dc:lcc_number&gt;  2016025659&lt;/dc:lcc_number&gt;&lt;dc:rlterms_placeOfPublication&gt;New York :&lt;/dc:rlterms_placeOfPublication&gt;&lt;dc:rlterms_edition&gt;Second edition.&lt;/dc:rlterms_edition&gt;&lt;dc:title&gt;The Witch's Heart&lt;/dc:title&gt;&lt;dc:oclc_number&gt;(OCoLC)952195819&lt;/dc:oclc_number&gt;&lt;dc:source&gt;Alma&lt;/dc:source&gt;&lt;dc:identifier_isbn&gt;9780190200787&lt;/dc:identifier_isbn&gt;&lt;dc:date&gt;2021&lt;/dc:date&gt;&lt;dc:creator&gt;Gornichec, Genevieve&lt;/dc:creator&gt;&lt;dc:publisher&gt;Oxford University Press,&lt;/dc:publisher&gt;&lt;dc:rlterms_callNumberType&gt;0&lt;/dc:rlterms_callNumberType&gt;&lt;/dc:record&gt;</metadata>
   <normalize_sum_strategy />
   <operator_user_name>00000001</operator_user_name>
   <organization_unit>
     <address>
-      <city>City</city>
-      <country>USA</country>
+      <city>Mt. Olympus</city>
+      <country>Greece</country>
       <country_display>Yggdrasil</country_display>
-      <line1>Library Name</line1>
-      <line2>Address</line2>
-      <line3 />
-      <postal_code>Postal Code</postal_code>
-      <state_province>State</state_province>
+      <line1>12 Thunder Ave</line1>
+      <line2></line2>
+      <line3></line3>
+      <postal_code>3000</postal_code>
+      <state_province>BC</state_province>
     </address>
     <code>MCUA</code>
-    <description>Library Name</description>
+    <description>Olympus State University</description>
     <email>
       <email>Email@youremail.edu</email>
       <preferred>true</preferred>
     </email>
-    <name>Library Name</name>
+    <name>Olympus State University</name>
     <phone>
       <phone>(999) 999-9999</phone>
       <preferred>true</preferred>
@@ -96,7 +96,7 @@
         <call_number>PS3607.O5979 W58 2021</call_number>
         <item_id>00000000000004</item_id>
         <library_code>MCUA</library_code>
-        <library_name>Library Name</library_name>
+        <library_name>Olympus State University</library_name>
         <location_code>MAIN</location_code>
         <location_name>900th Floor</location_name>
         <material_type>BOOK</material_type>
@@ -115,7 +115,7 @@
     <issue_level_description />
     <item_pid>00000000000000001</item_pid>
     <library_code>MCUA</library_code>
-    <library_name>Library Name</library_name>
+    <library_name>Olympus State University</library_name>
     <location_code>MAIN</location_code>
     <location_name>900th Floor</location_name>
     <material_type>BOOK</material_type>
@@ -123,13 +123,13 @@
       <string>00000000000002</string>
     </optional_barcodes>
     <owning_library_details>
-      <address1>Library Name</address1>
-      <address2>Address</address2>
-      <address3 />
-      <address4 />
-      <address5 />
-      <city>City</city>
-      <country>USA</country>
+      <address1>12 Thunder Ave</address1>
+      <address2></address2>
+      <address3></address3>
+      <address4></address4>
+      <address5></address5>
+      <city>Mt. Olympus</city>
+      <country>Greece</country>
       <country_display>Yggdrasil</country_display>
       <email>Email@youremail.edu</email>
       <identifiers>
@@ -138,14 +138,14 @@
           <value>00000001</value>
         </code_value>
       </identifiers>
-      <name>Library Name</name>
+      <name>Olympus State University</name>
       <phone>(999) 999-9999</phone>
-      <postal_code>Postal Code</postal_code>
+      <postal_code>3000</postal_code>
       <preferred_language>English</preferred_language>
-      <state>State</state>
+      <state>BC</state>
     </owning_library_details>
     <owning_library_id>00000000000002</owning_library_id>
-    <owning_library_name>Library Name</owning_library_name>
+    <owning_library_name>Olympus State University</owning_library_name>
     <publication_date>2021</publication_date>
     <publication_place>New York :</publication_place>
     <publisher>Oxford University Press,</publisher>

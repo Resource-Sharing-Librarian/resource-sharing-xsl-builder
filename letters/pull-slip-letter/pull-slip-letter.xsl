@@ -1,5 +1,4 @@
-
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
 
   <!-- ===== BEGIN: GENERAL SYSTEM CODE ===== -->
@@ -702,7 +701,7 @@
                     <xsl:call-template name="spacer" />
                     <!-- END OPTIONAL NOTE AREA -->
                     <!-- ==========================================================
-                         SECTION 10B — SHIPPING LABEL
+                         SECTION 10B â€” SHIPPING LABEL
                          NOTE: Addresses MUST remain full; do not truncate.
                          ========================================================== -->
                     <table class="shippingLabel" cellspacing="0" cellpadding="0" border="1">
@@ -729,21 +728,13 @@
                           <font size="2">Return To: </font>
                           <br />
 
-                          <!-- FULL ADDRESS — NEVER TRUNCATE -->
-                          <center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address1" /></b></center>
-                          <center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address2" /></b></center>
-                          <center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address3" /></b></center>
-                          <center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address4" /></b></center>
-                          <center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address5" /></b></center>
-                          <center>
-                            <b>
-                              <xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/city" />
-                              <xsl:text>, </xsl:text>
-                              <xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/state" />
-                              <xsl:text> </xsl:text>
-                              <xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/postal_code" />
-                            </b>
-                          </center>
+                          <!-- FULL ADDRESS â€” NEVER TRUNCATE -->
+                          <xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/address1 != ''"><center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address1" /></b></center></xsl:if>
+                          <xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/address2 != ''"><center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address2" /></b></center></xsl:if>
+                          <xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/address3 != ''"><center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address3" /></b></center></xsl:if>
+                          <xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/address4 != ''"><center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address4" /></b></center></xsl:if>
+                          <xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/address5 != ''"><center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address5" /></b></center></xsl:if>
+                          <xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/city != '' or notification_data/items/physical_item_display_for_printing/owning_library_details/state != '' or notification_data/items/physical_item_display_for_printing/owning_library_details/postal_code != ''"><center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/city" /><xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/city != '' and notification_data/items/physical_item_display_for_printing/owning_library_details/state != ''">, </xsl:if><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/state" /><xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/state != '' and notification_data/items/physical_item_display_for_printing/owning_library_details/postal_code != ''">&#160;</xsl:if><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/postal_code" /></b></center></xsl:if>
 
                           <br />
                         </td>
@@ -761,34 +752,26 @@
                                   <xsl:call-template name="listStyleCss" />
                                 </xsl:attribute>
 
-                                <!-- FULL ADDRESS — NEVER TRUNCATE -->
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line1" /></b></center></td></tr>
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line2" /></b></center></td></tr>
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line3" /></b></center></td></tr>
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line4" /></b></center></td></tr>
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line5" /></b></center></td></tr>
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/postal_code" /></b></center></td></tr>
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/country_display" /></b></center></td></tr>
+                                <!-- FULL ADDRESS â€” NEVER TRUNCATE -->
+                                <xsl:if test="notification_data/borrowing_library_address/line1 != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line1" /></b></center></td></tr></xsl:if>
+                                <xsl:if test="notification_data/borrowing_library_address/line2 != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line2" /></b></center></td></tr></xsl:if>
+                                <xsl:if test="notification_data/borrowing_library_address/line3 != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line3" /></b></center></td></tr></xsl:if>
+                                <xsl:if test="notification_data/borrowing_library_address/line4 != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line4" /></b></center></td></tr></xsl:if>
+                                <xsl:if test="notification_data/borrowing_library_address/line5 != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line5" /></b></center></td></tr></xsl:if>
+                                <xsl:if test="notification_data/borrowing_library_address/city != '' or notification_data/borrowing_library_address/state_province != '' or notification_data/borrowing_library_address/postal_code != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/city" /><xsl:if test="notification_data/borrowing_library_address/city != '' and notification_data/borrowing_library_address/state_province != ''">, </xsl:if><xsl:value-of select="notification_data/borrowing_library_address/state_province" /><xsl:if test="notification_data/borrowing_library_address/state_province != '' and notification_data/borrowing_library_address/postal_code != ''">&#160;</xsl:if><xsl:value-of select="notification_data/borrowing_library_address/postal_code" /></b></center></td></tr></xsl:if>
+                                <xsl:if test="notification_data/borrowing_library_address/country_display != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/country_display" /></b></center></td></tr></xsl:if>
                               </table>
                             </xsl:when>
 
                             <xsl:otherwise>
-                              <!-- FULL ADDRESS — NEVER TRUNCATE -->
-                              <center><b><xsl:value-of select="notification_data/partner_name" /></b></center>
-                              <center><b><xsl:value-of select="notification_data/borrowing_library_address/line1" /></b></center>
-                              <center><b><xsl:value-of select="notification_data/borrowing_library_address/line2" /></b></center>
-                              <center><b><xsl:value-of select="notification_data/borrowing_library_address/line3" /></b></center>
-                              <center><b><xsl:value-of select="notification_data/borrowing_library_address/line4" /></b></center>
-                              <center><b><xsl:value-of select="notification_data/borrowing_library_address/line5" /></b></center>
-                              <center>
-                                <b>
-                                  <xsl:value-of select="notification_data/borrowing_library_address/city" />
-                                  <xsl:text>, </xsl:text>
-                                  <xsl:value-of select="notification_data/borrowing_library_address/state_province" />
-                                  <xsl:text> </xsl:text>
-                                  <xsl:value-of select="notification_data/borrowing_library_address/postal_code" />
-                                </b>
-                              </center>
+                              <!-- FULL ADDRESS â€” NEVER TRUNCATE -->
+                              <xsl:if test="notification_data/partner_name != ''"><center><b><xsl:value-of select="notification_data/partner_name" /></b></center></xsl:if>
+                              <xsl:if test="notification_data/borrowing_library_address/line1 != ''"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line1" /></b></center></xsl:if>
+                              <xsl:if test="notification_data/borrowing_library_address/line2 != ''"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line2" /></b></center></xsl:if>
+                              <xsl:if test="notification_data/borrowing_library_address/line3 != ''"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line3" /></b></center></xsl:if>
+                              <xsl:if test="notification_data/borrowing_library_address/line4 != ''"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line4" /></b></center></xsl:if>
+                              <xsl:if test="notification_data/borrowing_library_address/line5 != ''"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line5" /></b></center></xsl:if>
+                              <xsl:if test="notification_data/borrowing_library_address/city != '' or notification_data/borrowing_library_address/state_province != '' or notification_data/borrowing_library_address/postal_code != ''"><center><b><xsl:value-of select="notification_data/borrowing_library_address/city" /><xsl:if test="notification_data/borrowing_library_address/city != '' and notification_data/borrowing_library_address/state_province != ''">, </xsl:if><xsl:value-of select="notification_data/borrowing_library_address/state_province" /><xsl:if test="notification_data/borrowing_library_address/state_province != '' and notification_data/borrowing_library_address/postal_code != ''">&#160;</xsl:if><xsl:value-of select="notification_data/borrowing_library_address/postal_code" /></b></center></xsl:if>
                               <br />
                             </xsl:otherwise>
 
@@ -796,9 +779,9 @@
                         </td>
                       </tr>
                     </table>
-                    <!-- ===== END SECTION 10B — SHIPPING LABEL ===== -->			
+                    <!-- ===== END SECTION 10B â€” SHIPPING LABEL ===== -->			
                     <!-- ==========================================================
-                         SECTION 10B — Return LABEL 
+                         SECTION 10B â€” Return LABEL 
                          ========================================================== -->
                     <table class="shippingLabel" cellspacing="0" cellpadding="0" border="1">
                       <tr>
@@ -835,34 +818,26 @@
                                   <xsl:call-template name="listStyleCss" />
                                 </xsl:attribute>
 
-                                <!-- FULL ADDRESS — NEVER TRUNCATE -->
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line1" /></b></center></td></tr>
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line2" /></b></center></td></tr>
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line3" /></b></center></td></tr>
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line4" /></b></center></td></tr>
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line5" /></b></center></td></tr>
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/postal_code" /></b></center></td></tr>
-                                <tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/country_display" /></b></center></td></tr>
+                                <!-- FULL ADDRESS â€” NEVER TRUNCATE -->
+                                <xsl:if test="notification_data/borrowing_library_address/line1 != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line1" /></b></center></td></tr></xsl:if>
+                                <xsl:if test="notification_data/borrowing_library_address/line2 != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line2" /></b></center></td></tr></xsl:if>
+                                <xsl:if test="notification_data/borrowing_library_address/line3 != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line3" /></b></center></td></tr></xsl:if>
+                                <xsl:if test="notification_data/borrowing_library_address/line4 != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line4" /></b></center></td></tr></xsl:if>
+                                <xsl:if test="notification_data/borrowing_library_address/line5 != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line5" /></b></center></td></tr></xsl:if>
+                                <xsl:if test="notification_data/borrowing_library_address/city != '' or notification_data/borrowing_library_address/state_province != '' or notification_data/borrowing_library_address/postal_code != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/city" /><xsl:if test="notification_data/borrowing_library_address/city != '' and notification_data/borrowing_library_address/state_province != ''">, </xsl:if><xsl:value-of select="notification_data/borrowing_library_address/state_province" /><xsl:if test="notification_data/borrowing_library_address/state_province != '' and notification_data/borrowing_library_address/postal_code != ''">&#160;</xsl:if><xsl:value-of select="notification_data/borrowing_library_address/postal_code" /></b></center></td></tr></xsl:if>
+                                <xsl:if test="notification_data/borrowing_library_address/country_display != ''"><tr><td style="font-size:16px;width:350px"><center><b><xsl:value-of select="notification_data/borrowing_library_address/country_display" /></b></center></td></tr></xsl:if>
                               </table>
                             </xsl:when>
 
                             <xsl:otherwise>
-                              <!-- FULL ADDRESS — NEVER TRUNCATE -->
-                              <center><b><xsl:value-of select="notification_data/partner_name" /></b></center>
-                              <center><b><xsl:value-of select="notification_data/borrowing_library_address/line1" /></b></center>
-                              <center><b><xsl:value-of select="notification_data/borrowing_library_address/line2" /></b></center>
-                              <center><b><xsl:value-of select="notification_data/borrowing_library_address/line3" /></b></center>
-                              <center><b><xsl:value-of select="notification_data/borrowing_library_address/line4" /></b></center>
-                              <center><b><xsl:value-of select="notification_data/borrowing_library_address/line5" /></b></center>
-                              <center>
-                                <b>
-                                  <xsl:value-of select="notification_data/borrowing_library_address/city" />
-                                  <xsl:text>, </xsl:text>
-                                  <xsl:value-of select="notification_data/borrowing_library_address/state_province" />
-                                  <xsl:text> </xsl:text>
-                                  <xsl:value-of select="notification_data/borrowing_library_address/postal_code" />
-                                </b>
-                              </center>
+                              <!-- FULL ADDRESS â€” NEVER TRUNCATE -->
+                              <xsl:if test="notification_data/partner_name != ''"><center><b><xsl:value-of select="notification_data/partner_name" /></b></center></xsl:if>
+                              <xsl:if test="notification_data/borrowing_library_address/line1 != ''"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line1" /></b></center></xsl:if>
+                              <xsl:if test="notification_data/borrowing_library_address/line2 != ''"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line2" /></b></center></xsl:if>
+                              <xsl:if test="notification_data/borrowing_library_address/line3 != ''"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line3" /></b></center></xsl:if>
+                              <xsl:if test="notification_data/borrowing_library_address/line4 != ''"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line4" /></b></center></xsl:if>
+                              <xsl:if test="notification_data/borrowing_library_address/line5 != ''"><center><b><xsl:value-of select="notification_data/borrowing_library_address/line5" /></b></center></xsl:if>
+                              <xsl:if test="notification_data/borrowing_library_address/city != '' or notification_data/borrowing_library_address/state_province != '' or notification_data/borrowing_library_address/postal_code != ''"><center><b><xsl:value-of select="notification_data/borrowing_library_address/city" /><xsl:if test="notification_data/borrowing_library_address/city != '' and notification_data/borrowing_library_address/state_province != ''">, </xsl:if><xsl:value-of select="notification_data/borrowing_library_address/state_province" /><xsl:if test="notification_data/borrowing_library_address/state_province != '' and notification_data/borrowing_library_address/postal_code != ''">&#160;</xsl:if><xsl:value-of select="notification_data/borrowing_library_address/postal_code" /></b></center></xsl:if>
                               <br />
                             </xsl:otherwise>
 
@@ -880,21 +855,13 @@
                           <font size="2">Ship To: </font>
                           <br />
 
-                          <!-- FULL ADDRESS — NEVER TRUNCATE -->
-                          <center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address1" /></b></center>
-                          <center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address2" /></b></center>
-                          <center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address3" /></b></center>
-                          <center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address4" /></b></center>
-                          <center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address5" /></b></center>
-                          <center>
-                            <b>
-                              <xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/city" />
-                              <xsl:text>, </xsl:text>
-                              <xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/state" />
-                              <xsl:text> </xsl:text>
-                              <xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/postal_code" />
-                            </b>
-                          </center>
+                          <!-- FULL ADDRESS â€” NEVER TRUNCATE -->
+                          <xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/address1 != ''"><center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address1" /></b></center></xsl:if>
+                          <xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/address2 != ''"><center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address2" /></b></center></xsl:if>
+                          <xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/address3 != ''"><center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address3" /></b></center></xsl:if>
+                          <xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/address4 != ''"><center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address4" /></b></center></xsl:if>
+                          <xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/address5 != ''"><center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/address5" /></b></center></xsl:if>
+                          <xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/city != '' or notification_data/items/physical_item_display_for_printing/owning_library_details/state != '' or notification_data/items/physical_item_display_for_printing/owning_library_details/postal_code != ''"><center><b><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/city" /><xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/city != '' and notification_data/items/physical_item_display_for_printing/owning_library_details/state != ''">, </xsl:if><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/state" /><xsl:if test="notification_data/items/physical_item_display_for_printing/owning_library_details/state != '' and notification_data/items/physical_item_display_for_printing/owning_library_details/postal_code != ''">&#160;</xsl:if><xsl:value-of select="notification_data/items/physical_item_display_for_printing/owning_library_details/postal_code" /></b></center></xsl:if>
 
                           <br />
                         </td>

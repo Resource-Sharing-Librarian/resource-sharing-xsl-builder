@@ -44,6 +44,7 @@
               <option value="pick-from-shelf">Ful Resource Request Letter</option>
               <option value="borrowing-receive-slip">Resource Sharing Receive Slip Letter</option>
               <option value="resource-sharing-return-slip-letter">Resource Sharing Return Slip Letter</option>
+              <option value="resource-sharing-shipping-slip-letter">Resource Sharing Shipping Slip Letter</option>
             </select>
           </label>
         </div>
@@ -90,7 +91,7 @@
             </select>
           </label>
 
-          <div class="field-wide" id="additional-pod-fields" data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="preventSpecificPods" data-dependent-value="yes"></div>
+          <div class="field-wide additional-pod-fields" id="return-slip-additional-pod-fields" data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="preventSpecificPods" data-dependent-value="yes"></div>
 
           <label class="field field-wide" data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="returnSlipContentMode" data-dependent-value="shipping-label-only">
             <span>Printing size and method.</span>
@@ -115,11 +116,11 @@
             <textarea name="customHoldShelfLetterXsl" rows="12" placeholder="Paste the full XSL here. The app will use only the first <html>...</html> block."></textarea>
           </label>
 
-          <div class="form-subsection field-wide" data-letter-question="pull-slip-letter pick-from-shelf borrowing-receive-slip">
+          <div class="form-subsection field-wide" data-letter-question="pull-slip-letter">
             <h3>Slip Header</h3>
           </div>
 
-          <label class="field field-wide" data-letter-question="pull-slip-letter pick-from-shelf">
+          <label class="field field-wide" data-letter-question="pull-slip-letter">
             <span>Do you want the partners email visible?</span>
             <select name="includePartnerEmail">
               <option value="" selected>Select an option</option>
@@ -128,7 +129,7 @@
             </select>
           </label>
 
-          <label class="field field-wide" data-letter-question="pull-slip-letter pick-from-shelf borrowing-receive-slip">
+          <label class="field field-wide" data-letter-question="pull-slip-letter">
             <span>Do you want the request creation date added to your slip?</span>
             <select name="includeCreateDate">
               <option value="" selected>Select an option</option>
@@ -137,7 +138,7 @@
             </select>
           </label>
 
-          <label class="field field-wide" data-letter-question="pull-slip-letter pick-from-shelf borrowing-receive-slip" data-dependent-question="includeCreateDate" data-dependent-value="yes">
+          <label class="field field-wide" data-letter-question="pull-slip-letter" data-dependent-question="includeCreateDate" data-dependent-value="yes">
             <span>What format do you want the date to appear?</span>
             <select name="createDateFormat">
               <option value="" selected>Select an option</option>
@@ -148,7 +149,7 @@
             </select>
           </label>
 
-          <label class="field field-wide" data-letter-question="pull-slip-letter pick-from-shelf borrowing-receive-slip">
+          <label class="field field-wide" data-letter-question="pull-slip-letter">
             <span>Do you want to add a logo to the Letter?</span>
             <select name="includeLogo">
               <option value="" selected>Select an option</option>
@@ -158,7 +159,7 @@
             </select>
           </label>
 
-          <label class="field field-wide" data-letter-question="pull-slip-letter pick-from-shelf borrowing-receive-slip" data-dependent-question="includeLogo" data-dependent-value="yes">
+          <label class="field field-wide" data-letter-question="pull-slip-letter" data-dependent-question="includeLogo" data-dependent-value="yes">
             <span>What is the URL for the logo you want printed on the slip?</span>
             <small>The URL must link directly to a PNG or JPEG image.</small>
             <input
@@ -217,6 +218,97 @@
             </div>
           </fieldset>
 
+          <label class="field field-wide" data-letter-question="resource-sharing-shipping-slip-letter">
+            <span>Do you want this to be just a shipping label or also include information on the book?</span>
+            <select name="returnSlipContentMode" required>
+              <option value="" selected>Select an option</option>
+              <option value="shipping-label-only">Just a shipping label</option>
+              <option value="include-book-information">Shipping label and book information</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-shipping-slip-letter">
+            <span>Do you need the Letter to be prevented from printing for items in specific pods?</span>
+            <select name="preventSpecificPods">
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-shipping-slip-letter" data-dependent-question="preventSpecificPods" data-dependent-value="yes">
+            <span>What pods? (must be exact name)</span>
+            <input type="text" name="preventSpecificPodName" value="" required>
+          </label>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-shipping-slip-letter" data-dependent-question="preventSpecificPods" data-dependent-value="yes">
+            <span>Do you need to stop printing for additional pods?</span>
+            <select name="preventAdditionalPods" required>
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <div class="field-wide additional-pod-fields" id="shipping-slip-additional-pod-fields" data-letter-question="resource-sharing-shipping-slip-letter" data-dependent-question="preventSpecificPods" data-dependent-value="yes"></div>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-shipping-slip-letter" data-dependent-question="returnSlipContentMode" data-dependent-value="shipping-label-only">
+            <span>Printing size and method.</span>
+            <select name="returnSlipPrintMethod" required>
+              <option value="" selected>Select an option</option>
+              <option value="default-size">Default size</option>
+              <option value="full-page-multiple">Print full page for printing multiple per page</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-shipping-slip-letter" data-dependent-question="returnSlipContentMode" data-dependent-value="include-book-information">
+            <span>Do you want to add a logo to the Letter?</span>
+            <select name="includeLogo">
+              <option value="" selected>Select an option</option>
+              <option value="alma-logo">Yes, the library logo configured in Alma</option>
+              <option value="yes">Yes, add a logo from a URL I will provide</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-shipping-slip-letter" data-dependent-question="includeLogo" data-dependent-value="yes" data-dependent-question-secondary="returnSlipContentMode" data-dependent-value-secondary="include-book-information">
+            <span>What is the URL for the logo you want printed on the slip?</span>
+            <small>The URL must link directly to a PNG or JPEG image.</small>
+            <input
+              type="url"
+              name="logoUrl"
+              required
+              value=""
+              placeholder="https://example.org/library-logo.png">
+          </label>
+
+          <div class="form-subsection field-wide" data-letter-question="resource-sharing-shipping-slip-letter" data-dependent-question="returnSlipContentMode" data-dependent-value="include-book-information">
+            <h3>Metadata</h3>
+          </div>
+
+          <fieldset class="metadata-section field-wide" data-letter-question="resource-sharing-shipping-slip-letter" data-dependent-question="returnSlipContentMode" data-dependent-value="include-book-information">
+            <legend>Select the metadata you want on the slip.</legend>
+
+            <div class="metadata-group">
+              <div class="metadata-group-header">
+                <h4>Book Information Metadata</h4>
+                <button type="button" class="button primary metadata-select-all" data-metadata-group="shipping-slip-book-information">Select All</button>
+              </div>
+              <div class="metadata-option-grid">
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="title"><span>Title</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="author"><span>Author</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="isbn"><span>ISBN</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="oclc-number"><span>OCLC Number</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="place-of-publication"><span>Place of Publication</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="publication-date"><span>Publication Date</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="publisher"><span>Publisher</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="volume"><span>Volume</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="issue"><span>Issue</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="note-to-partner"><span>Note to Partner</span></label>
+              </div>
+            </div>
+          </fieldset>
+
           <label class="field field-wide" data-letter-question="borrowing-receive-slip">
             <span>Do you want the Patron ID number on the slip?</span>
             <select name="includePatronId">
@@ -253,6 +345,75 @@
               </div>
             </div>
           </fieldset>
+
+          <div class="form-subsection field-wide" data-letter-question="borrowing-receive-slip">
+            <h3>Slip Header</h3>
+          </div>
+
+          <label class="field field-wide" data-letter-question="borrowing-receive-slip">
+            <span>Do you want the request creation date added to your slip?</span>
+            <select name="includeCreateDate">
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="borrowing-receive-slip" data-dependent-question="includeCreateDate" data-dependent-value="yes">
+            <span>What format do you want the date to appear?</span>
+            <select name="createDateFormat">
+              <option value="" selected>Select an option</option>
+              <option value="numerical">Numerical Format (USA) - 01/15/2026</option>
+              <option value="numerical-europe">Numerical Format (Europe) - 15/01/2026</option>
+              <option value="readable">Readable Format (USA) - January 15, 2026</option>
+              <option value="readable-europe">Readable Format (Europe) - 15 January 2026</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="borrowing-receive-slip">
+            <span>Do you want to add a logo to the Letter?</span>
+            <select name="includeLogo">
+              <option value="" selected>Select an option</option>
+              <option value="alma-logo">Yes, the library logo configured in Alma</option>
+              <option value="yes">Yes, add a logo from a URL I will provide</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="borrowing-receive-slip" data-dependent-question="includeLogo" data-dependent-value="yes">
+            <span>What is the URL for the logo you want printed on the slip?</span>
+            <small>The URL must link directly to a PNG or JPEG image.</small>
+            <input
+              type="url"
+              name="logoUrl"
+              required
+              value=""
+              placeholder="https://example.org/library-logo.png">
+          </label>
+
+          <label class="field field-wide" data-letter-question="borrowing-receive-slip">
+            <span>Do you want to add a custom message?</span>
+            <select name="includeCustomMessage">
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="borrowing-receive-slip" data-dependent-question="includeCustomMessage" data-dependent-value="yes">
+            <span>Custom Message</span>
+            <textarea name="customMessageText" rows="4"></textarea>
+          </label>
+
+          <label class="field field-wide" data-letter-question="borrowing-receive-slip">
+            <span>Do you want an area on the printed letter to communicate issues or pre-existing damage to the Borrowing Library? What format?</span>
+            <select name="noteAreaType">
+              <option value="" selected>Select an option</option>
+              <option value="line">A line dedicated to writing a short note</option>
+              <option value="checkboxes">A series of check boxes explaining the issues</option>
+              <option value="none">No note area</option>
+            </select>
+          </label>
 
           <div class="form-subsection field-wide" data-letter-question="pick-from-shelf">
             <h3>Metadata</h3>
@@ -357,7 +518,85 @@
             </div>
           </fieldset>
 
-            <label class="field field-wide" data-letter-question="pull-slip-letter pick-from-shelf borrowing-receive-slip">
+          <div class="form-subsection field-wide" data-letter-question="pick-from-shelf">
+            <h3>Slip Header</h3>
+          </div>
+
+          <label class="field field-wide" data-letter-question="pick-from-shelf">
+            <span>Do you want the partners email visible?</span>
+            <select name="includePartnerEmail">
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="pick-from-shelf">
+            <span>Do you want the request creation date added to your slip?</span>
+            <select name="includeCreateDate">
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="pick-from-shelf" data-dependent-question="includeCreateDate" data-dependent-value="yes">
+            <span>What format do you want the date to appear?</span>
+            <select name="createDateFormat">
+              <option value="" selected>Select an option</option>
+              <option value="numerical">Numerical Format (USA) - 01/15/2026</option>
+              <option value="numerical-europe">Numerical Format (Europe) - 15/01/2026</option>
+              <option value="readable">Readable Format (USA) - January 15, 2026</option>
+              <option value="readable-europe">Readable Format (Europe) - 15 January 2026</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="pick-from-shelf">
+            <span>Do you want to add a logo to the Letter?</span>
+            <select name="includeLogo">
+              <option value="" selected>Select an option</option>
+              <option value="alma-logo">Yes, the library logo configured in Alma</option>
+              <option value="yes">Yes, add a logo from a URL I will provide</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="pick-from-shelf" data-dependent-question="includeLogo" data-dependent-value="yes">
+            <span>What is the URL for the logo you want printed on the slip?</span>
+            <small>The URL must link directly to a PNG or JPEG image.</small>
+            <input
+              type="url"
+              name="logoUrl"
+              required
+              value=""
+              placeholder="https://example.org/library-logo.png">
+          </label>
+
+          <label class="field field-wide" data-letter-question="pick-from-shelf">
+            <span>Do you want to add a custom message?</span>
+            <select name="includeCustomMessage">
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="pick-from-shelf" data-dependent-question="includeCustomMessage" data-dependent-value="yes">
+            <span>Custom Message</span>
+            <textarea name="customMessageText" rows="4"></textarea>
+          </label>
+
+          <label class="field field-wide" data-letter-question="pick-from-shelf">
+            <span>Do you want an area on the printed letter to communicate issues or pre-existing damage to the Borrowing Library? What format?</span>
+            <select name="noteAreaType">
+              <option value="" selected>Select an option</option>
+              <option value="line">A line dedicated to writing a short note</option>
+              <option value="checkboxes">A series of check boxes explaining the issues</option>
+              <option value="none">No note area</option>
+            </select>
+          </label>
+
+            <label class="field field-wide" data-letter-question="pull-slip-letter">
               <span>Do you want to add a custom message?</span>
               <select name="includeCustomMessage">
                 <option value="" selected>Select an option</option>
@@ -366,7 +605,7 @@
               </select>
             </label>
 
-            <label class="field field-wide" data-letter-question="pull-slip-letter pick-from-shelf borrowing-receive-slip" data-dependent-question="includeCustomMessage" data-dependent-value="yes">
+            <label class="field field-wide" data-letter-question="pull-slip-letter" data-dependent-question="includeCustomMessage" data-dependent-value="yes">
               <span>Custom Message</span>
               <textarea name="customMessageText" rows="4"></textarea>
             </label>
@@ -375,7 +614,7 @@
             <h3>Slips for Requests for Physical Items</h3>
           </div>
 
-            <label class="field field-wide" data-letter-question="pull-slip-letter pick-from-shelf borrowing-receive-slip">
+            <label class="field field-wide" data-letter-question="pull-slip-letter">
               <span>Do you want an area on the printed letter to communicate issues or pre-existing damage to the Borrowing Library? What format?</span>
               <select name="noteAreaType">
                 <option value="" selected>Select an option</option>
@@ -547,6 +786,7 @@ This institution reserves the right to refuse to accept a copying order, if, in 
           <button type="button" class="button primary preview-sample-button" data-preview-sample="resource-sharing" aria-label="Preview Resource Sharing XML" hidden>Resource Sharing</button>
           <button type="button" class="button primary preview-sample-button" data-preview-sample="hold-shelf" aria-label="Preview Hold Shelf XML" hidden>Hold Shelf</button>
           <button type="button" class="button primary preview-sample-button" data-preview-sample="resource-sharing-return-slip" aria-label="Preview Resource Sharing Return Slip XML" hidden>Return Slip</button>
+          <button type="button" class="button primary preview-sample-button" data-preview-sample="resource-sharing-shipping-slip" aria-label="Preview Resource Sharing Shipping Slip XML" hidden>Shipping Slip</button>
         </div>
       </div>
       <div id="rendered-preview" role="region" aria-live="polite" aria-busy="false" aria-label="Rendered letter preview" tabindex="0"></div>
@@ -560,6 +800,11 @@ This institution reserves the right to refuse to accept a copying order, if, in 
       returnSlipModule.async = false;
       returnSlipModule.src = `./letters/resource-sharing-return-slip-letter/letter-module.js?v=${Date.now()}`;
       document.body.appendChild(returnSlipModule);
+
+      const shippingSlipModule = document.createElement('script');
+      shippingSlipModule.async = false;
+      shippingSlipModule.src = `./letters/resource-sharing-shipping-slip-letter/letter-module.js?v=${Date.now()}`;
+      document.body.appendChild(shippingSlipModule);
     }());
 
     (function loadFreshAppScript() {

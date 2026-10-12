@@ -23,15 +23,15 @@
     <letter_texts/>
     <library>
         <address>
-            <city>City</city>
-            <country>USA</country>
-            <country_display>United States</country_display>
+            <city>Mt. Olympus</city>
+            <country>Greece</country>
+            <country_display>Greece</country_display>
             <create_date>05/24/2016</create_date>
             <created_by_user/>
             <entity_action/>
             <library_id/>
             <library_unit_id/>
-            <line1>Library Address</line1>
+            <line1>12 Thunder Ave</line1>
             <line2/>
             <line3/>
             <line4/>
@@ -39,7 +39,7 @@
             <modified_by_user/>
             <note/>
             <originating_id/>
-            <postal_code>00001</postal_code>
+            <postal_code>3000</postal_code>
             <preferred>true</preferred>
             <segment_types_display>
                 <string>Primary</string>
@@ -47,7 +47,7 @@
                 <string>Billing</string>
                 <string>Shipping</string>
             </segment_types_display>
-            <state_province>California</state_province>
+            <state_province>BC</state_province>
             <user_address_types_display/>
         </address>
         <automatic_creation>true</automatic_creation>
@@ -66,7 +66,7 @@
         <default_move_loctaion_id>100000000000002</default_move_loctaion_id>
         <default_pickup_loctaion_id>100000000000003</default_pickup_loctaion_id>
         <default_printer>Printer Name</default_printer>
-        <description>Library Name</description>
+        <description>Olympus State University</description>
         <digital_objects/>
         <digital_storage_size/>
         <disable_call_number_calculation>false</disable_call_number_calculation>
@@ -100,7 +100,7 @@
         <library_id/>
         <library_unit_id/>
         <modified_by_user/>
-        <name>Library Name</name>
+        <name>Olympus State University</name>
         <named_users/>
         <org_scope>
             <customer_id>1000</customer_id>

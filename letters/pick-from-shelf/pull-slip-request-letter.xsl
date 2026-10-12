@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <xsl:stylesheet version="1.0"
 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
@@ -495,20 +495,12 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
                                  <td style="font-size:16px;width:350px">
                                     <font size="2">Return To: </font>
                                     <br />
-                                    <center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address1" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address2" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address3" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address4" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address5" /></b></center>
-                                    <center>
-                                       <b>
-                                          <xsl:value-of select="notification_data/phys_item_display/owning_library_details/city" />
-                                          <xsl:text>, </xsl:text>
-                                          <xsl:value-of select="notification_data/phys_item_display/owning_library_details/state" />
-                                          <xsl:text> </xsl:text>
-                                          <xsl:value-of select="notification_data/phys_item_display/owning_library_details/postal_code" />
-                                       </b>
-                                    </center>
+                                    <xsl:if test="notification_data/phys_item_display/owning_library_details/address1 != ''"><center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address1" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/phys_item_display/owning_library_details/address2 != ''"><center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address2" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/phys_item_display/owning_library_details/address3 != ''"><center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address3" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/phys_item_display/owning_library_details/address4 != ''"><center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address4" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/phys_item_display/owning_library_details/address5 != ''"><center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address5" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/phys_item_display/owning_library_details/city != '' or notification_data/phys_item_display/owning_library_details/state != '' or notification_data/phys_item_display/owning_library_details/postal_code != ''"><center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/city" /><xsl:if test="notification_data/phys_item_display/owning_library_details/city != '' and notification_data/phys_item_display/owning_library_details/state != ''">, </xsl:if><xsl:value-of select="notification_data/phys_item_display/owning_library_details/state" /><xsl:if test="notification_data/phys_item_display/owning_library_details/state != '' and notification_data/phys_item_display/owning_library_details/postal_code != ''">&#160;</xsl:if><xsl:value-of select="notification_data/phys_item_display/owning_library_details/postal_code" /></b></center></xsl:if>
                                     <br />
                                  </td>
                               </tr>
@@ -516,22 +508,14 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
                                  <td style="font-size:18px;width:350px">
                                     <font size="2">Ship To: </font>
                                     <br />
-                                    <center><b><xsl:value-of select="notification_data/partner_name" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address1" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address2" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address3" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address4" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address5" /></b></center>
-                                    <center>
-                                       <b>
-                                          <xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/city" />
-                                          <xsl:text>, </xsl:text>
-                                          <xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/state" />
-                                          <xsl:text> </xsl:text>
-                                          <xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/postal_code" />
-                                       </b>
-                                    </center>
-                                    <center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/country" /></b></center>
+                                    <xsl:if test="notification_data/partner_name != ''"><center><b><xsl:value-of select="notification_data/partner_name" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/address1 != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address1" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/address2 != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address2" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/address3 != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address3" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/address4 != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address4" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/address5 != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address5" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/city != '' or notification_data/partner_shipping_info_list/partner_shipping_info/state != '' or notification_data/partner_shipping_info_list/partner_shipping_info/postal_code != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/city" /><xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/city != '' and notification_data/partner_shipping_info_list/partner_shipping_info/state != ''">, </xsl:if><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/state" /><xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/state != '' and notification_data/partner_shipping_info_list/partner_shipping_info/postal_code != ''">&#160;</xsl:if><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/postal_code" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/country != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/country" /></b></center></xsl:if>
                                     <br />
                                  </td>
                               </tr>
@@ -554,22 +538,14 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
                                  <td style="font-size:16px;width:350px">
                                     <font size="2">Return To: </font>
                                     <br />
-                                    <center><b><xsl:value-of select="notification_data/partner_name" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address1" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address2" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address3" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address4" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address5" /></b></center>
-                                    <center>
-                                       <b>
-                                          <xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/city" />
-                                          <xsl:text>, </xsl:text>
-                                          <xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/state" />
-                                          <xsl:text> </xsl:text>
-                                          <xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/postal_code" />
-                                       </b>
-                                    </center>
-                                    <center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/country" /></b></center>
+                                    <xsl:if test="notification_data/partner_name != ''"><center><b><xsl:value-of select="notification_data/partner_name" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/address1 != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address1" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/address2 != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address2" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/address3 != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address3" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/address4 != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address4" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/address5 != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/address5" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/city != '' or notification_data/partner_shipping_info_list/partner_shipping_info/state != '' or notification_data/partner_shipping_info_list/partner_shipping_info/postal_code != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/city" /><xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/city != '' and notification_data/partner_shipping_info_list/partner_shipping_info/state != ''">, </xsl:if><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/state" /><xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/state != '' and notification_data/partner_shipping_info_list/partner_shipping_info/postal_code != ''">&#160;</xsl:if><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/postal_code" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/partner_shipping_info_list/partner_shipping_info/country != ''"><center><b><xsl:value-of select="notification_data/partner_shipping_info_list/partner_shipping_info/country" /></b></center></xsl:if>
                                     <br />
                                  </td>
                               </tr>
@@ -577,20 +553,12 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
                                  <td style="font-size:18px;width:350px">
                                     <font size="2">Ship To: </font>
                                     <br />
-                                    <center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address1" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address2" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address3" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address4" /></b></center>
-                                    <center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address5" /></b></center>
-                                    <center>
-                                       <b>
-                                          <xsl:value-of select="notification_data/phys_item_display/owning_library_details/city" />
-                                          <xsl:text>, </xsl:text>
-                                          <xsl:value-of select="notification_data/phys_item_display/owning_library_details/state" />
-                                          <xsl:text> </xsl:text>
-                                          <xsl:value-of select="notification_data/phys_item_display/owning_library_details/postal_code" />
-                                       </b>
-                                    </center>
+                                    <xsl:if test="notification_data/phys_item_display/owning_library_details/address1 != ''"><center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address1" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/phys_item_display/owning_library_details/address2 != ''"><center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address2" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/phys_item_display/owning_library_details/address3 != ''"><center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address3" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/phys_item_display/owning_library_details/address4 != ''"><center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address4" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/phys_item_display/owning_library_details/address5 != ''"><center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/address5" /></b></center></xsl:if>
+                                    <xsl:if test="notification_data/phys_item_display/owning_library_details/city != '' or notification_data/phys_item_display/owning_library_details/state != '' or notification_data/phys_item_display/owning_library_details/postal_code != ''"><center><b><xsl:value-of select="notification_data/phys_item_display/owning_library_details/city" /><xsl:if test="notification_data/phys_item_display/owning_library_details/city != '' and notification_data/phys_item_display/owning_library_details/state != ''">, </xsl:if><xsl:value-of select="notification_data/phys_item_display/owning_library_details/state" /><xsl:if test="notification_data/phys_item_display/owning_library_details/state != '' and notification_data/phys_item_display/owning_library_details/postal_code != ''">&#160;</xsl:if><xsl:value-of select="notification_data/phys_item_display/owning_library_details/postal_code" /></b></center></xsl:if>
                                     <br />
                                  </td>
                               </tr>
