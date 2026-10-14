@@ -45,6 +45,7 @@
               <option value="borrowing-receive-slip">Resource Sharing Receive Slip Letter</option>
               <option value="resource-sharing-return-slip-letter">Resource Sharing Return Slip Letter</option>
               <option value="resource-sharing-shipping-slip-letter">Resource Sharing Shipping Slip Letter</option>
+              <option value="ful-hold-shelf-request-slip-letter">Ful Hold Shelf Request Slip Letter</option>
             </select>
           </label>
         </div>
@@ -114,6 +115,146 @@
           <label class="field field-wide" data-letter-question="pick-from-shelf" data-dependent-question="hasCustomHoldShelfLetter" data-dependent-value="yes">
             <span>Paste the custom Hold Shelf Letter XSL.</span>
             <textarea name="customHoldShelfLetterXsl" rows="12" placeholder="Paste the full XSL here. The app will use only the first <html>...</html> block."></textarea>
+          </label>
+
+          <label class="field field-wide" data-letter-question="ful-hold-shelf-request-slip-letter">
+            <span>Has your Circulation Department customized their Hold Shelf Letter (Ful Resource Request Slip Letter)?</span>
+            <select name="hasCustomHoldShelfLetter">
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="ful-hold-shelf-request-slip-letter" data-dependent-question="hasCustomHoldShelfLetter" data-dependent-value="yes">
+            <span>Paste the custom Hold Shelf Letter XSL.</span>
+            <textarea name="customHoldShelfLetterXsl" rows="12" placeholder="Paste the full XSL here. The app will use only the first <html>...</html> block."></textarea>
+          </label>
+
+          <label class="field field-wide" data-letter-question="ful-hold-shelf-request-slip-letter">
+            <span>Do you want the Letter formatted as a Slip/Book Band or Book Wrap?</span>
+            <select name="receiveSlipFormat" required>
+              <option value="" selected>Select an option</option>
+              <option value="slip-book-band">Slip/Book Band</option>
+              <option value="book-wrap">Book Wrap</option>
+            </select>
+          </label>
+
+          <div class="form-subsection field-wide" data-letter-question="ful-hold-shelf-request-slip-letter">
+            <h3>Slip Header</h3>
+          </div>
+
+          <label class="field field-wide" data-letter-question="ful-hold-shelf-request-slip-letter">
+            <span>Do you want the Patron ID number on the slip?</span>
+            <select name="includePatronId">
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="ful-hold-shelf-request-slip-letter">
+            <span>Do you want the request creation date added to your slip?</span>
+            <select name="includeCreateDate">
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="ful-hold-shelf-request-slip-letter" data-dependent-question="includeCreateDate" data-dependent-value="yes">
+            <span>What format do you want the date to appear?</span>
+            <select name="createDateFormat">
+              <option value="" selected>Select an option</option>
+              <option value="numerical">Numerical Format (USA) - 01/15/2026</option>
+              <option value="numerical-europe">Numerical Format (Europe) - 15/01/2026</option>
+              <option value="readable">Readable Format (USA) - January 15, 2026</option>
+              <option value="readable-europe">Readable Format (Europe) - 15 January 2026</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="ful-hold-shelf-request-slip-letter">
+            <span>Do you want to add a logo to the Letter?</span>
+            <select name="includeLogo">
+              <option value="" selected>Select an option</option>
+              <option value="alma-logo">Yes, the library logo configured in Alma</option>
+              <option value="yes">Yes, add a logo from a URL I will provide</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="ful-hold-shelf-request-slip-letter" data-dependent-question="includeLogo" data-dependent-value="yes">
+            <span>What is the URL for the logo you want printed on the slip?</span>
+            <small>The URL must link directly to a PNG or JPEG image.</small>
+            <input
+              type="url"
+              name="logoUrl"
+              required
+              value=""
+              placeholder="https://example.org/library-logo.png">
+          </label>
+
+          <div class="form-subsection field-wide" data-letter-question="ful-hold-shelf-request-slip-letter">
+            <h3>Metadata</h3>
+          </div>
+
+          <fieldset class="metadata-section field-wide" data-letter-question="ful-hold-shelf-request-slip-letter">
+            <legend>Select the metadata you want on the slip.</legend>
+
+            <div class="metadata-group">
+              <div class="metadata-group-header">
+                <h4>Physical Item Metadata</h4>
+                <button type="button" class="button primary metadata-select-all" data-metadata-group="ful-hold-shelf-request-slip-physical">Select All</button>
+              </div>
+              <div class="metadata-option-grid">
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="title"><span>Title</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="author"><span>Author</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="volume"><span>Volume</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="issue"><span>Issue</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="isbn"><span>ISBN</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="oclc-number"><span>OCLC Number</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="place-of-publication"><span>Place of Publication</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="publication-date"><span>Publication Date</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="publisher"><span>Publisher</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="part"><span>Part</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="request-note"><span>Note</span></label>
+              </div>
+            </div>
+
+            <div class="metadata-group">
+              <div class="metadata-group-header">
+                <h4>Barcodes</h4>
+                <button type="button" class="button primary metadata-select-all" data-metadata-group="ful-hold-shelf-request-slip-barcodes">Select All</button>
+              </div>
+              <div class="metadata-option-grid">
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="item-barcode"><span>Item Barcode</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="external-id-barcode"><span>External ID Barcode</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <label class="field field-wide" data-letter-question="ful-hold-shelf-request-slip-letter">
+            <span>Do you want to add a custom message?</span>
+            <select name="includeCustomMessage">
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="ful-hold-shelf-request-slip-letter" data-dependent-question="includeCustomMessage" data-dependent-value="yes">
+            <span>Custom Message</span>
+            <textarea name="customMessageText" rows="4"></textarea>
+          </label>
+
+          <label class="field field-wide" data-letter-question="ful-hold-shelf-request-slip-letter">
+            <span>Do you want an area on the printed letter to communicate issues or pre-existing damage to the Borrowing Library? What format?</span>
+            <select name="noteAreaType">
+              <option value="" selected>Select an option</option>
+              <option value="line">A line dedicated to writing a short note</option>
+              <option value="checkboxes">A series of check boxes explaining the issues</option>
+              <option value="none">No note area</option>
+            </select>
           </label>
 
           <div class="form-subsection field-wide" data-letter-question="pull-slip-letter">
@@ -787,6 +928,8 @@ This institution reserves the right to refuse to accept a copying order, if, in 
           <button type="button" class="button primary preview-sample-button" data-preview-sample="hold-shelf" aria-label="Preview Hold Shelf XML" hidden>Hold Shelf</button>
           <button type="button" class="button primary preview-sample-button" data-preview-sample="resource-sharing-return-slip" aria-label="Preview Resource Sharing Return Slip XML" hidden>Return Slip</button>
           <button type="button" class="button primary preview-sample-button" data-preview-sample="resource-sharing-shipping-slip" aria-label="Preview Resource Sharing Shipping Slip XML" hidden>Shipping Slip</button>
+          <button type="button" class="button primary preview-sample-button" data-preview-sample="ful-hold-shelf-circ-hold-request" aria-label="Preview Circ Hold Request XML" hidden>Circ Hold Request</button>
+          <button type="button" class="button primary preview-sample-button" data-preview-sample="ful-hold-shelf-resource-sharing-request" aria-label="Preview Resource Sharing Request XML" hidden>Resource Sharing Request</button>
         </div>
       </div>
       <div id="rendered-preview" role="region" aria-live="polite" aria-busy="false" aria-label="Rendered letter preview" tabindex="0"></div>
@@ -805,6 +948,11 @@ This institution reserves the right to refuse to accept a copying order, if, in 
       shippingSlipModule.async = false;
       shippingSlipModule.src = `./letters/resource-sharing-shipping-slip-letter/letter-module.js?v=${Date.now()}`;
       document.body.appendChild(shippingSlipModule);
+
+      const holdShelfModule = document.createElement('script');
+      holdShelfModule.async = false;
+      holdShelfModule.src = `./letters/ful-hold-shelf-request-slip-letter/letter-module.js?v=${Date.now()}`;
+      document.body.appendChild(holdShelfModule);
     }());
 
     (function loadFreshAppScript() {

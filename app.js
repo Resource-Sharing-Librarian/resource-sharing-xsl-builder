@@ -137,6 +137,44 @@ const PREVIEW_INTERNAL_ID_BARCODE_SRC = `data:image/svg+xml;utf8,${encodeURIComp
   <text x="112" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#111">000000000000001</text>
 </svg>
 `)}`;
+const PREVIEW_ITEM_BARCODE_SRC = `data:image/svg+xml;utf8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="104" viewBox="0 0 224 104">
+  <rect width="224" height="104" fill="#fff"/>
+  <g fill="#111">
+    <rect x="12" y="10" width="4" height="66"/>
+    <rect x="19" y="10" width="1" height="66"/>
+    <rect x="24" y="10" width="3" height="66"/>
+    <rect x="31" y="10" width="2" height="66"/>
+    <rect x="38" y="10" width="1" height="66"/>
+    <rect x="43" y="10" width="4" height="66"/>
+    <rect x="52" y="10" width="2" height="66"/>
+    <rect x="58" y="10" width="3" height="66"/>
+    <rect x="66" y="10" width="1" height="66"/>
+    <rect x="71" y="10" width="2" height="66"/>
+    <rect x="78" y="10" width="4" height="66"/>
+    <rect x="86" y="10" width="1" height="66"/>
+    <rect x="91" y="10" width="3" height="66"/>
+    <rect x="99" y="10" width="2" height="66"/>
+    <rect x="106" y="10" width="1" height="66"/>
+    <rect x="111" y="10" width="4" height="66"/>
+    <rect x="120" y="10" width="2" height="66"/>
+    <rect x="126" y="10" width="3" height="66"/>
+    <rect x="134" y="10" width="1" height="66"/>
+    <rect x="139" y="10" width="2" height="66"/>
+    <rect x="146" y="10" width="4" height="66"/>
+    <rect x="154" y="10" width="1" height="66"/>
+    <rect x="159" y="10" width="3" height="66"/>
+    <rect x="167" y="10" width="2" height="66"/>
+    <rect x="174" y="10" width="1" height="66"/>
+    <rect x="179" y="10" width="4" height="66"/>
+    <rect x="188" y="10" width="2" height="66"/>
+    <rect x="194" y="10" width="3" height="66"/>
+    <rect x="202" y="10" width="1" height="66"/>
+    <rect x="207" y="10" width="3" height="66"/>
+  </g>
+  <text x="112" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#111">987654321</text>
+</svg>
+`)}`;
 
 const DEFAULT_PICK_FROM_SHELF_HOLD_SHELF_HTML = `
 	<html>
@@ -548,6 +586,14 @@ const previewSampleDefinitions = {
   'resource-sharing-shipping-slip': {
     label: 'Resource Sharing Shipping Slip',
     file: './letters/resource-sharing-shipping-slip-letter/sample-resource-sharing-shipping-slip.xml'
+  },
+  'ful-hold-shelf-circ-hold-request': {
+    label: 'Circ Hold Request',
+    file: './letters/ful-hold-shelf-request-slip-letter/sample-ful-hold-shelf-request-slip-no-external-id.xml'
+  },
+  'ful-hold-shelf-resource-sharing-request': {
+    label: 'Resource Sharing Request',
+    file: './letters/ful-hold-shelf-request-slip-letter/sample-ful-hold-shelf-request-slip.xml'
   }
 };
 
@@ -556,7 +602,8 @@ const previewSamplesByLetter = {
   'pick-from-shelf': ['resource-sharing', 'hold-shelf'],
   'borrowing-receive-slip': ['borrowing-receive-slip'],
   'resource-sharing-return-slip-letter': ['resource-sharing-return-slip'],
-  'resource-sharing-shipping-slip-letter': ['resource-sharing-shipping-slip']
+  'resource-sharing-shipping-slip-letter': ['resource-sharing-shipping-slip'],
+  'ful-hold-shelf-request-slip-letter': ['ful-hold-shelf-resource-sharing-request', 'ful-hold-shelf-circ-hold-request']
 };
 
 const letterDefinitions = {
@@ -595,20 +642,27 @@ const letterDefinitions = {
     chunks: ['shell', 'real-template-file'],
     templateFile: './letters/resource-sharing-shipping-slip-letter/resource-sharing-shipping-slip-letter.xsl'
   },
-  'query-to-patron': {
+  'ful-hold-shelf-request-slip-letter': {
     code: 'F',
+    shortName: 'Ful Hold Shelf Request Slip Letter',
+    almaLetter: 'Ful Hold Shelf Request Slip Letter',
+    chunks: ['shell', 'real-template-file'],
+    templateFile: './letters/ful-hold-shelf-request-slip-letter/ful-hold-shelf-request-slip-letter.xsl'
+  },
+  'query-to-patron': {
+    code: 'G',
     shortName: 'Query to Patron Letter',
     almaLetter: 'Query to Patron Letter',
     chunks: ['shell', 'letter-meta', 'library-header', 'request-fields', 'patron-message', 'staff-contact', 'closing']
   },
   'cancellation-letter': {
-    code: 'G',
+    code: 'H',
     shortName: 'Cancellation Letter',
     almaLetter: 'Ful Cancel Request Letter',
     chunks: ['shell', 'letter-meta', 'library-header', 'request-fields', 'cancellation-note', 'staff-contact', 'closing']
   },
   'hold-shelf-letter': {
-    code: 'H',
+    code: 'I',
     shortName: 'Hold Shelf Letter',
     almaLetter: 'On Hold Shelf Letter',
     chunks: ['shell', 'letter-meta', 'library-header', 'request-fields', 'hold-shelf', 'staff-contact', 'closing']
@@ -782,8 +836,8 @@ function readFormState() {
   return {
     libraryName: '',
     letterType: selectedLetter,
-    hasCustomHoldShelfLetter: form.elements.hasCustomHoldShelfLetter?.value || '',
-    customHoldShelfLetterXsl: form.elements.customHoldShelfLetterXsl?.value || '',
+    hasCustomHoldShelfLetter: getActiveFieldValue('hasCustomHoldShelfLetter', selectedLetter),
+    customHoldShelfLetterXsl: getActiveFieldValue('customHoldShelfLetterXsl', selectedLetter),
       includeLogo: getActiveFieldValue('includeLogo', selectedLetter),
       logoUrl: getActiveFieldValue('logoUrl', selectedLetter).trim(),
       includePartnerEmail: getActiveFieldValue('includePartnerEmail', selectedLetter),
@@ -880,11 +934,73 @@ function extractFirstHtmlFragment(xslText) {
 }
 
 function hasValidCustomHoldShelfXsl(state) {
-  if (state.letterType !== 'pick-from-shelf' || state.hasCustomHoldShelfLetter !== 'yes') {
+  const lettersWithCustomHoldShelfXsl = [
+    'pick-from-shelf',
+    'ful-hold-shelf-request-slip-letter'
+  ];
+
+  if (!lettersWithCustomHoldShelfXsl.includes(state.letterType) || state.hasCustomHoldShelfLetter !== 'yes') {
     return true;
   }
 
   return Boolean(extractFirstHtmlFragment(state.customHoldShelfLetterXsl));
+}
+
+function applyHoldShelfCustomizationChoice(templateText, state) {
+  if (state.letterType === 'pick-from-shelf') {
+    let localCircHtml = '';
+
+    if (state.hasCustomHoldShelfLetter === 'no') {
+      localCircHtml = DEFAULT_PICK_FROM_SHELF_HOLD_SHELF_HTML;
+    } else if (state.hasCustomHoldShelfLetter === 'yes') {
+      localCircHtml = extractFirstHtmlFragment(state.customHoldShelfLetterXsl);
+    }
+
+    return templateText.replace(
+      /<!-- Start Add Your Local Circ Customizations Here Starting with <html> -->[\s\S]*?<!-- End Local Circ Customizations ending with <\/html> -->/,
+      `<!-- Start Add Your Local Circ Customizations Here Starting with <html> --> \n\n${localCircHtml}\n\n<!-- End Local Circ Customizations ending with </html> -->`
+    );
+  }
+
+  return templateText;
+}
+
+function applyFulHoldShelfExternalIdChoice(templateText, state) {
+  if (state.letterType === 'ful-hold-shelf-request-slip-letter' && state.hasCustomHoldShelfLetter === 'yes') {
+    const customHtml = extractFirstHtmlFragment(state.customHoldShelfLetterXsl);
+    const defaultHtml = extractFirstHtmlFragment(templateText);
+
+    if (!customHtml || !defaultHtml) {
+      return templateText;
+    }
+
+    const conditionalHtml = [
+      '<xsl:choose>',
+      '  <xsl:when test="normalize-space(notification_data/external_id) = \'\'">',
+      customHtml,
+      '  </xsl:when>',
+      '  <xsl:otherwise>',
+      defaultHtml,
+      '  </xsl:otherwise>',
+      '</xsl:choose>'
+    ].join('\n');
+
+    return templateText.replace(/<html\b[\s\S]*?<\/html>/i, conditionalHtml);
+  }
+
+  return templateText;
+}
+
+function applyFulHoldShelfFormatChoice(templateText, state) {
+  if (state.letterType !== 'ful-hold-shelf-request-slip-letter') {
+    return templateText;
+  }
+
+  const bodyStyle = state.receiveSlipFormat === 'book-wrap'
+    ? 'width:10in !important; max-width:10in !important; margin:0; overflow-wrap:break-word !important;'
+    : 'width:375px !important; max-width:375px !important; margin:0; overflow-wrap:break-word !important;';
+
+  return templateText.replaceAll('@@FUL_HOLD_SHELF_BODY_STYLE@@', bodyStyle);
 }
 
 function getLetterDefinition(letterType) {
@@ -1147,9 +1263,6 @@ function syncDependentQuestionAccessibility(selectedLetter) {
   function syncLetterSpecificQuestions() {
     const selectedLetter = form.elements.letterType.value;
     const hasLetter = Boolean(selectedLetter);
-  const customHoldShelfLetterField = form.elements.customHoldShelfLetterXsl;
-  const hasCustomHoldShelfLetterField = form.elements.hasCustomHoldShelfLetter;
-
   letterSpecificQuestions.hidden = !hasLetter;
   letterSpecificQuestions.style.display = hasLetter ? '' : 'none';
 
@@ -1208,17 +1321,18 @@ function syncDependentQuestionAccessibility(selectedLetter) {
       }
     });
 
-  if (
-    customHoldShelfLetterField
-    && hasCustomHoldShelfLetterField
-    && (
-      !hasLetter
-      || selectedLetter !== 'pick-from-shelf'
-      || hasCustomHoldShelfLetterField.value !== 'yes'
-    )
-  ) {
-    customHoldShelfLetterField.value = '';
-  }
+  getNamedFields('customHoldShelfLetterXsl').forEach((customHoldShelfLetterField) => {
+    const owningQuestion = customHoldShelfLetterField.closest('[data-letter-question]');
+    const owningLetter = owningQuestion?.dataset.letterQuestion;
+    const isActiveCustomHoldShelfField = hasLetter
+      && owningQuestion
+      && questionAppliesToLetter(owningQuestion, selectedLetter)
+      && getActiveFieldValue('hasCustomHoldShelfLetter', selectedLetter) === 'yes';
+
+    if (!isActiveCustomHoldShelfField || owningLetter !== selectedLetter) {
+      customHoldShelfLetterField.value = '';
+    }
+  });
 
   if (
     form.elements.accessibilityStatementPreview
@@ -1363,7 +1477,7 @@ function applyPartnerEmailChoice(templateText, state) {
   function applyBorrowingReceivePatronIdChoice(templateText, state) {
     const patronIdPattern = /[ \t]*<!-- BEGIN OPTIONAL PATRON ID -->[\s\S]*?<!-- END OPTIONAL PATRON ID -->[^\S\r\n]*/;
 
-    if (state.letterType !== 'borrowing-receive-slip') {
+    if (!['borrowing-receive-slip', 'ful-hold-shelf-request-slip-letter'].includes(state.letterType)) {
       return templateText;
     }
 
@@ -1559,7 +1673,7 @@ function applyCopyrightStatementChoice(templateText, state) {
 
     return [
       '                    <!-- BEGIN OPTIONAL CUSTOM MESSAGE -->',
-      ...(state.letterType === 'borrowing-receive-slip' ? ['                    <xsl:call-template name="spacer" />'] : []),
+      ...(['borrowing-receive-slip', 'ful-hold-shelf-request-slip-letter'].includes(state.letterType) ? ['                    <xsl:call-template name="spacer" />'] : []),
       '                    <tr>',
       '                      <td style="width:350px;">',
       content,
@@ -1573,7 +1687,7 @@ function applyCopyrightStatementChoice(templateText, state) {
 function applyCustomMessageChoice(templateText, state) {
   const customMessagePattern = /[ \t]*<!-- BEGIN OPTIONAL CUSTOM MESSAGE -->[\s\S]*?<!-- END OPTIONAL CUSTOM MESSAGE -->[^\S\r\n]*/g;
 
-    if (!['pull-slip-letter', 'pick-from-shelf', 'borrowing-receive-slip'].includes(state.letterType)) {
+    if (!['pull-slip-letter', 'pick-from-shelf', 'borrowing-receive-slip', 'ful-hold-shelf-request-slip-letter'].includes(state.letterType)) {
       return templateText;
     }
 
@@ -1592,7 +1706,7 @@ function applyNoteAreaChoice(templateText, state) {
   }
 
   if (state.noteAreaType === 'checkboxes') {
-    const checkboxRows = state.letterType === 'borrowing-receive-slip'
+    const checkboxRows = ['borrowing-receive-slip', 'ful-hold-shelf-request-slip-letter'].includes(state.letterType)
       ? [
         '                      <tr>',
         '                        <td><b><span style="font-size:18px;">&#9633;</span> Binding Issues</b></td>',
@@ -1660,6 +1774,8 @@ function applyMetadataSelection(templateText, state) {
       'part',
       'borrower-reference',
     'request-note',
+    'item-barcode',
+    'external-id-barcode',
     'requester-email',
     'edition',
     'isbn',
@@ -3207,6 +3323,7 @@ function applyReturnSlipContentChoice(templateText, state) {
 function applyTemplateReplacements(templateText, state) {
   const logoUrl = state.includeLogo === 'yes' ? state.logoUrl : '';
   let output = templateText.replaceAll('@@LOGO_URL@@', logoUrl || '');
+  output = applyFulHoldShelfFormatChoice(output, state);
   output = applyAlmaConfiguredLogoChoice(output, state);
 
   const letterModule = getLetterModule(state.letterType);
@@ -3217,28 +3334,17 @@ function applyTemplateReplacements(templateText, state) {
     });
   }
 
-    if (['pull-slip-letter', 'pick-from-shelf', 'borrowing-receive-slip'].includes(state.letterType)) {
+    if (['pull-slip-letter', 'pick-from-shelf', 'borrowing-receive-slip', 'ful-hold-shelf-request-slip-letter'].includes(state.letterType)) {
       output = applyCreateDateChoice(output, state);
       output = applyCreateDateFormat(output, state);
     }
 
-    if (state.letterType === 'borrowing-receive-slip') {
+    if (['borrowing-receive-slip', 'ful-hold-shelf-request-slip-letter'].includes(state.letterType)) {
       output = applyBorrowingReceivePatronIdChoice(output, state);
     }
 
-    if (state.letterType === 'pick-from-shelf') {
-      let localCircHtml = '';
-
-    if (state.hasCustomHoldShelfLetter === 'no') {
-      localCircHtml = DEFAULT_PICK_FROM_SHELF_HOLD_SHELF_HTML;
-    } else if (state.hasCustomHoldShelfLetter === 'yes') {
-      localCircHtml = extractFirstHtmlFragment(state.customHoldShelfLetterXsl);
-    }
-
-    output = output.replace(
-      /<!-- Start Add Your Local Circ Customizations Here Starting with <html> -->[\s\S]*?<!-- End Local Circ Customizations ending with <\/html> -->/,
-      `<!-- Start Add Your Local Circ Customizations Here Starting with <html> --> \n\n${localCircHtml}\n\n<!-- End Local Circ Customizations ending with </html> -->`
-    );
+  if (state.letterType === 'pick-from-shelf') {
+    output = applyHoldShelfCustomizationChoice(output, state);
   }
 
     if (state.letterType === 'pull-slip-letter') {
@@ -3247,15 +3353,15 @@ function applyTemplateReplacements(templateText, state) {
       output = applyPullSlipDigitalSectionCustomizations(output, state);
       output = applyDigitalLogoChoice(output, state);
     } else {
-      if (['pull-slip-letter', 'pick-from-shelf', 'borrowing-receive-slip'].includes(state.letterType)) {
+      if (['pull-slip-letter', 'pick-from-shelf', 'borrowing-receive-slip', 'ful-hold-shelf-request-slip-letter'].includes(state.letterType)) {
         output = applyMetadataSelection(output, state);
       }
 
-      if (['pull-slip-letter', 'pick-from-shelf', 'borrowing-receive-slip'].includes(state.letterType)) {
+      if (['pull-slip-letter', 'pick-from-shelf', 'borrowing-receive-slip', 'ful-hold-shelf-request-slip-letter'].includes(state.letterType)) {
         output = applyNoteAreaChoice(output, state);
       }
 
-      if (['pull-slip-letter', 'pick-from-shelf', 'borrowing-receive-slip'].includes(state.letterType)) {
+      if (['pull-slip-letter', 'pick-from-shelf', 'borrowing-receive-slip', 'ful-hold-shelf-request-slip-letter'].includes(state.letterType)) {
         output = applyCustomMessageChoice(output, state);
       }
 
@@ -3277,6 +3383,10 @@ function applyTemplateReplacements(templateText, state) {
       output = applyBorrowingReceiveSplitLayout(output, state);
     }
 
+    if (state.letterType === 'ful-hold-shelf-request-slip-letter') {
+      output = applyFulHoldShelfExternalIdChoice(output, state);
+    }
+
     if (state.letterType === 'pull-slip-letter') {
       output = applyDigitalSectionSplitLayout(output, state);
     }
@@ -3296,7 +3406,8 @@ function buildPreviewSafeXsl(xslText, state) {
   const needsInlinePreviewIncludes = [
     'pick-from-shelf',
     'resource-sharing-return-slip-letter',
-    'resource-sharing-shipping-slip-letter'
+    'resource-sharing-shipping-slip-letter',
+    'ful-hold-shelf-request-slip-letter'
   ].includes(state.letterType);
 
   if (!needsInlinePreviewIncludes) {
@@ -4013,6 +4124,7 @@ function replacePreviewBarcodeImages(root) {
     const src = image.getAttribute('src') || '';
     const isAlmaLogo = src === ALMA_CONFIGURED_LOGO_SRC;
     const isInternalIdBarcode = src.includes('resource_sharing_request_id');
+    const isItemBarcode = altText === 'Item Barcode' || src.includes('item_id_barcode');
     const isBorrowingReceiveBarcode = src.includes('Barcode.png') || altText === 'Barcode';
     const isShippingSlipBarcode = altText === 'Barcode1'
       || altText === 'qualifier'
@@ -4022,6 +4134,7 @@ function replacePreviewBarcodeImages(root) {
       || altText === 'externalId'
       || src.includes('group_qualifier')
       || src.includes('externalId')
+      || isItemBarcode
       || src.includes('resource_sharing_request_id')
       || isBorrowingReceiveBarcode
       || isShippingSlipBarcode;
@@ -4036,8 +4149,19 @@ function replacePreviewBarcodeImages(root) {
       return;
     }
 
-    image.setAttribute('src', isInternalIdBarcode ? PREVIEW_INTERNAL_ID_BARCODE_SRC : PREVIEW_GROUP_QUALIFIER_BARCODE_SRC);
-    image.setAttribute('alt', isInternalIdBarcode ? 'preview internal id barcode' : 'preview barcode');
+    const previewBarcodeSrc = isItemBarcode
+      ? PREVIEW_ITEM_BARCODE_SRC
+      : isInternalIdBarcode
+        ? PREVIEW_INTERNAL_ID_BARCODE_SRC
+        : PREVIEW_GROUP_QUALIFIER_BARCODE_SRC;
+    const previewBarcodeAlt = isItemBarcode
+      ? 'preview item barcode 987654321'
+      : isInternalIdBarcode
+        ? 'preview internal id barcode'
+        : 'preview barcode';
+
+    image.setAttribute('src', previewBarcodeSrc);
+    image.setAttribute('alt', previewBarcodeAlt);
     image.setAttribute('width', '224');
     image.setAttribute('height', '104');
     image.style.width = '224px';
@@ -4048,7 +4172,8 @@ function replacePreviewBarcodeImages(root) {
 }
 
 function getPreviewPageMetrics(state) {
-  const isLandscapeBookWrap = state.letterType === 'borrowing-receive-slip' && state.receiveSlipFormat === 'book-wrap';
+  const isLandscapeBookWrap = (state.letterType === 'borrowing-receive-slip' && state.receiveSlipFormat === 'book-wrap')
+    || Boolean(getLetterModule(state.letterType)?.isLandscapeBookWrap?.(state));
   const pageWidth = isLandscapeBookWrap ? LANDSCAPE_PREVIEW_PAGE_WIDTH : PREVIEW_PAGE_WIDTH;
   const pageHeight = isLandscapeBookWrap ? LANDSCAPE_PREVIEW_PAGE_HEIGHT : PREVIEW_PAGE_HEIGHT;
   const pageMargin = isLandscapeBookWrap ? LANDSCAPE_BOOK_WRAP_PREVIEW_PAGE_MARGIN : PREVIEW_PAGE_MARGIN;
@@ -4288,7 +4413,7 @@ async function render() {
   }
 
   if (!hasValidCustomHoldShelfXsl(state)) {
-    announceFieldError(form.elements.customHoldShelfLetterXsl, 'Custom Hold Shelf XSL is Invalid');
+    announceFieldError(getActiveField('customHoldShelfLetterXsl', state.letterType), 'Custom Hold Shelf XSL is Invalid');
     return;
   }
 
@@ -4359,6 +4484,19 @@ form.addEventListener('input', (event) => {
   if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement) {
     clearFieldError(event.target);
   }
+
+  const refreshingFields = new Set([
+    'customHoldShelfLetterXsl',
+    'customMessageText',
+    'logoUrl'
+  ]);
+
+  if (
+    (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)
+    && refreshingFields.has(event.target.name)
+  ) {
+    refreshGeneratedPreviewFromCurrentState();
+  }
 });
 
 form.addEventListener('change', (event) => {
@@ -4385,9 +4523,23 @@ form.querySelectorAll('select[name="includeCreateDate"]').forEach((field) => {
   });
 });
 
-form.elements.hasCustomHoldShelfLetter.addEventListener('change', () => {
-  syncQuestionsFromChange('hasCustomHoldShelfLetter');
-  refreshGeneratedPreviewFromCurrentState();
+form.querySelectorAll('select[name="hasCustomHoldShelfLetter"]').forEach((field) => {
+  field.addEventListener('change', () => {
+    syncQuestionsFromChange('hasCustomHoldShelfLetter');
+    refreshGeneratedPreviewFromCurrentState();
+  });
+});
+
+form.querySelectorAll('select[name="receiveSlipFormat"]').forEach((field) => {
+  field.addEventListener('change', () => {
+    refreshGeneratedPreviewFromCurrentState();
+  });
+});
+
+form.querySelectorAll('select[name="includePatronId"]').forEach((field) => {
+  field.addEventListener('change', () => {
+    refreshGeneratedPreviewFromCurrentState();
+  });
 });
 
 form.querySelectorAll('select[name="includeLogo"]').forEach((field) => {
@@ -4446,6 +4598,12 @@ form.querySelectorAll('select[name="includeAccessibilityStatement"]').forEach((f
 form.querySelectorAll('select[name="includeCustomMessage"]').forEach((field) => {
   field.addEventListener('change', () => {
     syncQuestionsFromChange('includeCustomMessage');
+    refreshGeneratedPreviewFromCurrentState();
+  });
+});
+
+form.querySelectorAll('select[name="noteAreaType"]').forEach((field) => {
+  field.addEventListener('change', () => {
     refreshGeneratedPreviewFromCurrentState();
   });
 });
