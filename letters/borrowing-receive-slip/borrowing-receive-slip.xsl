@@ -265,7 +265,8 @@
                         </tr>
                      </xsl:if>
                      <!-- END METADATA: request-note -->
-                     <xsl:if test="notification_data/group_qualifier !=''">
+                     <!-- BEGIN OPTIONAL EXTERNAL ID -->
+                     <xsl:if test="normalize-space(notification_data/group_qualifier) != ''">
                         <tr>
                            <td style="width:375px; padding-top:8px;">
                               <b>External ID:&#160;</b>
@@ -273,6 +274,7 @@
                            </td>
                         </tr>
                      </xsl:if>
+                     <!-- END OPTIONAL EXTERNAL ID -->
                      <xsl:if test="notification_data/barcode !=''">
                         <tr>
                            <td style="width:375px; text-align:center; font-size:18px; padding-bottom:12px;">

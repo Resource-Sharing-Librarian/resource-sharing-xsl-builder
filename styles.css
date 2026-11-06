@@ -151,12 +151,7 @@ h1 {
   margin-top: 8px;
 }
 
-.copy-button {
-  align-items: center;
-  display: inline-flex;
-  gap: 10px;
-}
-
+.copy-button,
 .download-button {
   align-items: center;
   display: inline-flex;
@@ -505,7 +500,6 @@ textarea {
 .preview-paper-viewport {
   bottom: 48px;
   overflow: hidden;
-  position: relative;
   left: 48px;
   position: absolute;
   right: 48px;

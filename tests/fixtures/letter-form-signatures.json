@@ -1,0 +1,3580 @@
+{
+  "description": "Current per-letter question markup, control order, attributes, defaults, dependencies, and preview buttons. Updated for optional External ID questions (2026-11-06).",
+  "letters": {
+    "pull-slip-letter": {
+      "questions": [
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [],
+          "markupHash": "196852b0b5eed9f391625c236fabb075eded38b01a68adacb4c780897d7a6dbd"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includePartnerEmail"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "b471839be07b2f5a0fb0e99713593ead497c10af3dcf73985f06fa746f7459fe"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeCreateDate"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "9fae3ec28379b58dc8ffe9b19e14b67b5f920ddb77dbe56ef0505f5ed8f3fd50"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeCreateDate",
+            "data-dependent-value": "yes",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "createDateFormat"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "numerical"
+                  },
+                  "text": "Numerical Format (USA) - 01/15/2026"
+                },
+                {
+                  "attributes": {
+                    "value": "numerical-europe"
+                  },
+                  "text": "Numerical Format (Europe) - 15/01/2026"
+                },
+                {
+                  "attributes": {
+                    "value": "readable"
+                  },
+                  "text": "Readable Format (USA) - January 15, 2026"
+                },
+                {
+                  "attributes": {
+                    "value": "readable-europe"
+                  },
+                  "text": "Readable Format (Europe) - 15 January 2026"
+                }
+              ]
+            }
+          ],
+          "markupHash": "b21d0e3498bdb7964bd5b20089adf6e4974ad9bf9deba58ec2432da9a594f5f5"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeLogo"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "alma-logo"
+                  },
+                  "text": "Yes, the library logo configured in Alma"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes, add a logo from a URL I will provide"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "60b167d8ea0b00150ef43bb4e5d2435f460462845c77a7f6165c05be8fe1d75e"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeLogo",
+            "data-dependent-value": "yes",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "logoUrl",
+                "placeholder": "https://example.org/library-logo.png",
+                "required": true,
+                "type": "url",
+                "value": ""
+              }
+            }
+          ],
+          "markupHash": "0599b5518b70852f145f26387a9d107306fbda04b0b19c1f37079791cd2bedf1"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [],
+          "markupHash": "0672b10efa6a412db69368f9779f2528e10fa213a61d5e827b548d6104ac3252"
+        },
+        {
+          "tag": "fieldset",
+          "attributes": {
+            "class": "metadata-section field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "button",
+              "attributes": {
+                "class": "button primary metadata-select-all",
+                "data-metadata-group": "shared",
+                "type": "button"
+              },
+              "text": "Select All"
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "title"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "author"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "publication-date"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "volume"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "issue"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "pages"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "publisher"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "place-of-publication"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "oclc-number"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "request-note"
+              }
+            },
+            {
+              "tag": "button",
+              "attributes": {
+                "class": "button primary metadata-select-all",
+                "data-metadata-group": "physical",
+                "type": "button"
+              },
+              "text": "Select All"
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "edition"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "isbn"
+              }
+            },
+            {
+              "tag": "button",
+              "attributes": {
+                "class": "button primary metadata-select-all",
+                "data-metadata-group": "book-chapter",
+                "type": "button"
+              },
+              "text": "Select All"
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "chapter-title"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "chapter-author"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "chapter-number"
+              }
+            },
+            {
+              "tag": "button",
+              "attributes": {
+                "class": "button primary metadata-select-all",
+                "data-metadata-group": "article",
+                "type": "button"
+              },
+              "text": "Select All"
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "journal-title"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "article-title"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "issn"
+              }
+            }
+          ],
+          "markupHash": "b5b752f47dffec23a87f8cfc9716cda08498cd6fe73c3a88a23961c1acc57c94"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeExternalId"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "6a24668d2a9074076185d83ee150c5f10b48a0b4a0ae7f78b95f602a8df35b13"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeCustomMessage"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "06724d0c074a6ec8d2727015221cd83917f17deafafebe1a757b26434776bb64"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeCustomMessage",
+            "data-dependent-value": "yes",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "textarea",
+              "attributes": {
+                "name": "customMessageText",
+                "rows": "4"
+              },
+              "text": ""
+            }
+          ],
+          "markupHash": "55bda7373b04678666340ef6f138225f290bc0a1dce2dffbe622156c837fea42"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [],
+          "markupHash": "6e3d389bd9c1fe110f33a4ce362aef4de71ffc57b558bd0cba8c7b7b154d5267"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "noteAreaType"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "line"
+                  },
+                  "text": "A line dedicated to writing a short note"
+                },
+                {
+                  "attributes": {
+                    "value": "checkboxes"
+                  },
+                  "text": "A series of check boxes explaining the issues"
+                },
+                {
+                  "attributes": {
+                    "value": "none"
+                  },
+                  "text": "No note area"
+                }
+              ]
+            }
+          ],
+          "markupHash": "3047722ce76cef889ba42e3a12e09b207fc3448c42bdb626a3fddb300c452b71"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "labelChoice"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "shipping-label"
+                  },
+                  "text": "Shipping Label to mail the item to the Borrowing Library"
+                },
+                {
+                  "attributes": {
+                    "value": "return-label"
+                  },
+                  "text": "Return Label for the Borrowing Library to use to return the item"
+                },
+                {
+                  "attributes": {
+                    "value": "both-labels"
+                  },
+                  "text": "Both Shipping and Return Labels"
+                },
+                {
+                  "attributes": {
+                    "value": "no-label"
+                  },
+                  "text": "No Label"
+                }
+              ]
+            }
+          ],
+          "markupHash": "abfba4451db10461a5ca06484db78edf6d558aa029298022957c169d305fdbec"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [],
+          "markupHash": "df2d420bf1234f03018f251f2e0e1d101aa8cd5d94ea5cf751a8fee88a09e0d6"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "digitalBarcodesAtBottom"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "204895cf3ed160ade3e7897f48726e5b012a2ffc7e71c9feef779af245da2ede"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "removeDigitalLogo"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "2e54fef15f4d5b838b1ef457a0f1ebf56195ec979ddded8471db8c29638f9c7d"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeAccessibilityStatement"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "978e01480efa38dbb5adccf3cb2ad52f8589798e72040a23bb22fcdeacc7d2ce"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeAccessibilityStatement",
+            "data-dependent-value": "yes",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "accessibilityStatementMode"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "default"
+                  },
+                  "text": "Default Text"
+                },
+                {
+                  "attributes": {
+                    "value": "custom"
+                  },
+                  "text": "Custom Text"
+                }
+              ]
+            }
+          ],
+          "markupHash": "33cc6549a58662296124478f5b473e9aa00bac4d23927229371c53d31686888b"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeAccessibilityStatement",
+            "data-dependent-question-secondary": "accessibilityStatementMode",
+            "data-dependent-value": "yes",
+            "data-dependent-value-secondary": "default",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "accessibilityContact",
+                "placeholder": "Accessibility Contact",
+                "type": "text",
+                "value": ""
+              }
+            }
+          ],
+          "markupHash": "cbe3e57bb6a81074bdf481e8ee815d019cb81a9beb41eed1ba5d9f6ab2737e07"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeAccessibilityStatement",
+            "data-dependent-question-secondary": "accessibilityStatementMode",
+            "data-dependent-value": "yes",
+            "data-dependent-value-secondary": "default",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "accessibilityPhone",
+                "placeholder": "(999) 999-9999",
+                "type": "text",
+                "value": ""
+              }
+            }
+          ],
+          "markupHash": "d6dbcbce5234eb8b36ede82ddbfb24f500cea813d6569049a695fdd9efeb307a"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeAccessibilityStatement",
+            "data-dependent-question-secondary": "accessibilityStatementMode",
+            "data-dependent-value": "yes",
+            "data-dependent-value-secondary": "default",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "accessibilityEmail",
+                "placeholder": "Email@youremail.edu",
+                "type": "text",
+                "value": ""
+              }
+            }
+          ],
+          "markupHash": "3d657d21d9e999b88f5c63fb58d645058c3c7567be8f85158e40f58cf9780433"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeAccessibilityStatement",
+            "data-dependent-question-secondary": "accessibilityStatementMode",
+            "data-dependent-value": "yes",
+            "data-dependent-value-secondary": "default",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "button",
+              "attributes": {
+                "class": "button primary",
+                "id": "generate-accessibility-statement-button",
+                "type": "button"
+              },
+              "text": "Generate Statement"
+            },
+            {
+              "tag": "textarea",
+              "attributes": {
+                "name": "accessibilityStatementPreview",
+                "readonly": true,
+                "rows": "4"
+              },
+              "text": ""
+            }
+          ],
+          "markupHash": "6063f42480f9dfad53962ebe166213fe6c02534ff8b93d864759f6c4940b404c"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeAccessibilityStatement",
+            "data-dependent-question-secondary": "accessibilityStatementMode",
+            "data-dependent-value": "yes",
+            "data-dependent-value-secondary": "custom",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "textarea",
+              "attributes": {
+                "name": "accessibilityCustomStatementText",
+                "rows": "4"
+              },
+              "text": ""
+            }
+          ],
+          "markupHash": "7f157e357915cee9707c1588296189012e5c151c1ebdf2b44b6a7119919ae14d"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeCopyrightStatement"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "12284e8022f0be2da0487c70b832d6340fcde880e2a549e2e9a69514390a0acf"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeCopyrightStatement",
+            "data-dependent-value": "yes",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "textarea",
+              "attributes": {
+                "name": "copyrightStatementText",
+                "rows": "8"
+              },
+              "text": "The copyright law of the United States (Title 17, United States Code), governs the making of photocopies or other reproductions of copyrighted material.\nUnder certain conditions specified in the law, libraries and archives are authorized to furnish a photocopy or other reproduction.\nOne of these specified conditions is that the photocopy or reproduction is not to be \"used for any purpose other than private study, scholarship, or research.\"\nIf a user makes a request for, or later uses, a photocopy or reproduction for purposes in excess of \"fair use,\" that user may be liable for copyright infringement.\nThis institution reserves the right to refuse to accept a copying order, if, in its judgment, fulfillment of the order would involve violation of copyright law."
+            }
+          ],
+          "markupHash": "cc8fa26746b1120dd2cbc9404efee115854b3c5de72f46c2e1b14d70732887bb"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [],
+          "markupHash": "dfc5c0b385e0550817524edf153f335b714f3420ee06aafb6fc1772431c7e4b7"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pull-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "libraryGroup"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "not-applicable"
+                  },
+                  "text": "Not Applicable to my Library"
+                },
+                {
+                  "attributes": {
+                    "value": "california-state-university"
+                  },
+                  "text": "California State University"
+                }
+              ]
+            }
+          ],
+          "markupHash": "6f07d0af82079dd81b5a26fd7402b26c1efa23e5e75577f18530932cd288c206"
+        }
+      ],
+      "previewButtons": [
+        {
+          "tag": "button",
+          "attributes": {
+            "aria-label": "Preview Book XML",
+            "class": "button primary preview-sample-button is-active",
+            "data-preview-sample": "book",
+            "type": "button"
+          },
+          "text": "Book"
+        },
+        {
+          "tag": "button",
+          "attributes": {
+            "aria-label": "Preview Book Courier XML",
+            "class": "button primary preview-sample-button",
+            "data-preview-sample": "book-courier",
+            "hidden": true,
+            "type": "button"
+          },
+          "text": "Book (Courier)"
+        },
+        {
+          "tag": "button",
+          "attributes": {
+            "aria-label": "Preview Book Chapter XML",
+            "class": "button primary preview-sample-button",
+            "data-preview-sample": "book-chapter",
+            "type": "button"
+          },
+          "text": "Book Chapter"
+        },
+        {
+          "tag": "button",
+          "attributes": {
+            "aria-label": "Preview Article XML",
+            "class": "button primary preview-sample-button",
+            "data-preview-sample": "article",
+            "type": "button"
+          },
+          "text": "Article"
+        }
+      ]
+    },
+    "pick-from-shelf": {
+      "questions": [
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "hasCustomHoldShelfLetter"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "e9d4989b7aa26515b61bd74d5cc26ccaff067c629575d8bba9087272697b173b"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "hasCustomHoldShelfLetter",
+            "data-dependent-value": "yes",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "textarea",
+              "attributes": {
+                "name": "customHoldShelfLetterXsl",
+                "placeholder": "Paste the full XSL here. The app will use only the first <html>...</html> block.",
+                "rows": "12"
+              },
+              "text": ""
+            }
+          ],
+          "markupHash": "05efa7b0f1caf735191e0edae44e0fa01e03f9548c6ec0a6db0f78568a3db53e"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [],
+          "markupHash": "7878a2693da35b9534cda1c3ea729ed8d17aa066907a1d1da0194c00a378adf3"
+        },
+        {
+          "tag": "fieldset",
+          "attributes": {
+            "class": "metadata-section field-wide",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "button",
+              "attributes": {
+                "class": "button primary metadata-select-all",
+                "data-metadata-group": "shared",
+                "type": "button"
+              },
+              "text": "Select All"
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "title"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "author"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "publication-date"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "volume"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "issue"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "pages"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "publisher"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "place-of-publication"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "oclc-number"
+              }
+            },
+            {
+              "tag": "button",
+              "attributes": {
+                "class": "button primary metadata-select-all",
+                "data-metadata-group": "physical",
+                "type": "button"
+              },
+              "text": "Select All"
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "edition"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "isbn"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "issn"
+              }
+            }
+          ],
+          "markupHash": "c96c2a536772f275657b953120a5b5c59c44884010f07b65367b313c1e2fffc0"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeExternalId"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "e827b2e27223b2ce6c263b92d08b0f1acb4c588f8bf82c6b3722c8526e2e5445"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [],
+          "markupHash": "0ea7f756877a206caf5e49e208260e47e47393590bdb1686ae7bc0eb767a797b"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includePartnerEmail"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "8a8ee075c3c88a157df3273eae40ce4773eb7b52ed97028dc62a3675171e86dc"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeCreateDate"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "c9c9b52f265e10503f478abcebf71c0a7d75e8c821f4b35c0d7243df15ac6e6f"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeCreateDate",
+            "data-dependent-value": "yes",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "createDateFormat"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "numerical"
+                  },
+                  "text": "Numerical Format (USA) - 01/15/2026"
+                },
+                {
+                  "attributes": {
+                    "value": "numerical-europe"
+                  },
+                  "text": "Numerical Format (Europe) - 15/01/2026"
+                },
+                {
+                  "attributes": {
+                    "value": "readable"
+                  },
+                  "text": "Readable Format (USA) - January 15, 2026"
+                },
+                {
+                  "attributes": {
+                    "value": "readable-europe"
+                  },
+                  "text": "Readable Format (Europe) - 15 January 2026"
+                }
+              ]
+            }
+          ],
+          "markupHash": "e091bd4b8051ce2bbba5f69ad024725fabb5d10a390fd04ba695827dcb318a56"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeLogo"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "alma-logo"
+                  },
+                  "text": "Yes, the library logo configured in Alma"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes, add a logo from a URL I will provide"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "72e26b5e8552bb787ce9f0a8a850fda685568bab24fb8242d9b9e0c1b672c3c1"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeLogo",
+            "data-dependent-value": "yes",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "logoUrl",
+                "placeholder": "https://example.org/library-logo.png",
+                "required": true,
+                "type": "url",
+                "value": ""
+              }
+            }
+          ],
+          "markupHash": "856279ad660bd8f7a71f8637105cadefc0d1fcd8400915a16b42f4522eac9f31"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeCustomMessage"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "51753a15b950153f5d4de1e759707e7ebe51bf14f3b29e8b66e67d1f63e97a29"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeCustomMessage",
+            "data-dependent-value": "yes",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "textarea",
+              "attributes": {
+                "name": "customMessageText",
+                "rows": "4"
+              },
+              "text": ""
+            }
+          ],
+          "markupHash": "01f686af53660c8301db1b736a0ecadad81dc9ddbe9627b3059c26eecc275cf2"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "noteAreaType"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "line"
+                  },
+                  "text": "A line dedicated to writing a short note"
+                },
+                {
+                  "attributes": {
+                    "value": "checkboxes"
+                  },
+                  "text": "A series of check boxes explaining the issues"
+                },
+                {
+                  "attributes": {
+                    "value": "none"
+                  },
+                  "text": "No note area"
+                }
+              ]
+            }
+          ],
+          "markupHash": "e14ddac0cc05c437dfeacdf0d3027e11d2760f04b1682c58e98d27999fd2dc24"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "pick-from-shelf"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "labelChoice"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "shipping-label"
+                  },
+                  "text": "Shipping Label to mail the item to the Borrowing Library"
+                },
+                {
+                  "attributes": {
+                    "value": "return-label"
+                  },
+                  "text": "Return Label for the Borrowing Library to use to return the item"
+                },
+                {
+                  "attributes": {
+                    "value": "both-labels"
+                  },
+                  "text": "Both Shipping and Return Labels"
+                },
+                {
+                  "attributes": {
+                    "value": "no-label"
+                  },
+                  "text": "No Label"
+                }
+              ]
+            }
+          ],
+          "markupHash": "867abb3afd94d5bc971f627a2934853a515d9a8916381e3ac6fe26fd57d718d1"
+        }
+      ],
+      "previewButtons": [
+        {
+          "tag": "button",
+          "attributes": {
+            "aria-label": "Preview Resource Sharing XML",
+            "class": "button primary preview-sample-button",
+            "data-preview-sample": "resource-sharing",
+            "hidden": true,
+            "type": "button"
+          },
+          "text": "Resource Sharing"
+        },
+        {
+          "tag": "button",
+          "attributes": {
+            "aria-label": "Preview Hold Shelf XML",
+            "class": "button primary preview-sample-button",
+            "data-preview-sample": "hold-shelf",
+            "hidden": true,
+            "type": "button"
+          },
+          "text": "Hold Shelf"
+        }
+      ]
+    },
+    "borrowing-receive-slip": {
+      "questions": [
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "receiveSlipFormat",
+                "required": true
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "slip-book-band"
+                  },
+                  "text": "Slip/Book Band"
+                },
+                {
+                  "attributes": {
+                    "value": "book-wrap"
+                  },
+                  "text": "Book Wrap"
+                }
+              ]
+            }
+          ],
+          "markupHash": "8ef100a008141aeb8837bcb530cf5d8fb9968c13fba4fc7aff44b9622dcd49c3"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includePatronId"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "c7a704add741b33c0288f099ef6cb1978575c8aee27482aa0c0f144ca8982c65"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [],
+          "markupHash": "39d7f84e29cdfdcb92cb7c6e3926655d8191a812740578e7ab3edb95e369d43d"
+        },
+        {
+          "tag": "fieldset",
+          "attributes": {
+            "class": "metadata-section field-wide",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [
+            {
+              "tag": "button",
+              "attributes": {
+                "class": "button primary metadata-select-all",
+                "data-metadata-group": "borrowing-receive-slip-physical",
+                "type": "button"
+              },
+              "text": "Select All"
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "title"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "author"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "volume"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "issue"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "isbn"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "oclc-number"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "place-of-publication"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "publication-date"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "publisher"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "part"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "request-note"
+              }
+            }
+          ],
+          "markupHash": "4bb8f62b0e438bcfc636f81c78c2b95cd86ad329a14b56b0ae5fa07aec6a620b"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeExternalId"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "0a4bff8703d414c1407223926b248b140a38590dcace3deda583897230ef00ec"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [],
+          "markupHash": "ec30fbfa471268789b4aabd6573246295f538db4f1f57e561963b658655efc64"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeCreateDate"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "66649c43a272f8fafbcc8485fbaef629937d129af3cb452b923fe9cd5e0fb8a7"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeCreateDate",
+            "data-dependent-value": "yes",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "createDateFormat"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "numerical"
+                  },
+                  "text": "Numerical Format (USA) - 01/15/2026"
+                },
+                {
+                  "attributes": {
+                    "value": "numerical-europe"
+                  },
+                  "text": "Numerical Format (Europe) - 15/01/2026"
+                },
+                {
+                  "attributes": {
+                    "value": "readable"
+                  },
+                  "text": "Readable Format (USA) - January 15, 2026"
+                },
+                {
+                  "attributes": {
+                    "value": "readable-europe"
+                  },
+                  "text": "Readable Format (Europe) - 15 January 2026"
+                }
+              ]
+            }
+          ],
+          "markupHash": "b056d07e9d97a550ea601e11dec82af99e6e7138d1954a5fb50cbdd478ae91cf"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeLogo"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "alma-logo"
+                  },
+                  "text": "Yes, the library logo configured in Alma"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes, add a logo from a URL I will provide"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "4fce28065374f713ccc00c4d3852f4267811561fe1027533c7161353d818ef07"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeLogo",
+            "data-dependent-value": "yes",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "logoUrl",
+                "placeholder": "https://example.org/library-logo.png",
+                "required": true,
+                "type": "url",
+                "value": ""
+              }
+            }
+          ],
+          "markupHash": "68a3e8cce2976d4a94c596c8ee8eac0704dfb4a6c1977271734a0f08cdfa1914"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeCustomMessage"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "a94c5cda04862c2683455b7e6d672977bdcf506e656f23d2f9f7e4ba509db0ee"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeCustomMessage",
+            "data-dependent-value": "yes",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [
+            {
+              "tag": "textarea",
+              "attributes": {
+                "name": "customMessageText",
+                "rows": "4"
+              },
+              "text": ""
+            }
+          ],
+          "markupHash": "9feb0eccead82c21272bddd70189ba8ba2e7cf375e53d2de7bb988cc04f783da"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "borrowing-receive-slip"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "noteAreaType"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "line"
+                  },
+                  "text": "A line dedicated to writing a short note"
+                },
+                {
+                  "attributes": {
+                    "value": "checkboxes"
+                  },
+                  "text": "A series of check boxes explaining the issues"
+                },
+                {
+                  "attributes": {
+                    "value": "none"
+                  },
+                  "text": "No note area"
+                }
+              ]
+            }
+          ],
+          "markupHash": "4babedda64cbc3620655426bbf6ad3ca12f5c0a4e474d7bf81de3094ac90d7b6"
+        }
+      ],
+      "previewButtons": []
+    },
+    "resource-sharing-return-slip-letter": {
+      "questions": [
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "resource-sharing-return-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "returnSlipContentMode",
+                "required": true
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "shipping-label-only"
+                  },
+                  "text": "Just a shipping label"
+                },
+                {
+                  "attributes": {
+                    "value": "include-book-information"
+                  },
+                  "text": "Shipping label and book information"
+                }
+              ]
+            }
+          ],
+          "markupHash": "f10a0fc0caca877ab282665100c48cb0edcb80092b10d667b65a991a36cfcd2c"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "resource-sharing-return-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "preventSpecificPods"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "954e201977186c71a5a794115b24f5af3e2d65d3c75cce3eddf08b96f5df1d0e"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "preventSpecificPods",
+            "data-dependent-value": "yes",
+            "data-letter-question": "resource-sharing-return-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "preventSpecificPodName",
+                "required": true,
+                "type": "text",
+                "value": ""
+              }
+            }
+          ],
+          "markupHash": "604d0e7e49f4139b0322d272a6363e5afaa4afa53fc288fdf45443ebdda20780"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "preventSpecificPods",
+            "data-dependent-value": "yes",
+            "data-letter-question": "resource-sharing-return-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "preventAdditionalPods",
+                "required": true
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "bf8eaf3d1d3eaa13dff9cb74322c45ba91383e220925f92cf8efdc34bdfead5a"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "field-wide additional-pod-fields",
+            "data-dependent-question": "preventSpecificPods",
+            "data-dependent-value": "yes",
+            "data-letter-question": "resource-sharing-return-slip-letter",
+            "id": "return-slip-additional-pod-fields"
+          },
+          "controls": [],
+          "markupHash": "6ed95531316995c63afc1d0b8f57e42419e65d8587f287b89ebe50bde1ddd50b"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "returnSlipContentMode",
+            "data-dependent-value": "shipping-label-only",
+            "data-letter-question": "resource-sharing-return-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "returnSlipPrintMethod",
+                "required": true
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "default-size"
+                  },
+                  "text": "Default size"
+                },
+                {
+                  "attributes": {
+                    "value": "full-page-multiple"
+                  },
+                  "text": "Print full page for printing multiple per page"
+                }
+              ]
+            }
+          ],
+          "markupHash": "f4d0271d8fda2101d34ae9f3a6fd8b5ec661e04e974e6758ec28bccb33641295"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "returnSlipContentMode",
+            "data-dependent-value": "include-book-information",
+            "data-letter-question": "resource-sharing-return-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeLogo"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "alma-logo"
+                  },
+                  "text": "Yes, the library logo configured in Alma"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes, add a logo from a URL I will provide"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "14b5daf3f7c8d4ad25fe679832c1d7f12e27fd1fd3bfb87fc0ee70731ea33562"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeLogo",
+            "data-dependent-question-secondary": "returnSlipContentMode",
+            "data-dependent-value": "yes",
+            "data-dependent-value-secondary": "include-book-information",
+            "data-letter-question": "resource-sharing-return-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "logoUrl",
+                "placeholder": "https://example.org/library-logo.png",
+                "required": true,
+                "type": "url",
+                "value": ""
+              }
+            }
+          ],
+          "markupHash": "201adf033e79026c49a5514b4a8e6f7654e1f9855497c4df72dac48b40b06914"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-dependent-question": "returnSlipContentMode",
+            "data-dependent-value": "include-book-information",
+            "data-letter-question": "resource-sharing-return-slip-letter"
+          },
+          "controls": [],
+          "markupHash": "d7817e220904b439b9cf4f8365909f4add0ec6dfb3ffa810875b96ed7b12e243"
+        },
+        {
+          "tag": "fieldset",
+          "attributes": {
+            "class": "metadata-section field-wide",
+            "data-dependent-question": "returnSlipContentMode",
+            "data-dependent-value": "include-book-information",
+            "data-letter-question": "resource-sharing-return-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "button",
+              "attributes": {
+                "class": "button primary metadata-select-all",
+                "data-metadata-group": "return-slip-book-information",
+                "type": "button"
+              },
+              "text": "Select All"
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "title"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "author"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "isbn"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "oclc-number"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "place-of-publication"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "publication-date"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "publisher"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "volume"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "issue"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "note-to-partner"
+              }
+            }
+          ],
+          "markupHash": "b3037834051a3b103a6bc0a23296df9af70ef52f38e10755a0a26adc01205af0"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "returnSlipContentMode",
+            "data-dependent-value": "include-book-information",
+            "data-letter-question": "resource-sharing-return-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeExternalId"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "fbbe27efb56485bc4bcd41e821d998391515d094956485d2144f534f135b0d0d"
+        }
+      ],
+      "previewButtons": [
+        {
+          "tag": "button",
+          "attributes": {
+            "aria-label": "Preview Resource Sharing Return Slip XML",
+            "class": "button primary preview-sample-button",
+            "data-preview-sample": "resource-sharing-return-slip",
+            "hidden": true,
+            "type": "button"
+          },
+          "text": "Return Slip"
+        }
+      ]
+    },
+    "resource-sharing-shipping-slip-letter": {
+      "questions": [
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "resource-sharing-shipping-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "returnSlipContentMode",
+                "required": true
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "shipping-label-only"
+                  },
+                  "text": "Just a shipping label"
+                },
+                {
+                  "attributes": {
+                    "value": "include-book-information"
+                  },
+                  "text": "Shipping label and book information"
+                }
+              ]
+            }
+          ],
+          "markupHash": "d45133923c33a8f9ff48a2e3b9453da4fe70190c29dae842ed2824672406b09c"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "resource-sharing-shipping-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "preventSpecificPods"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "0609c71d8dbdd5edcd4ad545c330a487437989862757e194c21d2ea0b7946d49"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "preventSpecificPods",
+            "data-dependent-value": "yes",
+            "data-letter-question": "resource-sharing-shipping-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "preventSpecificPodName",
+                "required": true,
+                "type": "text",
+                "value": ""
+              }
+            }
+          ],
+          "markupHash": "30b06a38c50748627a28e7e60979dc53c997b7c8c65e7bc297325b391f84d497"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "preventSpecificPods",
+            "data-dependent-value": "yes",
+            "data-letter-question": "resource-sharing-shipping-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "preventAdditionalPods",
+                "required": true
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "a633c6f6e7697d3e0fb4554bd30b8ed8be339ecb4d07e07feff3ddb00b60ed84"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "field-wide additional-pod-fields",
+            "data-dependent-question": "preventSpecificPods",
+            "data-dependent-value": "yes",
+            "data-letter-question": "resource-sharing-shipping-slip-letter",
+            "id": "shipping-slip-additional-pod-fields"
+          },
+          "controls": [],
+          "markupHash": "00510e48a0d64c62d78c787f2717805f0c78896f68d85b9dbcd5b542fc7061b1"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "returnSlipContentMode",
+            "data-dependent-value": "shipping-label-only",
+            "data-letter-question": "resource-sharing-shipping-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "returnSlipPrintMethod",
+                "required": true
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "default-size"
+                  },
+                  "text": "Default size"
+                },
+                {
+                  "attributes": {
+                    "value": "full-page-multiple"
+                  },
+                  "text": "Print full page for printing multiple per page"
+                }
+              ]
+            }
+          ],
+          "markupHash": "3252f72f7c270bb615e7932dc46e3738464703a6b6839d6704580b159e1531ad"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "returnSlipContentMode",
+            "data-dependent-value": "include-book-information",
+            "data-letter-question": "resource-sharing-shipping-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeLogo"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "alma-logo"
+                  },
+                  "text": "Yes, the library logo configured in Alma"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes, add a logo from a URL I will provide"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "9bf25a6f8346a7e3acb4a7b843adac821722bce576c0e23b9131595491c0199d"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeLogo",
+            "data-dependent-question-secondary": "returnSlipContentMode",
+            "data-dependent-value": "yes",
+            "data-dependent-value-secondary": "include-book-information",
+            "data-letter-question": "resource-sharing-shipping-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "logoUrl",
+                "placeholder": "https://example.org/library-logo.png",
+                "required": true,
+                "type": "url",
+                "value": ""
+              }
+            }
+          ],
+          "markupHash": "1270e7453eceb0d1f16b93240e6233f0c8eb4909c813702afcfd1155d2079e37"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-dependent-question": "returnSlipContentMode",
+            "data-dependent-value": "include-book-information",
+            "data-letter-question": "resource-sharing-shipping-slip-letter"
+          },
+          "controls": [],
+          "markupHash": "ae6c5202672221582382e5d641553c9133826fceac8b9a433dd7cbbf7512f8d2"
+        },
+        {
+          "tag": "fieldset",
+          "attributes": {
+            "class": "metadata-section field-wide",
+            "data-dependent-question": "returnSlipContentMode",
+            "data-dependent-value": "include-book-information",
+            "data-letter-question": "resource-sharing-shipping-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "button",
+              "attributes": {
+                "class": "button primary metadata-select-all",
+                "data-metadata-group": "shipping-slip-book-information",
+                "type": "button"
+              },
+              "text": "Select All"
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "title"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "author"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "isbn"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "oclc-number"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "place-of-publication"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "publication-date"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "publisher"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "volume"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "issue"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "note-to-partner"
+              }
+            }
+          ],
+          "markupHash": "e36a9d11afe86b854c83f7dbd6ee715564d9a48d063117f075f060ccc7439540"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "returnSlipContentMode",
+            "data-dependent-value": "include-book-information",
+            "data-letter-question": "resource-sharing-shipping-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeExternalId"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "7838db61c36ff6723164a7452d461c2f1247a88d10b9df784d4e9ec27e992d72"
+        }
+      ],
+      "previewButtons": [
+        {
+          "tag": "button",
+          "attributes": {
+            "aria-label": "Preview Resource Sharing Shipping Slip XML",
+            "class": "button primary preview-sample-button",
+            "data-preview-sample": "resource-sharing-shipping-slip",
+            "hidden": true,
+            "type": "button"
+          },
+          "text": "Shipping Slip"
+        }
+      ]
+    },
+    "ful-hold-shelf-request-slip-letter": {
+      "questions": [
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "hasCustomHoldShelfLetter"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "6cf1033049d207642c18cfeee2cff84ed64b40bbf2bd1246daf3bb1432f4d06a"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "hasCustomHoldShelfLetter",
+            "data-dependent-value": "yes",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "textarea",
+              "attributes": {
+                "name": "customHoldShelfLetterXsl",
+                "placeholder": "Paste the full XSL here. The app will use only the first <html>...</html> block.",
+                "rows": "12"
+              },
+              "text": ""
+            }
+          ],
+          "markupHash": "000487c55a93eca9f0d27aaa7a16f324a04e9ddf3daced518d29623a1da33853"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "receiveSlipFormat",
+                "required": true
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "slip-book-band"
+                  },
+                  "text": "Slip/Book Band"
+                },
+                {
+                  "attributes": {
+                    "value": "book-wrap"
+                  },
+                  "text": "Book Wrap"
+                }
+              ]
+            }
+          ],
+          "markupHash": "f287eda97f51c63cee1cbc4aa1c49de5a45daa3d51a5b7bd19020e0a7d155d45"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [],
+          "markupHash": "a96af70db4b5da325afa34f4973a693316044cd988cf81a8f494c62a8f94ab08"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includePatronId"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "ee1d2ad367dd96f99f92510d11d0afa34dcb766aa01b951a96ca739d53253f37"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeCreateDate"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "b68e5293df4671b52bb088b23ff6c77b24d2a1e9095ef60896ed37eafc16ec95"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeCreateDate",
+            "data-dependent-value": "yes",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "createDateFormat"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "numerical"
+                  },
+                  "text": "Numerical Format (USA) - 01/15/2026"
+                },
+                {
+                  "attributes": {
+                    "value": "numerical-europe"
+                  },
+                  "text": "Numerical Format (Europe) - 15/01/2026"
+                },
+                {
+                  "attributes": {
+                    "value": "readable"
+                  },
+                  "text": "Readable Format (USA) - January 15, 2026"
+                },
+                {
+                  "attributes": {
+                    "value": "readable-europe"
+                  },
+                  "text": "Readable Format (Europe) - 15 January 2026"
+                }
+              ]
+            }
+          ],
+          "markupHash": "96b452f9f567d5656bc36dd5a0cbde61a4d6b0b3342aa0dcfeb820f47cedb645"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeLogo"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "alma-logo"
+                  },
+                  "text": "Yes, the library logo configured in Alma"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes, add a logo from a URL I will provide"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "10278eb83288faf636644cd85a8b4bb957658b47e6723d14793ac97b1c76592a"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeLogo",
+            "data-dependent-value": "yes",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "logoUrl",
+                "placeholder": "https://example.org/library-logo.png",
+                "required": true,
+                "type": "url",
+                "value": ""
+              }
+            }
+          ],
+          "markupHash": "58bf0a0962fda342fa63ac69ed2eab496e5da61a338c87618c478c0885830ed9"
+        },
+        {
+          "tag": "div",
+          "attributes": {
+            "class": "form-subsection field-wide",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [],
+          "markupHash": "8c1c68eae3bcd6de0e53eafaae4bbbc3033619bfa944845a3f6530f6bef59893"
+        },
+        {
+          "tag": "fieldset",
+          "attributes": {
+            "class": "metadata-section field-wide",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "button",
+              "attributes": {
+                "class": "button primary metadata-select-all",
+                "data-metadata-group": "ful-hold-shelf-request-slip-physical",
+                "type": "button"
+              },
+              "text": "Select All"
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "title"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "author"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "volume"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "issue"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "isbn"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "oclc-number"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "place-of-publication"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "publication-date"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "publisher"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "part"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "request-note"
+              }
+            },
+            {
+              "tag": "button",
+              "attributes": {
+                "class": "button primary metadata-select-all",
+                "data-metadata-group": "ful-hold-shelf-request-slip-barcodes",
+                "type": "button"
+              },
+              "text": "Select All"
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "item-barcode"
+              }
+            },
+            {
+              "tag": "input",
+              "attributes": {
+                "name": "metadataOptions",
+                "type": "checkbox",
+                "value": "external-id-barcode"
+              }
+            }
+          ],
+          "markupHash": "ec7ba5df4545351fa62032f998e718d2cea7538f8fcb48fef800d29cf7448306"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeExternalId"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "7cca02712591513f88aea702fde09fa71aa6fb6ea2c8bf0aaf3141c94a43df75"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "includeCustomMessage"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "yes"
+                  },
+                  "text": "Yes"
+                },
+                {
+                  "attributes": {
+                    "value": "no"
+                  },
+                  "text": "No"
+                }
+              ]
+            }
+          ],
+          "markupHash": "d7905e238b62726b721cab42ccfd03820a7fd5258304d10e2e133a4a04e4f0af"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-dependent-question": "includeCustomMessage",
+            "data-dependent-value": "yes",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "textarea",
+              "attributes": {
+                "name": "customMessageText",
+                "rows": "4"
+              },
+              "text": ""
+            }
+          ],
+          "markupHash": "a1ae4b6dd69f441ede6706269cdf810c91e837423c5aea7b4b78093e64581fa1"
+        },
+        {
+          "tag": "label",
+          "attributes": {
+            "class": "field field-wide",
+            "data-letter-question": "ful-hold-shelf-request-slip-letter"
+          },
+          "controls": [
+            {
+              "tag": "select",
+              "attributes": {
+                "name": "noteAreaType"
+              },
+              "options": [
+                {
+                  "attributes": {
+                    "selected": true,
+                    "value": ""
+                  },
+                  "text": "Select an option"
+                },
+                {
+                  "attributes": {
+                    "value": "line"
+                  },
+                  "text": "A line dedicated to writing a short note"
+                },
+                {
+                  "attributes": {
+                    "value": "checkboxes"
+                  },
+                  "text": "A series of check boxes explaining the issues"
+                },
+                {
+                  "attributes": {
+                    "value": "none"
+                  },
+                  "text": "No note area"
+                }
+              ]
+            }
+          ],
+          "markupHash": "d8d6e282fe25f3d5f879fff64a0ac6aaf7ce90b5e3cfecf2bd6e8c32f538131c"
+        }
+      ],
+      "previewButtons": [
+        {
+          "tag": "button",
+          "attributes": {
+            "aria-label": "Preview Circ Hold Request XML",
+            "class": "button primary preview-sample-button",
+            "data-preview-sample": "ful-hold-shelf-circ-hold-request",
+            "hidden": true,
+            "type": "button"
+          },
+          "text": "Circ Hold Request"
+        },
+        {
+          "tag": "button",
+          "attributes": {
+            "aria-label": "Preview Resource Sharing Request XML",
+            "class": "button primary preview-sample-button",
+            "data-preview-sample": "ful-hold-shelf-resource-sharing-request",
+            "hidden": true,
+            "type": "button"
+          },
+          "text": "Resource Sharing Request"
+        }
+      ]
+    }
+  }
+}

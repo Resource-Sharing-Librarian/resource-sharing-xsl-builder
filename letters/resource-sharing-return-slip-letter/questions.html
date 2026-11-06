@@ -1,0 +1,106 @@
+<template data-letter-questions>
+          <label class="field field-wide" data-letter-question="resource-sharing-return-slip-letter">
+            <span>Do you want this to be just a shipping label or also include information on the book?</span>
+            <select name="returnSlipContentMode" required>
+              <option value="" selected>Select an option</option>
+              <option value="shipping-label-only">Just a shipping label</option>
+              <option value="include-book-information">Shipping label and book information</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-return-slip-letter">
+            <span>Do you need the Letter to be prevented from printing for items in specific pods?</span>
+            <select name="preventSpecificPods">
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="preventSpecificPods" data-dependent-value="yes">
+            <span>What pods? (must be exact name)</span>
+            <input type="text" name="preventSpecificPodName" value="" required>
+          </label>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="preventSpecificPods" data-dependent-value="yes">
+            <span>Do you need to stop printing for additional pods?</span>
+            <select name="preventAdditionalPods" required>
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <div class="field-wide additional-pod-fields" id="return-slip-additional-pod-fields" data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="preventSpecificPods" data-dependent-value="yes"></div>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="returnSlipContentMode" data-dependent-value="shipping-label-only">
+            <span>Printing size and method.</span>
+            <select name="returnSlipPrintMethod" required>
+              <option value="" selected>Select an option</option>
+              <option value="default-size">Default size</option>
+              <option value="full-page-multiple">Print full page for printing multiple per page</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="returnSlipContentMode" data-dependent-value="include-book-information">
+            <span>Do you want to add a logo to the Letter?</span>
+            <select name="includeLogo">
+              <option value="" selected>Select an option</option>
+              <option value="alma-logo">Yes, the library logo configured in Alma</option>
+              <option value="yes">Yes, add a logo from a URL I will provide</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="includeLogo" data-dependent-value="yes" data-dependent-question-secondary="returnSlipContentMode" data-dependent-value-secondary="include-book-information">
+            <span>What is the URL for the logo you want printed on the slip?</span>
+            <small>The URL must link directly to a PNG or JPEG image.</small>
+            <input
+              type="url"
+              name="logoUrl"
+              required
+              value=""
+              placeholder="https://example.org/library-logo.png">
+          </label>
+
+          <div class="form-subsection field-wide" data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="returnSlipContentMode" data-dependent-value="include-book-information">
+            <h3>Metadata</h3>
+          </div>
+
+          <fieldset class="metadata-section field-wide" data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="returnSlipContentMode" data-dependent-value="include-book-information">
+            <legend>Select the metadata you want on the slip.</legend>
+
+            <div class="metadata-group">
+              <div class="metadata-group-header">
+                <h4>Book Information Metadata</h4>
+                <button type="button" class="button primary metadata-select-all" data-metadata-group="return-slip-book-information">Select All</button>
+              </div>
+              <div class="metadata-option-grid">
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="title"><span>Title</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="author"><span>Author</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="isbn"><span>ISBN</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="oclc-number"><span>OCLC Number</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="place-of-publication"><span>Place of Publication</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="publication-date"><span>Publication Date</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="publisher"><span>Publisher</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="volume"><span>Volume</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="issue"><span>Issue</span></label>
+                <label class="metadata-option"><input type="checkbox" name="metadataOptions" value="note-to-partner"><span>Note to Partner</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <label class="field field-wide" data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="returnSlipContentMode" data-dependent-value="include-book-information">
+            <span>Include External ID after the metadata?</span>
+            <select name="includeExternalId">
+              <option value="" selected>Select an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+</template>
+
+<template data-letter-preview-samples>
+          <button type="button" class="button primary preview-sample-button" data-preview-sample="resource-sharing-return-slip" aria-label="Preview Resource Sharing Return Slip XML" hidden>Return Slip</button>
+</template>

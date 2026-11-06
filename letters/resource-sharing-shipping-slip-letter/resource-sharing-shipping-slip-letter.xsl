@@ -29,13 +29,7 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
   <xsl:template name="id-info-hdr">
         <xsl:call-template name="id-info">
-        	<xsl:if test="notification_data/incoming_request/rapidr_external_request_id!=''">
-            	<xsl:with-param name="line" select="notification_data/incoming_request/external_request_id"/>
-            </xsl:if>
-        	<xsl:if test="notification_data/incoming_request/rapidr_external_request_id=''">
-            	<xsl:with-param name="line" select="notification_data/incoming_request/external_request_id"/>
-            </xsl:if>
-            <xsl:with-param name="label" select="'Bibliographic Information:'"/>
+            <xsl:with-param name="line" select="notification_data/incoming_request/external_request_id"/>
          </xsl:call-template>
 </xsl:template>
 
@@ -191,12 +185,6 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 							<tr>
 								<td><b>Location: </b><xsl:value-of select="notification_data/item/location_name"/></td>
 							</tr>
-
-							<xsl:if  test="call_number" >
-								<tr>
-									<td><b>Call Number: </b><xsl:value-of select="notification_data/item/call_number"/></td>
-								</tr>
-							</xsl:if>
 
 							<xsl:if  test="shelving_location/string" >
 								<tr>

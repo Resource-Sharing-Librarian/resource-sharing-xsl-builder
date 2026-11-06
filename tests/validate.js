@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 
@@ -15,7 +16,6 @@ function assert(condition, message) {
 
 const indexHtml = read('index.html');
 const appJs = read('app.js');
-const returnSlipModuleJs = read('letters/resource-sharing-return-slip-letter/letter-module.js');
 const shippingSlipModuleJs = read('letters/resource-sharing-shipping-slip-letter/letter-module.js');
 const pullSlipXsl = read('letters/pull-slip-letter/pull-slip-letter.xsl');
 const returnSlipXsl = read('letters/resource-sharing-return-slip-letter/resource-sharing-return-slip-letter.xsl');
@@ -32,183 +32,80 @@ const pickFromShelfXsl = read('letters/pick-from-shelf/pull-slip-request-letter.
 const borrowingReceiveSlipXsl = read('letters/borrowing-receive-slip/borrowing-receive-slip.xsl');
 const borrowingReceiveBookWrapXsl = read('letters/borrowing-receive-slip/borrowing-receive-book-wrap.xsl');
 
-assert(!indexHtml.includes('name="libraryName"'), 'Library Name field should not appear in index.html');
-assert(!indexHtml.includes('Library Name</span>'), 'Library Name label should not appear in index.html');
-assert(indexHtml.includes('name="letterType"'), 'Expected Letter to Customize field in index.html');
-assert(!/data-letter-question="[^"]*\s+[^"]*"/.test(indexHtml), 'Letter-specific question blocks must be scoped to exactly one letter');
-assert(indexHtml.includes('Resource Sharing Shipping Slip Letter'), 'Expected Resource Sharing Shipping Slip Letter option in index.html');
-assert(indexHtml.includes('Ful Hold Shelf Request Slip Letter'), 'Expected Ful Hold Shelf Request Slip Letter option in index.html');
-assert(indexHtml.includes('name="logoUrl"'), 'Expected logo URL field in index.html');
-assert(indexHtml.includes('letters/resource-sharing-return-slip-letter/letter-module.js'), 'Expected Return Slip letter module to load before app.js');
-assert(indexHtml.includes('letters/resource-sharing-shipping-slip-letter/letter-module.js'), 'Expected Shipping Slip letter module to load before app.js');
-assert(indexHtml.includes('name="returnSlipContentMode"'), 'Expected Return Slip content mode field in index.html');
-assert(indexHtml.includes('data-letter-question="resource-sharing-return-slip-letter"'), 'Expected Return Slip questions to stay scoped to Return Slip');
-assert(indexHtml.includes('data-letter-question="resource-sharing-shipping-slip-letter"'), 'Expected Shipping Slip to have its own duplicated questions');
-assert(!indexHtml.includes('data-letter-question="resource-sharing-return-slip-letter resource-sharing-shipping-slip-letter"'), 'Return Slip and Shipping Slip question blocks should stay separate');
-assert(indexHtml.includes('data-letter-question="ful-hold-shelf-request-slip-letter"') && indexHtml.includes('Has your Circulation Department customized their Hold Shelf Letter (Ful Resource Request Slip Letter)?'), 'Expected Ful Hold Shelf Request Slip Letter to have its own custom Hold Shelf question');
-assert(indexHtml.includes('data-letter-question="ful-hold-shelf-request-slip-letter" data-dependent-question="hasCustomHoldShelfLetter" data-dependent-value="yes"'), 'Expected Ful Hold Shelf Request Slip custom XSL paste field to depend on the Yes answer');
-assert(indexHtml.includes('data-letter-question="ful-hold-shelf-request-slip-letter"') && indexHtml.includes('Do you want the Patron ID number on the slip?'), 'Expected Ful Hold Shelf Request Slip default-template questions to stay visible with or without custom XSL');
-assert(indexHtml.includes('data-metadata-group="ful-hold-shelf-request-slip-physical"'), 'Expected Ful Hold Shelf Request Slip Letter to have its own metadata chooser');
-assert(indexHtml.includes('data-metadata-group="ful-hold-shelf-request-slip-barcodes"'), 'Expected Ful Hold Shelf Request Slip Letter to have its own barcode metadata group');
-assert(indexHtml.includes('value="item-barcode"') && indexHtml.includes('Item Barcode'), 'Expected Ful Hold Shelf Request Slip barcode metadata to include Item Barcode');
-assert(indexHtml.includes('value="external-id-barcode"') && indexHtml.includes('External ID Barcode'), 'Expected Ful Hold Shelf Request Slip barcode metadata to include External ID Barcode');
-assert(indexHtml.includes('data-letter-question="ful-hold-shelf-request-slip-letter" data-dependent-question="includeCreateDate" data-dependent-value="yes"'), 'Expected Ful Hold Shelf Request Slip date-format question to depend on its own create-date answer');
-assert(indexHtml.includes('data-letter-question="ful-hold-shelf-request-slip-letter" data-dependent-question="includeLogo" data-dependent-value="yes"'), 'Expected Ful Hold Shelf Request Slip logo URL question to depend on its own logo answer');
-assert(indexHtml.includes('data-letter-question="ful-hold-shelf-request-slip-letter" data-dependent-question="includeCustomMessage" data-dependent-value="yes"'), 'Expected Ful Hold Shelf Request Slip custom message question to depend on its own custom-message answer');
-assert(indexHtml.includes('Just a shipping label'), 'Expected Return Slip shipping-label-only option in index.html');
-assert(indexHtml.includes('Shipping label and book information'), 'Expected Return Slip book information option in index.html');
-assert(indexHtml.includes('name="preventSpecificPods"'), 'Expected Return Slip pod-prevention question in index.html');
-assert(indexHtml.includes('Do you need the Letter to be prevented from printing for items in specific pods?'), 'Expected Return Slip pod-prevention question text in index.html');
-assert(indexHtml.includes('name="preventSpecificPodName"'), 'Expected Return Slip exact pod name field in index.html');
-assert(indexHtml.includes('What pods? (must be exact name)'), 'Expected Return Slip exact pod name question text in index.html');
-assert(indexHtml.includes('data-dependent-question="preventSpecificPods" data-dependent-value="yes"'), 'Expected Return Slip pod name question to depend on the Yes answer');
-assert(indexHtml.includes('name="preventAdditionalPods"'), 'Expected Return Slip additional pods question in index.html');
-assert(indexHtml.includes('Do you need to stop printing for additional pods?'), 'Expected Return Slip additional pods question text in index.html');
-assert(indexHtml.includes('id="return-slip-additional-pod-fields"'), 'Expected Return Slip dynamic additional pod field container in index.html');
-assert(indexHtml.includes('id="shipping-slip-additional-pod-fields"'), 'Expected Shipping Slip dynamic additional pod field container in index.html');
-assert(indexHtml.includes('name="returnSlipPrintMethod"'), 'Expected Return Slip print method field in index.html');
-assert(indexHtml.includes('Printing size and method.'), 'Expected Return Slip print method question in index.html');
-assert(indexHtml.includes('Default size'), 'Expected Return Slip default size option in index.html');
-assert(indexHtml.includes('Print full page for printing multiple per page'), 'Expected Return Slip full-page print option in index.html');
-assert(indexHtml.includes('data-dependent-question="returnSlipContentMode" data-dependent-value="shipping-label-only"'), 'Expected Return Slip print method question to depend on shipping-label-only mode');
-assert(indexHtml.includes('data-letter-question="resource-sharing-return-slip-letter" data-dependent-question="returnSlipContentMode" data-dependent-value="include-book-information"'), 'Expected Return Slip logo question to depend on book-information mode');
-assert(indexHtml.includes('data-letter-question="resource-sharing-shipping-slip-letter" data-dependent-question="returnSlipContentMode" data-dependent-value="include-book-information"'), 'Expected Shipping Slip logo question to depend on book-information mode');
-assert(indexHtml.includes('data-metadata-group="return-slip-book-information"'), 'Expected Return Slip metadata chooser in index.html');
-assert(indexHtml.includes('value="note-to-partner"'), 'Expected Return Slip metadata chooser to include Note to Partner');
-assert(indexHtml.includes('Yes, add a logo from a URL I will provide'), 'Expected URL logo option label in index.html');
-assert(indexHtml.includes('Yes, the library logo configured in Alma'), 'Expected Alma logo option label in index.html');
-assert(!indexHtml.includes('Shelving Location for Item'), 'Ful Incoming metadata options should not include Shelving Location for Item');
-assert(indexHtml.includes('name="labelChoice"'), 'Expected label choice field in index.html');
-assert(indexHtml.includes('id="letter-specific-questions"'), 'Expected letter-specific question container in index.html');
-assert(indexHtml.includes('id="rendered-preview"'), 'Expected rendered preview container in index.html');
-assert(indexHtml.includes('data-preview-sample="resource-sharing-shipping-slip"'), 'Expected Resource Sharing Shipping Slip preview sample button in index.html');
-assert(indexHtml.includes('data-preview-sample="ful-hold-shelf-circ-hold-request"') && indexHtml.includes('Circ Hold Request'), 'Expected Ful Hold Shelf circ hold request preview sample button in index.html');
-assert(indexHtml.includes('data-preview-sample="ful-hold-shelf-resource-sharing-request"') && indexHtml.includes('Resource Sharing Request'), 'Expected Ful Hold Shelf resource sharing request preview sample button in index.html');
+// Generated XSL and exact per-letter form behavior are checked in behavior.js.
+// These checks enforce the ownership boundary and protect the template/sample assets.
+const registryContext = vm.createContext({ window: {} });
+vm.runInContext(read('letters/registry.js'), registryContext);
+const letterIds = Array.from(registryContext.window.letterIds || []);
+const formBaseline = JSON.parse(read('tests/fixtures/letter-form-signatures.json')).letters;
+const behaviorBaseline = JSON.parse(read('tests/fixtures/letter-output-hashes.json')).cases;
+const originalStateFields = new Set(Object.keys(behaviorBaseline[0].state));
+assert(letterIds.length === 6 && new Set(letterIds).size === letterIds.length, 'Expected six distinct implemented letters');
+assert(JSON.stringify(letterIds.slice().sort()) === JSON.stringify(Object.keys(formBaseline).sort()), 'Letter registry must preserve all implemented letters');
 
-assert(appJs.includes('function applyTemplateReplacements'), 'Expected template replacement logic in app.js');
-assert(appJs.includes('@@LOGO_URL@@'), 'Expected logo placeholder replacement in app.js');
-assert(appJs.includes('PREVIEW_ITEM_BARCODE_SRC') && appJs.includes('987654321'), 'Expected preview item barcode image to show 987654321');
-assert(appJs.includes("src.includes('item_id_barcode')") && appJs.includes('preview item barcode 987654321'), 'Expected item barcode cid images to use the preview item barcode');
-assert(appJs.includes("const ALMA_CONFIGURED_LOGO_SRC = 'cid:logo.jpg'"), 'Expected Alma configured logo source in app.js');
-assert(appJs.includes("state.includeLogo !== 'alma-logo'"), 'Expected Alma logo option handling in app.js');
-assert(appJs.includes('<img src="cid:logo.jpg" alt="logo"/>'), 'Expected Alma logo option to emit the exact Alma logo img tag');
-assert(appJs.includes('function applyReturnSlipLogoChoice'), 'Expected Return Slip logo handling in app.js');
-assert(appJs.includes('function buildReturnSlipLogoBlock'), 'Expected Return Slip logo block builder in app.js');
-assert(appJs.includes('width:350px; max-width:350px; text-align:center;'), 'Expected Return Slip logo block to align with the metadata column');
-assert(appJs.includes('function getActiveMetadataOptions'), 'Expected metadata choices to be scoped to the active letter');
-assert(appJs.includes('function getLetterModule'), 'Expected app.js to route letter-specific logic through folder modules');
-assert(appJs.includes('letterModule.applyTemplateReplacements'), 'Expected app.js to call letter-specific replacement modules');
-assert(returnSlipModuleJs.includes("const letterId = 'resource-sharing-return-slip-letter'"), 'Expected Return Slip module to register itself by letter ID');
-assert(returnSlipModuleJs.includes('function buildMetadataBlock'), 'Expected Return Slip metadata block builder in the Return Slip module');
-assert(returnSlipModuleJs.includes('function applyMetadataSelection'), 'Expected Return Slip metadata selection in the Return Slip module');
-assert(returnSlipModuleJs.includes('metadataOptions'), 'Expected Return Slip metadata option mapping in the Return Slip module');
-assert(returnSlipModuleJs.includes('compactForBookInformation: true'), 'Expected Return Slip book-information layout to use compact appended labels');
-assert(returnSlipModuleJs.includes("'170px'") && returnSlipModuleJs.includes("'210px'"), 'Expected Return Slip compact labels to fit all metadata on one page');
-assert(returnSlipModuleJs.includes('function applyPodPrintPrevention'), 'Expected Return Slip pod print prevention in the Return Slip module');
-assert(returnSlipModuleJs.includes("state.preventSpecificPods !== 'yes'"), 'Expected Return Slip pod print prevention to depend on the Yes answer');
-assert(returnSlipModuleJs.includes('state.preventSpecificPodName'), 'Expected Return Slip pod print prevention to use the entered pod name');
-assert(returnSlipModuleJs.includes('state.additionalPreventSpecificPodNames'), 'Expected Return Slip pod print prevention to use additional entered pod names');
-assert(returnSlipModuleJs.includes('podNames.flatMap'), 'Expected Return Slip pod print prevention to generate one stop block per pod');
-assert(returnSlipModuleJs.includes('helpers.escapeXml(podName)'), 'Expected Return Slip pod print prevention to XML-escape the entered pod name');
-assert(returnSlipModuleJs.includes('xsl:message terminate="yes"'), 'Expected Return Slip pod print prevention to stop the label with xsl:message');
-assert(returnSlipModuleJs.includes("notification_data/library/name !=\\'\\'"), 'Expected Return Slip library name to hide when empty');
-assert(returnSlipModuleJs.includes("notification_data/library/address/city !=\\'\\' or notification_data/library/address/state_province !=\\'\\' or notification_data/library/address/postal_code !=\\'\\'"), 'Expected Return Slip library city/state/postal row to hide when empty');
-assert(returnSlipModuleJs.includes("notification_data/library/address/postal_code !=\\'\\'\">&#160;</xsl:if>"), 'Expected Return Slip library state/postal separator to be non-breaking');
-assert(returnSlipModuleJs.includes("notification_data/partner_name !=\\'\\'"), 'Expected Return Slip partner name to hide when empty');
-assert(returnSlipModuleJs.includes("notification_data/partner_address/city !=\\'\\' or notification_data/partner_address/state_province !=\\'\\' or notification_data/partner_address/postal_code !=\\'\\'"), 'Expected Return Slip partner city/state/postal row to hide when empty');
-assert(appJs.includes('function getActiveFieldValue'), 'Expected duplicate logo controls to use active field values');
-assert(appJs.includes("hasCustomHoldShelfLetter: getActiveFieldValue('hasCustomHoldShelfLetter', selectedLetter)"), 'Expected duplicated custom Hold Shelf controls to read from the active letter');
-assert(appJs.includes("customHoldShelfLetterXsl: getActiveFieldValue('customHoldShelfLetterXsl', selectedLetter)"), 'Expected duplicated custom Hold Shelf XSL fields to read from the active letter');
-assert(appJs.includes('function applyHoldShelfCustomizationChoice'), 'Expected custom Hold Shelf replacement logic in app.js');
-assert(appJs.includes("state.letterType === 'ful-hold-shelf-request-slip-letter' && state.hasCustomHoldShelfLetter === 'yes'"), 'Expected Ful Hold Shelf Request Slip custom XSL replacement to be scoped to that letter');
-assert(appJs.includes('function applyFulHoldShelfExternalIdChoice'), 'Expected Ful Hold Shelf Request Slip custom XSL to be wrapped in an external-ID condition');
-assert(appJs.includes("normalize-space(notification_data/external_id) = \\'\\'"), 'Expected Ful Hold Shelf Request Slip custom XSL branch to run when external ID is empty');
-assert(appJs.includes('<xsl:otherwise>') && appJs.includes('defaultHtml'), 'Expected Ful Hold Shelf Request Slip default branch to keep generated configurable HTML');
-assert(appJs.includes('function applyFulHoldShelfFormatChoice') && appJs.includes("state.receiveSlipFormat === 'book-wrap'"), 'Expected Ful Hold Shelf Request Slip format question to affect its own template');
-assert(appJs.includes("form.querySelectorAll('select[name=\"hasCustomHoldShelfLetter\"]')"), 'Expected every custom Hold Shelf dropdown to refresh dependent questions');
-assert(appJs.includes("form.querySelectorAll('select[name=\"receiveSlipFormat\"]')"), 'Expected every Receive Slip format dropdown to refresh generated XSL');
-assert(appJs.includes("form.querySelectorAll('select[name=\"includePatronId\"]')"), 'Expected every patron ID dropdown to refresh generated XSL');
-assert(appJs.includes("form.querySelectorAll('select[name=\"noteAreaType\"]')"), 'Expected every note-area dropdown to refresh generated XSL');
-assert(appJs.includes("'customHoldShelfLetterXsl'") && appJs.includes("'customMessageText'") && appJs.includes("'logoUrl'"), 'Expected text inputs that affect generated XSL to refresh live');
-assert(appJs.includes("['borrowing-receive-slip', 'ful-hold-shelf-request-slip-letter'].includes(state.letterType)") && appJs.includes('applyBorrowingReceivePatronIdChoice'), 'Expected Ful Hold Shelf Request Slip to share the Receive Slip patron ID behavior');
-assert(appJs.includes("['pull-slip-letter', 'pick-from-shelf', 'borrowing-receive-slip', 'ful-hold-shelf-request-slip-letter'].includes(state.letterType)") && appJs.includes('applyMetadataSelection'), 'Expected Ful Hold Shelf Request Slip metadata chooser to use marker-based metadata selection');
-assert(appJs.includes("'item-barcode'") && appJs.includes("'external-id-barcode'"), 'Expected metadata selection to support Ful Hold Shelf barcode options');
-assert(appJs.includes('select[name="includeLogo"]'), 'Expected every logo dropdown to refresh dependent questions');
-assert(appJs.includes('function applyLabelChoice'), 'Expected label-selection logic in app.js');
-assert(appJs.includes("state.letterType === 'borrowing-receive-slip'") && appJs.includes('const checkboxRows'), 'Expected Receive Slip condition-report checkboxes to use a letter-specific row layout');
-assert(appJs.includes('<tr><td><b>__Writing/Highlighting</b></td></tr>'), 'Expected Receive Slip fallback preview condition report to be one column');
-assert(!appJs.includes('<tr><td><b>__Binding Issues</b></td><td><b>__Writing/Highlighting</b></td></tr>'), 'Receive Slip fallback preview condition report should not use two columns');
-assert(/function shouldUseBorrowingReceiveSplitLayout\(state\) \{\s*return false;\s*\}/.test(appJs), 'Resource Sharing Receive Slip Letter should always stay one column');
-assert(appJs.includes("letters/pull-slip-letter/pull-slip-letter.xsl"), 'Expected real Pull Slip Letter template mapping in app.js');
-assert(appJs.includes("letters/resource-sharing-return-slip-letter/resource-sharing-return-slip-letter.xsl"), 'Expected real Resource Sharing Return Slip Letter template mapping in app.js');
-assert(appJs.includes("letters/resource-sharing-shipping-slip-letter/resource-sharing-shipping-slip-letter.xsl"), 'Expected real Resource Sharing Shipping Slip Letter template mapping in app.js');
-assert(appJs.includes("letters/ful-hold-shelf-request-slip-letter/ful-hold-shelf-request-slip-letter.xsl"), 'Expected real Ful Hold Shelf Request Slip Letter template mapping in app.js');
-assert(appJs.includes('letters/resource-sharing-shipping-slip-letter/sample-resource-sharing-shipping-slip.xml'), 'Expected Resource Sharing Shipping Slip sample XML preview loading in app.js');
-assert(appJs.includes('letters/ful-hold-shelf-request-slip-letter/sample-ful-hold-shelf-request-slip.xml'), 'Expected Ful Hold Shelf resource sharing sample XML preview loading in app.js');
-assert(appJs.includes('letters/ful-hold-shelf-request-slip-letter/sample-ful-hold-shelf-request-slip-no-external-id.xml'), 'Expected Ful Hold Shelf circ hold sample XML preview loading in app.js');
-assert(appJs.includes("'ful-hold-shelf-resource-sharing-request', 'ful-hold-shelf-circ-hold-request'"), 'Expected Ful Hold Shelf preview samples to default to Resource Sharing Request and include both external-ID states');
-assert(appJs.includes("'resource-sharing-shipping-slip-letter'") && appJs.includes('needsInlinePreviewIncludes'), 'Expected Resource Sharing Shipping Slip Letter to inline shared templates for browser preview');
-assert(appJs.includes("'ful-hold-shelf-request-slip-letter'") && appJs.includes('needsInlinePreviewIncludes'), 'Expected Ful Hold Shelf Request Slip Letter to inline shared templates for browser preview');
-assert(appJs.includes('function buildShippingSlipFallbackPreview'), 'Expected Shipping Slip to have a browser-safe fallback preview');
-assert(appJs.includes('function buildShippingSlipFallbackLabel'), 'Expected Shipping Slip label-only mode to have a matching fallback preview');
-assert(appJs.includes('function buildShippingSlipFallbackMetadataRows'), 'Expected Shipping Slip book-information fallback preview to build selected metadata rows');
-assert(appJs.includes("state.returnSlipContentMode === 'include-book-information'") && appJs.includes('Ship to Borrowing Library'), 'Expected Shipping Slip fallback preview to match the book-information layout');
-assert(appJs.includes('function formatPreviewCityStatePostal'), 'Expected preview addresses to format city, state, and postal code with punctuation');
-assert(appJs.includes("state.letterType === 'resource-sharing-shipping-slip-letter'") && appJs.includes('buildShippingSlipFallbackPreview(xmlText, state)'), 'Expected Shipping Slip fallback preview to run when browser XSLT preview fails');
-assert(appJs.includes("altText === 'Barcode1'"), 'Expected Shipping Slip barcode images to be replaced in preview');
-assert(appJs.includes("notification_data/user_for_printing/name != ''"), 'Expected shared sender template user_for_printing name to hide when empty');
-assert(appJs.includes("notification_data/user_for_printing/city != '' or notification_data/user_for_printing/postal_code != ''"), 'Expected shared sender template user_for_printing city/postal row to hide when empty');
-assert(appJs.includes("user_address_list/user_address/line1 != ''"), 'Expected shared sender template receiver address line1 to hide when empty');
-assert(appJs.includes("address/line1 != ''"), 'Expected shared sender template organization address line1 to hide when empty');
-assert(shippingSlipModuleJs.includes("const letterId = 'resource-sharing-shipping-slip-letter'"), 'Expected Shipping Slip module to register itself by letter ID');
-assert(shippingSlipModuleJs.includes('function buildShippingLabelBlock'), 'Expected Shipping Slip module to build its own label-only layout');
-assert(shippingSlipModuleJs.includes("state.returnSlipContentMode === 'shipping-label-only'"), 'Expected Shipping Slip label-only layout to depend on its own content-mode answer');
-assert(shippingSlipModuleJs.includes("state.returnSlipContentMode === 'include-book-information'"), 'Expected Shipping Slip book-information layout to depend on its own content-mode answer');
-assert(shippingSlipModuleJs.includes('function buildBookInformationContent'), 'Expected Shipping Slip to build its own book-information layout');
-assert(shippingSlipModuleJs.includes('src="cid:group_qualifier.png" alt="group_qualifier"') && !shippingSlipModuleJs.includes('Group Qualifier: </b><img'), 'Expected Shipping Slip book-information layout to show only the group qualifier barcode without a label');
-assert(shippingSlipModuleJs.includes('notification_data/item/owning_library_details/name'), 'Expected Shipping Slip return address to use Shipping Slip XML paths');
-assert(shippingSlipModuleJs.includes('notification_data/partner_shipping_info_list/partner_shipping_info'), 'Expected Shipping Slip ship-to address to use Shipping Slip XML paths');
-assert(shippingSlipModuleJs.includes('city !=\\\'\\\' and state !=\\\'\\\'">, </xsl:if>'), 'Expected Shipping Slip generated labels to hard-code commas between city and state');
-assert(shippingSlipModuleJs.includes("postal_code !=\\'\\'\">&#160;</xsl:if>"), 'Expected Shipping Slip generated labels to keep a non-breaking space between state and postal code');
-assert(shippingSlipModuleJs.includes("owning_library_details/name !=\\'\\'") && shippingSlipModuleJs.includes("partner_name !=\\'\\'"), 'Expected Shipping Slip label names to hide when empty');
-assert(shippingSlipModuleJs.includes('width:6.4in; max-width:6.4in; height:8.8in'), 'Expected Shipping Slip full-page label to match Return Slip sizing');
-assert(appJs.includes('function applyReturnSlipContentChoice'), 'Expected Return Slip content mode customization in app.js');
-assert(appJs.includes('function buildReturnSlipShippingLabelBlock'), 'Expected Return Slip shipping label block builder in app.js');
-assert(appJs.includes('<table class="shippingLabel"'), 'Expected Return Slip shipping-label-only mode to use shippingLabel markup');
-assert(appJs.includes("state.returnSlipPrintMethod === 'full-page-multiple'"), 'Expected Return Slip full-page print method handling in app.js');
-assert(appJs.includes('width:6.4in; max-width:6.4in; height:8.8in'), 'Expected Return Slip full-page labels to use 80 percent page sizing');
-assert(appJs.includes('page-break-after:always'), 'Expected Return Slip full-page labels to print as separate pages');
-assert(appJs.includes('border-bottom:2px solid #000'), 'Expected Return Slip shipping label separators to match the metadata outline');
-assert(appJs.includes('<b>Title: </b><xsl:value-of select="notification_data/request/display/title"/>'), 'Expected Return Slip shipping label to include the book title');
-assert(appJs.includes('<b>External Identifier: </b><xsl:value-of select="notification_data/request/external_request_id"/>'), 'Expected Return Slip shipping label to include the external identifier');
-assert(appJs.includes("state.returnSlipContentMode === 'shipping-label-only'"), 'Expected Return Slip shipping-label-only handling in app.js');
-assert(appJs.includes("state.returnSlipContentMode === 'include-book-information'"), 'Expected Return Slip book-information mode to be customized in app.js');
-assert(appJs.includes("returnSlipPrintMethod: 'default-size'"), 'Expected Return Slip book-information mode to append a default-sized shipping label');
-assert(appJs.includes('omitReferenceBlock: true'), 'Expected Return Slip book-information shipping label to omit the reference header');
-assert(appJs.includes('alignWithBookMetadata: true'), 'Expected Return Slip book-information shipping label to align with the metadata box');
-assert(appJs.includes('margin-left:20px'), 'Expected appended Return Slip shipping label to align with the metadata box');
-assert(appJs.includes('returnSlipPrintMethod: getActiveFieldValue'), 'Expected Return Slip print method in form state');
-assert(appJs.includes('preventSpecificPods: getActiveFieldValue'), 'Expected Return Slip pod-prevention answer in form state');
-assert(appJs.includes('preventSpecificPodName: getActiveFieldValue'), 'Expected Return Slip exact pod name in form state');
-assert(appJs.includes('additionalPreventSpecificPodNames: getAdditionalPreventSpecificPodNames'), 'Expected Return Slip additional pod names in form state');
-assert(appJs.includes('lettersWithPodPrevention') && appJs.includes("'resource-sharing-shipping-slip-letter'"), 'Expected Shipping Slip to collect additional pod-prevention names');
-assert(appJs.includes('additionalPodFieldContainers') && appJs.includes('getActiveAdditionalPodFields'), 'Expected duplicated pod containers to be scoped to the active letter');
-assert(appJs.includes("includeCreateDate: getActiveFieldValue('includeCreateDate', selectedLetter)"), 'Expected duplicated create-date controls to read from the active letter');
-assert(appJs.includes("customMessageText: getActiveFieldValue('customMessageText', selectedLetter)"), 'Expected duplicated custom-message controls to read from the active letter');
-assert(appJs.includes('function appendAdditionalPodEntry'), 'Expected Return Slip dynamic additional pod fields in app.js');
-assert(appJs.includes('select[name="additionalPreventSpecificPods"]'), 'Expected Return Slip repeated additional pods question in app.js');
-assert(appJs.includes("syncQuestionsFromChange('preventSpecificPods')"), 'Expected Return Slip pod-prevention answer to refresh dependent questions');
-assert(appJs.includes('escapeXml'), 'Expected letter modules to receive XML escaping helper');
-assert(appJs.includes("syncQuestionsFromChange('returnSlipContentMode')"), 'Expected Return Slip content mode to refresh dependent questions');
-assert(appJs.includes("form.addEventListener('submit'"), 'Expected submit-driven preview behavior in app.js');
-assert(appJs.includes('letters/pull-slip-letter/sample-input.xml'), 'Expected sample XML preview loading in app.js');
-assert(appJs.includes('letters/resource-sharing-return-slip-letter/sample-resource-sharing-return-slip.xml'), 'Expected Resource Sharing Return Slip sample XML preview loading in app.js');
-assert(appJs.includes("'resource-sharing-return-slip-letter'") && appJs.includes('needsInlinePreviewIncludes'), 'Expected Resource Sharing Return Slip Letter to inline shared templates for browser preview');
-assert(appJs.includes('width:702px !important; border:0; padding:0;" colspan="2"'), 'Expected split digital previews to wrap rebuilt content in a table cell');
-assert(appJs.includes('return templateText.replace(digitalSectionBlock, rebuiltDigitalBlock);'), 'Expected split digital layout to replace the original digital block in place');
-assert(appJs.includes("const hasBothLabels = state.labelChoice === 'both-labels'"), 'Expected both physical labels to explicitly trigger split layout');
-assert(appJs.includes('hasBothLabels || metadataCount >= 8 || hasCheckboxConditionReport || state.includeCustomMessage'), 'Expected physical split layout to use the intended threshold conditions');
+const bootstrapJs = read('bootstrap.js');
+assert(indexHtml.includes('./bootstrap.js'), 'Expected the app shell to load the bootstrap script');
+assert(!indexHtml.includes('data-letter-question='), 'Letter-specific question markup belongs in each letter folder');
+assert(!indexHtml.includes('data-preview-sample='), 'Letter-specific preview buttons belong in each letter folder');
+assert(indexHtml.includes('id="letter-specific-questions"') && indexHtml.includes('id="preview-sample-actions"'), 'Expected generic question and preview mounts');
+assert(indexHtml.includes('id="rendered-preview"') && indexHtml.includes('id="xsl-preview"'), 'Expected generated XSL and rendered preview outputs');
+assert(!indexHtml.includes('name="libraryName"'), 'Library Name field should not appear in the form');
+assert(bootstrapJs.includes("await loadScript('./letters/registry.js')"), 'Bootstrap must load the implemented-letter registry');
+assert(bootstrapJs.includes('questions.html') && bootstrapJs.includes('letter-module.js'), 'Bootstrap must load each letter\'s own questions and module');
+assert(bootstrapJs.indexOf("await loadScript('./app.js')") > bootstrapJs.indexOf('questionMount.appendChild'), 'App initialization must follow question mounting');
+assert(bootstrapJs.indexOf("await loadScript('./app.js')") > bootstrapJs.indexOf('letter-module.js'), 'App initialization must follow module loading');
+assert(appJs.includes('function getLetterModule') && appJs.includes('letterModule.applyTemplateReplacements'), 'Shared app must dispatch generation through the selected module');
+assert(appJs.includes('function getActiveField') && appJs.includes('function getActiveMetadataOptions'), 'Shared app must scope form values and metadata to the active letter');
+assert(appJs.includes('PREVIEW_ITEM_BARCODE_SRC') && appJs.includes('987654321'), 'Expected shared preview barcode assets');
+assert(appJs.includes("src.includes('item_id_barcode')"), 'Expected item barcode images to be replaced for preview');
 
+const moduleSources = {};
+for (const letterId of letterIds) {
+  assert(indexHtml.includes(`value="${letterId}"`), `${letterId} must remain available in the selector`);
+  assert(!appJs.includes(letterId), `${letterId} behavior must not be hard-coded in the shared app`);
+  const moduleSource = read(`letters/${letterId}/letter-module.js`);
+  const questions = read(`letters/${letterId}/questions.html`);
+  moduleSources[letterId] = moduleSource;
+  assert(!/data-letter-question="[^"]*\s+[^"]*"/.test(questions), `${letterId} questions must belong to exactly one letter`);
+  for (const match of questions.matchAll(/data-letter-question="([^"]+)"/g)) {
+    assert(match[1] === letterId, `${letterId} contains a question owned by another letter`);
+  }
+  const isolatedContext = vm.createContext({ window: {} });
+  vm.runInContext(moduleSource, isolatedContext, { filename: `letters/${letterId}/letter-module.js` });
+  const registeredIds = Object.keys(isolatedContext.window.letterModules || {});
+  assert(registeredIds.length === 1 && registeredIds[0] === letterId, `${letterId} must register independently and only under its own ID`);
+  const letterModule = isolatedContext.window.letterModules[letterId];
+  assert(typeof letterModule.applyTemplateReplacements === 'function', `${letterId} must own its XSL customization`);
+  assert(typeof letterModule.getAllowedPreviewSamples === 'function', `${letterId} must own its allowed preview choices`);
+  assert(Array.isArray(letterModule.stateFields), `${letterId} must declare its own form state fields`);
+  const controls = formBaseline[letterId].questions.flatMap((question) => question.controls);
+  const neededStateFields = controls.map((control) => control.attributes.name)
+    .filter((name) => name && name !== 'metadataOptions' && originalStateFields.has(name));
+  for (const field of neededStateFields) {
+    assert(letterModule.stateFields.includes(field), `${letterId} must collect its ${field} form answer`);
+  }
+  const ownedPrefix = `./letters/${letterId}/`;
+  const assetPaths = [letterModule.definition?.templateFile, ...Object.values(letterModule.previewSamples || {}).map((sample) => sample.file)];
+  if (letterModule.getTemplateFile) {
+    assetPaths.push(letterModule.getTemplateFile({ receiveSlipFormat: 'slip-book-band' }), letterModule.getTemplateFile({ receiveSlipFormat: 'book-wrap' }));
+  }
+  assert(assetPaths.length > 1, `${letterId} must own its template and preview sample files`);
+  for (const assetPath of assetPaths) {
+    assert(typeof assetPath === 'string' && assetPath.startsWith(ownedPrefix), `${letterId} must load assets only from its own folder`);
+    assert(fs.existsSync(path.join(root, assetPath)), `${letterId} asset is missing: ${assetPath}`);
+  }
+  for (const otherLetterId of letterIds.filter((id) => id !== letterId)) {
+    assert(!moduleSource.includes(`letters/${otherLetterId}/`), `${letterId} must not depend on another letter's assets`);
+    assert(!moduleSource.includes(`letterModules['${otherLetterId}']`) && !moduleSource.includes(`letterModules["${otherLetterId}"]`), `${letterId} must not call another letter module`);
+  }
+}
+
+const reservedFolders = fs.readdirSync(path.join(root, 'letters'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !letterIds.includes(entry.name));
+assert(reservedFolders.length === 128, 'Preserve all 128 reserved future-letter folders');
+for (const entry of reservedFolders) {
+  assert(fs.existsSync(path.join(root, 'letters', entry.name, '.gitkeep')), `${entry.name} needs a placeholder so Git retains the future-letter folder`);
+}
 assert(pullSlipXsl.includes('@@LOGO_URL@@'), 'Expected @@LOGO_URL@@ placeholder in pull-slip-letter.xsl');
 assert(pullSlipXsl.includes('SECTION 10B'), 'Expected label sections in pull-slip-letter.xsl');
 assert(!pullSlipXsl.includes('transform: scale(0.40)'), 'Pull Slip print CSS should not shrink content to 40% size');
@@ -243,8 +140,7 @@ assert(!returnSlipXsl.includes('<xsl:call-template name="head"/>'), 'Resource Sh
 assert(!returnSlipXsl.includes('<xsl:call-template name="lastFooter"/>'), 'Resource Sharing Return Slip Letter should not render the Alma footer');
 
 const supportedMetadataLabelSources = [
-  appJs,
-  returnSlipModuleJs,
+  ...Object.values(moduleSources),
   pullSlipXsl,
   pickFromShelfXsl,
   borrowingReceiveSlipXsl,

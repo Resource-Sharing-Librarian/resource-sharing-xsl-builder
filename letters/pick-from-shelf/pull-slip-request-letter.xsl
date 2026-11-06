@@ -354,17 +354,7 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
                               </tr>
                            </xsl:if>
                            <!-- END METADATA: issn -->
-                           <!-- BEGIN METADATA: borrower-reference -->
-                           <xsl:if test="normalize-space(notification_data/incoming_request/external_request_id) != ''">
-                              <tr>
-                                 <td>
-                                    <b>External ID:</b>
-                                    <xsl:text> </xsl:text>
-                                    <xsl:value-of select="notification_data/incoming_request/external_request_id" />
-                                 </td>
-                              </tr>
-                           </xsl:if>
-                           <!-- END METADATA: borrower-reference -->
+
                            <!-- BEGIN METADATA: chapter-number -->
                            <xsl:if test="normalize-space(notification_data/metadata/chapter) != ''">
                               <tr>
@@ -448,6 +438,17 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
                               </tr>
                            </xsl:if>
                            <!-- END METADATA: article-title -->
+                           <!-- BEGIN OPTIONAL EXTERNAL ID -->
+                           <xsl:if test="normalize-space(notification_data/incoming_request/external_request_id) != ''">
+                              <tr>
+                                 <td>
+                                    <b>External ID:</b>
+                                    <xsl:text> </xsl:text>
+                                    <xsl:value-of select="notification_data/incoming_request/external_request_id" />
+                                 </td>
+                              </tr>
+                           </xsl:if>
+                           <!-- END OPTIONAL EXTERNAL ID -->
                            <xsl:if test="notification_data/request/work_flow_entity/expiration_date != ''">
                               <tr>
                                  <td>

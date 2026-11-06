@@ -107,11 +107,7 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 						</tr>
 						</xsl:if>
 						
-						<xsl:if  test="notification_data/external_id != ''" >
-							<tr>
-								<td><b>External ID: </b><xsl:value-of select="notification_data/external_id"/></td>
-							</tr>
-						</xsl:if>
+
 
 						<xsl:if test="notification_data/proxy_requester/name">
 							<tr>
@@ -195,6 +191,13 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 							<tr><td><b>Note: </b><xsl:value-of select="notification_data/request/note"/></td></tr>
 						</xsl:if>
 						<!-- END METADATA: request-note -->
+						<!-- BEGIN OPTIONAL EXTERNAL ID -->
+						<xsl:if test="normalize-space(notification_data/external_id) != ''">
+							<tr>
+								<td><b>External ID: </b><xsl:value-of select="notification_data/external_id"/></td>
+							</tr>
+						</xsl:if>
+						<!-- END OPTIONAL EXTERNAL ID -->
 						<!-- BEGIN METADATA: item-barcode -->
 						<xsl:if test="notification_data/phys_item_display/barcode != ''">
 							<tr><td><img src="cid:item_id_barcode.png" alt="Item Barcode" /></td></tr>
