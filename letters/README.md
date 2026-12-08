@@ -1,6 +1,6 @@
 # Letter folders
 
-Each supported letter keeps its letter-specific files inside its own folder. `registry.js` lists the six implemented folders loaded by `bootstrap.js`.
+Each supported letter keeps its letter-specific files inside its own folder. `registry.js` lists the seven implemented folders loaded by `bootstrap.js`.
 
 Hard rule: every letter must be wholly separate. A form question, metadata chooser, preview option, template replacement, or module behavior that belongs to a letter must be scoped to that one letter only. Do not put multiple letter IDs in one `data-letter-question` attribute. If a new letter needs the same question as an older letter, duplicate the question block for the new letter and let its own `letter-module.js` decide what to do with the answer.
 

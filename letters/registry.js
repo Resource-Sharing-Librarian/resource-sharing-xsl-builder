@@ -5,5 +5,6 @@ window.letterIds = Object.freeze([
   'borrowing-receive-slip',
   'resource-sharing-return-slip-letter',
   'resource-sharing-shipping-slip-letter',
-  'ful-hold-shelf-request-slip-letter'
+  'ful-hold-shelf-request-slip-letter',
+  'document-delivery-notification-letter'
 ]);

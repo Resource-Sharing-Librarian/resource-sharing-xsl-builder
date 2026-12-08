@@ -17,6 +17,7 @@ const letterQuestionGroups = Array.from(document.querySelectorAll('[data-letter-
 const dependentQuestionGroups = Array.from(document.querySelectorAll('[data-dependent-question]'));
 const additionalPodFieldContainers = Array.from(document.querySelectorAll('.additional-pod-fields'));
 const templateCache = {};
+const templateSourceRequests = {};
 const sampleXmlCache = {};
 let toastTimeoutId = null;
 let fieldErrorIdCounter = 0;
@@ -174,6 +175,7 @@ const PREVIEW_ITEM_BARCODE_SRC = `data:image/svg+xml;utf8,${encodeURIComponent(`
 </svg>
 `)}`;
 
+Object.values(window.letterModules).forEach(module => module.initializeQuestions?.(letterSpecificQuestions, { loadTemplateSource }));
 const letterDefinitions = Object.fromEntries(Object.entries(window.letterModules).map(([id, module]) => [id, module.definition]));
 const defaultStates = Object.fromEntries(Object.keys(window.letterModules).map(id => [id, readStateForLetter(id)]));
 
@@ -283,6 +285,7 @@ function resetLetterFields() {
       getNamedFields(name).filter(field => field.closest('[data-letter-question]')?.dataset.letterQuestion === letterId)
         .forEach(field => { field.value = state[name]; });
     }
+    getLetterModule(letterId).resetQuestions?.();
   });
 }
 
@@ -652,6 +655,24 @@ function assembleScaffoldXsl(state) {
   ].join('\n');
 }
 
+async function loadTemplateSource(templateFile) {
+  if (Object.hasOwn(templateCache, templateFile)) return templateCache[templateFile];
+  if (!templateSourceRequests[templateFile]) {
+    templateSourceRequests[templateFile] = (async () => {
+      const response = await fetch(templateFile, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Failed to load template: ${templateFile}`);
+      const source = await response.text();
+      templateCache[templateFile] = source;
+      return source;
+    })();
+  }
+  try {
+    return await templateSourceRequests[templateFile];
+  } finally {
+    delete templateSourceRequests[templateFile];
+  }
+}
+
 async function getTemplateText(state) {
   const definition = getLetterDefinition(state.letterType);
   const templateFile = getLetterModule(state.letterType)?.getTemplateFile?.(state) || definition.templateFile;
@@ -660,17 +681,7 @@ async function getTemplateText(state) {
     return applyTemplateReplacements(assembleScaffoldXsl(state), state);
   }
 
-  if (!templateCache[templateFile]) {
-    const response = await fetch(templateFile, { cache: 'no-store' });
-
-    if (!response.ok) {
-      throw new Error(`Failed to load template: ${templateFile}`);
-    }
-
-    templateCache[templateFile] = await response.text();
-  }
-
-  return applyTemplateReplacements(templateCache[templateFile], state);
+  return applyTemplateReplacements(await loadTemplateSource(templateFile), state);
 }
 
 function syncPreviewSampleButtons() {
@@ -990,12 +1001,32 @@ function updateXslLineCount(text) {
 
 async function renderTransformedOutput(xslText, state) {
   renderedPreview.innerHTML = '';
+  const isEmailPreview = getLetterModule(state.letterType)?.previewFormat === 'email';
+  renderedPreview.classList.toggle('is-email-preview', isEmailPreview);
+  renderedPreview.classList.remove('is-paginated');
   renderedPreview.classList.toggle(
     'section-split-layout',
     Boolean(getLetterModule(state.letterType)?.usesSplitLayout?.(state))
   );
 
   if (!window.XSLTProcessor) {
+    const buildFallback = getLetterModule(state.letterType)?.buildFallbackPreview;
+    if (buildFallback) {
+      try {
+        let xmlText = applyLibraryNameToPreviewXml(await getSampleXml(selectedPreviewSample), state);
+        if (!isEmailPreview) xmlText = applyCurrentDateToPreviewXml(xmlText);
+        const markup = buildFallback(xmlText, state);
+        if (markup) {
+          renderedPreview.innerHTML = markup;
+          cleanPreviewPlaceholderLabels(renderedPreview);
+          replacePreviewBarcodeImages(renderedPreview);
+          if (!isEmailPreview) buildPaginatedPreview(renderedPreview, state);
+          return;
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    }
     renderedPreview.textContent = 'This browser does not support in-page XSLT preview.';
     return;
   }
@@ -1003,7 +1034,7 @@ async function renderTransformedOutput(xslText, state) {
   try {
     let xmlText = await getSampleXml(selectedPreviewSample);
     xmlText = applyLibraryNameToPreviewXml(xmlText, state);
-    xmlText = applyCurrentDateToPreviewXml(xmlText);
+    if (!isEmailPreview) xmlText = applyCurrentDateToPreviewXml(xmlText);
     const parser = new DOMParser();
     const xmlDoc = parser.parseFromString(normalizeXmlForParsing(xmlText), 'application/xml');
     const previewXslText = buildPreviewSafeXsl(xslText, state);
@@ -1027,18 +1058,19 @@ async function renderTransformedOutput(xslText, state) {
 
     cleanPreviewPlaceholderLabels(renderedPreview);
     replacePreviewBarcodeImages(renderedPreview);
-    buildPaginatedPreview(renderedPreview, state);
+    if (!isEmailPreview) buildPaginatedPreview(renderedPreview, state);
   } catch (error) {
     console.error(error);
     const letterModule = getLetterModule(state.letterType);
     if (letterModule?.buildFallbackPreview) {
-      const xmlText = applyCurrentDateToPreviewXml(applyLibraryNameToPreviewXml(await getSampleXml(selectedPreviewSample), state));
+      let xmlText = applyLibraryNameToPreviewXml(await getSampleXml(selectedPreviewSample), state);
+      if (!isEmailPreview) xmlText = applyCurrentDateToPreviewXml(xmlText);
       const fallbackMarkup = letterModule.buildFallbackPreview(xmlText, state);
       if (fallbackMarkup) {
         renderedPreview.innerHTML = fallbackMarkup;
         cleanPreviewPlaceholderLabels(renderedPreview);
         replacePreviewBarcodeImages(renderedPreview);
-        buildPaginatedPreview(renderedPreview, state);
+        if (!isEmailPreview) buildPaginatedPreview(renderedPreview, state);
         return;
       }
     }
@@ -1061,7 +1093,8 @@ async function render() {
 
   const issue = getLetterModule(state.letterType)?.validateState?.(state);
   if (issue) {
-    const fields = issue.fields.map(name => getActiveField(name, state.letterType));
+    const fields = issue.fields.map(name => getLetterModule(state.letterType)?.getValidationTarget?.(name)
+      || getActiveField(name, state.letterType));
     fields.forEach(field => setFieldError(field, issue.message));
     fields[0]?.focus();
     showToast(issue.message, 'error');

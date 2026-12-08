@@ -40,7 +40,7 @@ const letterIds = Array.from(registryContext.window.letterIds || []);
 const formBaseline = JSON.parse(read('tests/fixtures/letter-form-signatures.json')).letters;
 const behaviorBaseline = JSON.parse(read('tests/fixtures/letter-output-hashes.json')).cases;
 const originalStateFields = new Set(Object.keys(behaviorBaseline[0].state));
-assert(letterIds.length === 6 && new Set(letterIds).size === letterIds.length, 'Expected six distinct implemented letters');
+assert(letterIds.length === 7 && new Set(letterIds).size === letterIds.length, 'Expected seven distinct implemented letters');
 assert(JSON.stringify(letterIds.slice().sort()) === JSON.stringify(Object.keys(formBaseline).sort()), 'Letter registry must preserve all implemented letters');
 
 const bootstrapJs = read('bootstrap.js');
@@ -102,7 +102,7 @@ for (const letterId of letterIds) {
 
 const reservedFolders = fs.readdirSync(path.join(root, 'letters'), { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && !letterIds.includes(entry.name));
-assert(reservedFolders.length === 128, 'Preserve all 128 reserved future-letter folders');
+assert(reservedFolders.length === 127, 'Preserve all 127 reserved future-letter folders');
 for (const entry of reservedFolders) {
   assert(fs.existsSync(path.join(root, 'letters', entry.name, '.gitkeep')), `${entry.name} needs a placeholder so Git retains the future-letter folder`);
 }
