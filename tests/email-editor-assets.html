@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Email editor asset checks</title>
+<link rel="stylesheet" href="../styles.css"><main><h1>Email editor asset checks</h1><pre id="result">Running checks…</pre><form id="editors"></form></main>
+<script src="../shared/email-editor.js"></script><script src="../letters/document-delivery-notification-letter/letter-module.js"></script><script>
+(async () => {
+  const result = document.getElementById('result');
+  let count = 0;
+  const assert = (condition, message) => { if (!condition) throw new Error(message); count++; };
+  try {
+    const template = await (await fetch('../shared/email-editor.html',{cache:'no-store'})).text();
+    const xsl = '<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:variable name="enabled" select="notification_data/enabled"/><xsl:template match="/"><html><body><xsl:call-template name="head"/><div class="messageBody"><p>First letter text</p><p>Title: <xsl:value-of select="notification_data/title"/></p><xsl:if test="$enabled = \'yes\'"><p>Available today</p></xsl:if><xsl:for-each select="notification_data/items/item"><p><xsl:value-of select="name"/></p></xsl:for-each></div><xsl:call-template name="lastFooter"/></body></html></xsl:template></xsl:stylesheet>';
+    const xml = '<notification_data><general_data><letter_name>First notice</letter_name></general_data><organization_unit><name>Example Library</name></organization_unit><title>First book</title><isbn/><enabled>yes</enabled><items><item><name>Copy A</name></item><item><name>Copy B</name></item></items></notification_data>';
+    const secondXsl = xsl.replaceAll('First letter text', 'Second letter text').replaceAll('notification_data/title','notification_data/due_date');
+    const secondXml = '<notification_data><due_date>2027-01-15</due_date><fee>5.00</fee><enabled>no</enabled></notification_data>';
+    const first = window.EmailEditor.create({letterId:'first-email'});
+    const second = window.EmailEditor.create({letterId:'second-email'});
+    const paths = [];
+    await Promise.all([
+      first.prepareEditorAssets({templateFile:'first.xsl', sampleFile:'first.xml', loadText: async file => {paths.push(file); return file.endsWith('.xsl') ? xsl : xml;}}),
+      second.prepareEditorAssets({templateFile:'second.xsl', sampleFile:'second.xml', loadText: async file => {paths.push(file); return file.endsWith('.xsl') ? secondXsl : secondXml;}})
+    ]);
+    assert(paths.length === 4 && paths.includes('second.xml'), 'Load each letter’s own two source files');
+    const firstForm = first.composeQuestions('<template data-letter-questions><div data-email-editor></div></template>', template).replace('<template data-letter-questions>', '').replace('</template>', '');
+    const secondForm = second.composeQuestions('<template data-letter-questions><div data-email-editor></div></template>', template).replace('<template data-letter-questions>', '').replace('</template>', '');
+    assert(firstForm.includes('xml-notification_data-isbn'), 'Discover blank XML fields');
+    assert(firstForm.includes('xml-notification_data-title') && !firstForm.includes('xml-notification_data-due_date'), 'First editor uses only its XML fields');
+    assert(secondForm.includes('xml-notification_data-due_date') && !secondForm.includes('xml-notification_data-title'), 'Second editor has independent metadata');
+    assert(!firstForm.includes('loginMethod') && !secondForm.includes('download-link'), 'General emails do not inherit digital delivery controls');
+    assert(first.defaultEmailBody.includes('First letter text') && second.defaultEmailBody.includes('Second letter text'), 'Each default body comes from its own XSL');
+    const state = {emailBody: first.defaultEmailBody};
+    const generated = first.applyEmailBodyToTemplate(xsl, state);
+    assert(generated.includes('for-each') && generated.includes('$enabled'), 'Preserve source loops and conditions in generated XSL');
+    assert(!first.renderEmailBody(JSON.stringify([{source:'unknown', markup:'<script>unsafe<\/script>'}]), {}).includes('unsafe'), 'Only original registered source fragments can compile');
+    const preview = first.buildFallbackPreview(xml, state, generated);
+    assert(preview.includes('First book') && preview.includes('Copy A') && preview.includes('Copy B') && preview.includes('Available today'), 'Preview evaluates the selected sample, variables, conditions, and repeated values');
+    assert(!first.buildFallbackPreview(xml.replace('<enabled>yes</enabled>','<enabled>no</enabled>'), state, generated).includes('Available today'), 'Preview respects false conditions');
+    assert(first.buildFallbackPreview(xml, state, generated.replaceAll('xsl:for-each','xsl:unsupported')).includes('Preview unavailable'), 'Unsupported instructions must produce a clear preview notice');
+    document.getElementById('editors').innerHTML = firstForm + secondForm;
+    first.initializeQuestions(document.getElementById('editors'));
+    second.initializeQuestions(document.getElementById('editors'));
+    assert(document.querySelector('[data-letter-question="first-email"] .email-message-editor').textContent.includes('First letter text'), 'First editor loads original text');
+    assert(document.querySelector('[data-letter-question="second-email"] .email-message-editor').textContent.includes('Second letter text'), 'Second editor loads its different original text');
+    const firstPane = document.querySelector('[data-letter-question="first-email"] .email-message-editor');
+    firstPane.querySelector('p').textContent = 'Edited first letter'; firstPane.dispatchEvent(new Event('input', {bubbles:true}));
+    const edited = document.querySelector('[data-letter-question="first-email"] [name="emailBody"]').value;
+    assert(first.renderEmailBody(edited, {}).includes('Edited first letter') && first.renderEmailBody(edited, {}).includes('for-each'), 'Editing literal text retains protected template logic');
+    assert(document.querySelector('[data-letter-question="second-email"] .email-message-editor').textContent.includes('Second letter text'), 'Editing one instance leaves the other intact');
+    const condition = firstPane.querySelector('.email-condition-section');
+    const conditionBody = condition.querySelector('[data-email-section-body]');
+    assert(conditionBody.isContentEditable && condition.querySelector('.email-condition-heading').contentEditable === 'inherit', 'Conditional wording is editable within a protected section');
+    conditionBody.querySelector('p').innerHTML = 'Edited condition <strong>bold wording</strong>';
+    conditionBody.dispatchEvent(new Event('input',{bubbles:true}));
+    const conditionState = {emailBody:document.querySelector('[data-letter-question="first-email"] [name="emailBody"]').value};
+    const conditionCode = first.applyEmailBodyToTemplate(xsl,conditionState);
+    const conditionDoc = new DOMParser().parseFromString(conditionCode,'application/xml');
+    const editedIf = Array.from(conditionDoc.getElementsByTagNameNS('http://www.w3.org/1999/XSL/Transform','if')).find(node=>node.getAttribute('test') === "$enabled = 'yes'");
+    assert(editedIf?.textContent.includes('Edited condition') && editedIf.querySelector('strong')?.textContent === 'bold wording', 'Edited wording and formatting remain inside the original condition');
+    assert(first.buildFallbackPreview(xml,conditionState,conditionCode).includes('bold wording') && !first.buildFallbackPreview(xml.replace('<enabled>yes</enabled>','<enabled>no</enabled>'),conditionState,conditionCode).includes('bold wording'), 'Edited conditional content appears only when its original rule matches');
+    assert(!conditionCode.includes('Condition details') && !conditionCode.includes('email-condition'), 'Condition headings and controls are editor-only');
+    const detailsButton = condition.querySelector('[data-email-condition-details]'); detailsButton.click();
+    assert(!condition.querySelector('[data-email-condition-rule]').hidden && detailsButton.getAttribute('aria-expanded') === 'true', 'Condition details disclose the protected rule');
+    assert(firstPane.querySelector('[data-email-source]').title === 'Sample: First book', 'Metadata bubbles expose sample values on hover');
+
+    const override = window.EmailEditor.create({letterId:'override-email', defaultEmailBody:JSON.stringify([{tag:'p',children:[{text:'Approved custom default'}]}])});
+    await override.prepareEditorAssets({templateFile:'first.xsl',sampleFile:'first.xml',loadText:async file=>file.endsWith('.xsl')?xsl:xml});
+    assert(override.defaultEmailBody.includes('Approved custom default'), 'Preserve an explicitly configured custom default');
+    assert(firstForm.includes('Do you want to use existing XSL and XML?') && firstForm.includes('data-email-existing-xsl') && firstForm.includes('data-email-existing-xml'), 'Every reusable email form includes source inputs');
+    first.applySessionSources('', secondXml);
+    assert(first.getSessionTemplate() === null && first.getSessionSampleXml() === secondXml, 'XML-only replacement leaves default XSL active');
+    assert(firstPane.textContent.includes('Edited first letter'), 'XML-only replacement preserves current message edits');
+    assert(second.getSessionSampleXml() === null, 'Replacement XML is isolated to its letter');
+    first.applySessionSources(secondXsl, '');
+    assert(first.getSessionTemplate() === secondXsl && first.getSessionSampleXml() === null, 'XSL-only replacement leaves default XML active');
+    assert(firstPane.textContent.includes('Second letter text'), 'Replacement XSL becomes the editable starting point');
+    first.applySessionSources(secondXsl, secondXml);
+    assert(first.getSessionTemplate() === secondXsl && first.getSessionSampleXml() === secondXml, 'Both replacements can be applied together');
+    for (const [badXsl,badXml] of [[secondXsl,'<broken>'],['<not-a-stylesheet/>',secondXml]]) {
+      let rejected = false;
+      try {first.applySessionSources(badXsl,badXml);} catch (_) {rejected = true;}
+      assert(rejected && first.getSessionTemplate() === secondXsl && first.getSessionSampleXml() === secondXml, 'Invalid source pairs leave both active documents intact');
+    }
+    first.resetQuestions({restoreSources:true});
+    assert(first.getSessionTemplate() === null && first.getSessionSampleXml() === null && firstPane.textContent.includes('First letter text'), 'Full reset restores both defaults and the original editor body');
+    assert(!document.querySelector('[data-letter-question="first-email"] .email-metadata-tools').textContent.includes('Due Date'), 'Full reset restores original metadata choices');
+    const curated = window.EmailEditor.create({letterId:'curated-email', metadataTokens:{title:{label:'Title',paths:['notification_data/title']}}, defaultEmailBody:JSON.stringify([{tag:'p',children:[{text:'Curated message'}]}])});
+    await curated.prepareEditorAssets({templateFile:'first.xsl',sampleFile:'first.xml',loadText:async file=>file.endsWith('.xsl')?xsl:xml});
+    const curatedMarkup = () => {
+      const content = document.createElement('template'); content.innerHTML = curated.composeQuestions('<div data-email-editor></div>', template); return content.content;
+    };
+    let curatedUi = curatedMarkup();
+    assert(curatedUi.querySelectorAll('.email-recommended-metadata button').length === 1 && curatedUi.querySelector('[data-email-metadata-field]').options.length > 2, 'Default XML fields belong in the full dropdown while curated recommendations stay compact');
+    curated.applySessionSources('', '<notification_data><extra_field>Extra</extra_field><blank_field/></notification_data>');
+    curatedUi = curatedMarkup();
+    assert(curatedUi.querySelectorAll('.email-recommended-metadata button').length === 1 && curatedUi.querySelector('.email-recommended-metadata button').textContent === 'Title', 'Pasting XML must preserve the original recommended choices');
+    assert(curatedUi.querySelector('[data-email-metadata-field]').options.length === 3 && curatedUi.textContent.includes('Blank Field'), 'The full dropdown updates to the replacement XML and retains blank fields');
+    const labelXsl = xsl.replace('First letter text', 'Before @@title@@: @@your_request@@. <xsl:text>@@CALL_NUMBER@@</xsl:text>').replace('Available today', '@@conditional_label@@');
+    first.applySessionSources(labelXsl, '');
+    const labels = Array.from(firstPane.querySelectorAll('.email-label-token')).map(node=>node.textContent);
+    assert(labels.includes('Title Label') && labels.includes('Your Request Label') && labels.includes('Call Number Label'), 'Imported text and xsl:text markers become readable individual Alma label bubbles');
+    assert(firstPane.querySelector('.email-condition-section .email-label-token').textContent === 'Conditional Label Label', 'Labels inside protected XSL blocks must also be visible as label bubbles');
+    const labelBody = document.querySelector('[data-letter-question="first-email"] [name="emailBody"]').value;
+    const labelOutput = first.renderEmailBody(labelBody, {});
+    assert(labelOutput.includes('@@title@@') && labelOutput.includes('@@your_request@@') && labelOutput.includes('@@CALL_NUMBER@@') && !labelOutput.includes('email-label-token'), 'Editor label captions must never replace the real Alma keys in exported XSL');
+    firstPane.querySelector('p').append(document.createTextNode(' @@typed_label@@'));
+    firstPane.dispatchEvent(new Event('input',{bubbles:true}));
+    assert(Array.from(firstPane.querySelectorAll('.email-label-token')).some(node=>node.textContent === 'Typed Label Label'), 'Newly entered label markers must turn into bubbles too');
+    const metadataMarkup = curated.renderEmailBody(JSON.stringify([{token:'title'}]), {});
+    assert(!metadataMarkup.includes('<xsl:text>Title') && metadataMarkup.includes('normalize-space(notification_data/title)'), 'Metadata inserts compile only the XML value and no caption');
+    assert(firstPane.querySelector('.email-label-token').textContent.endsWith(' Label'), 'Separate Alma labels keep their Label suffix');
+    const delivery = window.letterModules['document-delivery-notification-letter'];
+    await delivery.prepareEditorAssets({templateFile:delivery.definition.templateFile,sampleFile:Object.values(delivery.previewSamples)[0].file,loadText:async file => (await fetch(new URL(file, location.origin + '/'),{cache:'no-store'})).text()});
+    assert(delivery.defaultEmailBody.includes('"label":"your_request"') && delivery.defaultEmailBody.includes('"label":"sincerely"'), 'Document Delivery defaults must import the original Alma labels from its base XSL');
+    assert(!delivery.defaultEmailBody.includes('Your request for a digital version of the following material has been completed.'), 'The old custom message must not replace the restored base XSL');
+    assert(!delivery.defaultEmailBody.includes("Condition: ' '"), 'Literal XSL spacing is editable text rather than a misleading condition bubble');
+    assert(delivery.renderEmailBody(delivery.defaultEmailBody,{}).includes('notification_data/terms_of_use'), 'Document Delivery defaults must retain the source conditional sections');
+    for (const loginMethod of ['local','saml','cas']) {
+      const code = delivery.renderEmailBody(delivery.defaultEmailBody, {loginMethod});
+      for (const other of ['local','saml','cas']) {
+        const section = `test="notification_data/download_url_${other} != ''"`;
+        assert(code.includes(section) === (other === loginMethod), 'Generated base-template sections must match the selected login method');
+      }
+    }
+    const defaultTemplate = await (await fetch(new URL(delivery.definition.templateFile, location.origin + '/'),{cache:'no-store'})).text();
+    const templateDocument = new DOMParser().parseFromString(defaultTemplate,'application/xml');
+    const conditions = Array.from(templateDocument.querySelector('.messageBody').children[0].children).filter(node=>node.namespaceURI==='http://www.w3.org/1999/XSL/Transform');
+    const captions = conditions.map(node=>delivery.sourceCaption(node));
+    assert(captions.includes('Condition: Terms of Use') && captions.includes('Condition: Borrowing Terms') && captions.includes('Condition: Maximum Views'), 'The original letter sections must have descriptive Condition captions');
+    assert(captions.every(caption=>caption.startsWith('Condition: ')) && !captions.some(caption=>caption.includes('Conditional letter content')), 'All protected source captions must use the requested Condition prefix');
+    const importedTitle = firstPane.querySelector('.email-detail-token[data-email-source]');
+    assert(importedTitle && importedTitle.textContent === 'Title' && !importedTitle.classList.contains('email-source-token'), 'Imported XML values must use plain orange metadata bubbles rather than gray condition bubbles');
+    assert(Array.from(firstPane.querySelectorAll('.email-condition-section .email-detail-token')).some(node=>node.textContent === 'Name'), 'Conditions and loops must display their contained XML metadata as well as Alma labels');
+    const importedCode = first.renderEmailBody(document.querySelector('[data-letter-question="first-email"] [name="emailBody"]').value, {});
+    assert(importedCode.includes('select="notification_data/title"') && !importedCode.includes('email-detail-token'), 'Showing imported metadata must preserve original XSL references without exporting editor badges');
+    first.resetQuestions({restoreSources:true});
+    const firstGroup = firstPane.closest('fieldset');
+    const titleField = Array.from(firstGroup.querySelector('[data-email-condition-field]').options).find(option=>option.textContent.startsWith('Title -')).value;
+    const customCondition = (operator,value='')=>({condition:{field:titleField,operator,value},children:[{tag:'p',children:[{text:'CUSTOM CONDITION MESSAGE'}]}]});
+    for (const [operator,value,present] of [['notEmpty','',true],['empty','',false],['equals','First book',true],['notEquals','First book',false],['contains','book',true],['greater','10',false],['less','10',false]]) {
+      const customState = {emailBody:JSON.stringify([customCondition(operator,value)])};
+      const output = first.applyEmailBodyToTemplate(xsl,customState);
+      assert(first.buildFallbackPreview(xml,customState,output).includes('CUSTOM CONDITION MESSAGE') === present, 'Custom '+operator+' rules evaluate against the chosen variable');
+    }
+    for (const blankXml of [xml.replace('<title>First book</title>','<title>   </title>'),xml.replace('<title>First book</title>','')]) {
+      const customState = {emailBody:JSON.stringify([customCondition('empty')])};
+      assert(first.buildFallbackPreview(blankXml,customState,first.applyEmailBodyToTemplate(xsl,customState)).includes('CUSTOM CONDITION MESSAGE'), 'Empty rules match missing and whitespace-only variables');
+    }
+    for (const operator of ['greater','less']) {
+      const customState = {emailBody:JSON.stringify([customCondition(operator,operator === 'greater' ? '10' : '30')])};
+      assert(first.buildFallbackPreview(xml.replace('First book','20'),customState,first.applyEmailBodyToTemplate(xsl,customState)).includes('CUSTOM CONDITION MESSAGE'), 'Numeric '+operator+' rules compare numbers');
+    }
+    const quoted = `Reader's "copy" & <notes>`;
+    const quotedState = {emailBody:JSON.stringify([customCondition('equals',quoted)])};
+    const quotedXml = xml.replace('First book', 'Reader\'s &quot;copy&quot; &amp; &lt;notes&gt;');
+    assert(first.buildFallbackPreview(quotedXml,quotedState,first.applyEmailBodyToTemplate(xsl,quotedState)).includes('CUSTOM CONDITION MESSAGE'), 'Comparison strings containing both quotes and XML markup remain safe literal values');
+    let invalidRuleRejected = false;
+    try { first.renderEmailBody(JSON.stringify([{condition:{field:'unknown',operator:'empty'},children:[{text:'Do not show unconditionally'}]}]),{}); } catch (_) {invalidRuleRejected=true;}
+    assert(invalidRuleRejected,'Unknown condition fields cannot turn guarded wording into unconditional output');
+    const variableSelect = firstGroup.querySelector('[data-email-condition-field]'); variableSelect.value = titleField; variableSelect.dispatchEvent(new Event('change',{bubbles:true}));
+    assert(!firstGroup.querySelector('[data-email-add-condition]').disabled, 'Choosing a variable enables condition insertion');
+    firstGroup.querySelector('[data-email-add-condition]').click();
+    const inserted = firstPane.querySelector('[data-email-condition]');
+    assert(inserted && inserted.querySelector('[data-email-section-body]').isContentEditable, 'Insert condition creates an editable section in the document');
+    inserted.querySelector('[data-email-section-body]').textContent='Inserted wording'; inserted.dispatchEvent(new Event('input',{bubbles:true}));
+    const insertedCode = first.renderEmailBody(firstGroup.querySelector('[name="emailBody"]').value,{});
+    const insertedDoc = new DOMParser().parseFromString('<root xmlns:xsl="http://www.w3.org/1999/XSL/Transform">'+insertedCode+'</root>','application/xml');
+    assert(Array.from(insertedDoc.getElementsByTagNameNS('http://www.w3.org/1999/XSL/Transform','if')).some(node=>node.textContent==='Inserted wording' && node.getAttribute('test').includes('normalize-space')), 'Typing in an inserted section exports wording under its generated XSL condition');
+    firstGroup.querySelector('[data-email-command="undo"]').click();
+    assert(!firstPane.textContent.includes('Inserted wording') && firstPane.querySelector('[data-email-condition]'), 'Undo restores the previous conditional message');
+    firstGroup.querySelector('[data-email-command="redo"]').click();
+    assert(firstPane.textContent.includes('Inserted wording'), 'Redo preserves the custom condition and wording');
+    const layoutEditor = window.EmailEditor.create({letterId:'layout-email'});
+    const layoutXsl = xsl.replace(/<div class="messageBody">[\s\S]*?<\/div>/, '<div class="messageBody"><table border="0"><tr><td>@@title@@: <xsl:value-of select="notification_data/title"/></td></tr><xsl:if test="$enabled = \'yes\'"><tr><td>@@title@@: <xsl:value-of select="notification_data/title"/></td></tr></xsl:if></table></div>');
+    await layoutEditor.prepareEditorAssets({templateFile:'layout.xsl',sampleFile:'layout.xml',loadText:async file=>file.endsWith('.xsl') ? layoutXsl : xml});
+    document.getElementById('editors').insertAdjacentHTML('beforeend',layoutEditor.composeQuestions('<div data-email-editor></div>',template));
+    layoutEditor.initializeQuestions(document.getElementById('editors'));
+    const layoutPane = document.querySelector('[data-letter-question="layout-email"] .email-message-editor');
+    assert(Array.from(layoutPane.querySelectorAll('.email-layout-td')).every(cell=>cell.firstElementChild?.tagName === 'P'), 'Imported layout cells use paragraphs so Enter cannot clone side-by-side cells');
+    assert(layoutPane.querySelector('.email-condition-body .email-layout-td > p [data-email-source]'), 'Metadata inside conditional table cells also has a paragraph editing context');
+        if (new URLSearchParams(location.search).has('enter')) {
+      const conditional = new URLSearchParams(location.search).get('enter') === 'conditional';
+      const chip = layoutPane.querySelector(conditional ? '.email-condition-body [data-email-source]' : '[data-email-source]');
+      (conditional ? chip.closest('[data-email-section-body]') : layoutPane).focus(); const caret = document.createRange(); caret.setStartAfter(chip); caret.collapse(true);
+      getSelection().removeAllRanges(); getSelection().addRange(caret);
+    }
+    result.textContent = 'Passed '+count+' source, metadata, preview, and editor isolation checks.';
+  } catch(error) {result.textContent='FAILED after '+count+' checks: '+error.message; console.error(error);}
+})();
+</script></html>

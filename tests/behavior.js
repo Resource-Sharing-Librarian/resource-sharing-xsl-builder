@@ -29,6 +29,7 @@ function loadGenerator(sourceRoot = projectRoot, formHarness = null, configureMo
       return { ok: true, async text() { return fs.readFileSync(filePath, 'utf8'); } };
     }
   });
+  vm.runInContext(fs.readFileSync(path.join(sourceRoot, 'shared/email-editor.js'), 'utf8'), context);
   for (const entry of fs.readdirSync(path.join(sourceRoot, 'letters'), { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     const modulePath = path.join(sourceRoot, 'letters', entry.name, 'letter-module.js');
@@ -43,6 +44,16 @@ function loadGenerator(sourceRoot = projectRoot, formHarness = null, configureMo
   assert(eventWiringStart > 0, 'Cannot locate the app event wiring boundary');
   vm.runInContext(source.slice(0, eventWiringStart), context, { filename: appPath });
   return context;
+}
+
+
+function readQuestions(letterId) {
+  const markup = fs.readFileSync(path.join(projectRoot, 'letters', letterId, 'questions.html'), 'utf8');
+  if (!markup.includes('data-email-editor')) return markup;
+  const context = vm.createContext({window: {}});
+  vm.runInContext(fs.readFileSync(path.join(projectRoot, 'shared/email-editor.js'), 'utf8'), context);
+  vm.runInContext(fs.readFileSync(path.join(projectRoot, 'letters', letterId, 'letter-module.js'), 'utf8'), context);
+  return context.window.letterModules[letterId].composeQuestions(markup, fs.readFileSync(path.join(projectRoot, 'shared/email-editor.html'), 'utf8'));
 }
 
 function sha256(text) {
@@ -133,7 +144,7 @@ function createFormHarness() {
   }
 
   for (const letterId of Object.keys(fixture.letters)) {
-    const markup = fs.readFileSync(path.join(projectRoot, 'letters', letterId, 'questions.html'), 'utf8');
+    const markup = readQuestions(letterId);
     for (const question of getFormSignature(markup, letterId, []).questions) {
       const dataset = Object.fromEntries(Object.entries(question.attributes)
         .filter(([name]) => name.startsWith('data-'))
@@ -292,7 +303,7 @@ async function validateFormState(fixture) {
 function validateForms() {
   const fixture = JSON.parse(fs.readFileSync(formFixturePath, 'utf8'));
   for (const [letterId, expected] of Object.entries(fixture.letters)) {
-    const markup = fs.readFileSync(path.join(projectRoot, 'letters', letterId, 'questions.html'), 'utf8');
+    const markup = readQuestions(letterId);
     const questionTemplate = markup.match(/<template data-letter-questions>([\s\S]*?)<\/template>/);
     const previewTemplate = markup.match(/<template data-letter-preview-samples>([\s\S]*?)<\/template>/);
     assert(questionTemplate, `${letterId} needs its own question template`);
@@ -389,8 +400,11 @@ function expectedOutput(generator, testCase) {
 async function validateEmailBodyEditor(generator) {
   const letterType = 'document-delivery-notification-letter';
   const module = generator.window.letterModules[letterType];
-  const validState = { letterType, loginMethod: 'saml', departmentEmail: 'ill+books@example.edu', emailBody: module.defaultEmailBody };
-  assert.equal(module.validateState(validState), null, 'The initial email message must be ready to customize');
+  assert.deepEqual(plain(module.validateSetup({loginMethod:'',departmentEmail:'ill@example.edu',downloadLinkText:'View Digital Item'})).fields, ['loginMethod'], 'Document Delivery must require an explicit login method before the editor opens');
+  assert.equal(module.validateSetup({loginMethod:'saml',departmentEmail:'ill@example.edu',downloadLinkText:'View Digital Item',emailBody:''}), null, 'Setup validation must not require an edited email before the editor opens');
+  assert(readQuestions(letterType).includes('data-document-delivery-editor-step') && readQuestions(letterType).includes('data-document-delivery-submit-email'), 'Document Delivery must provide a separate editor step and email submit button');
+  const validState = { letterType, loginMethod: 'saml', departmentEmail: 'ill+books@example.edu', emailBody: JSON.stringify([{tag:'p',children:[{text:'Hello '},{token:'patron-first-name'},{text:' '},{token:'patron-last-name'}]}]) };
+  assert.equal(module.validateState(validState), null, 'An edited message must be ready to customize');
   const defaultXsl = await generator.getTemplateText(validState);
   assert(!/<xsl:call-template\b[^>]*name="senderReceiver"/.test(defaultXsl),
     'The generated email must not add a built-in recipient line above its greeting');
@@ -399,7 +413,7 @@ async function validateEmailBodyEditor(generator) {
   assert(defaultXsl.includes('<xsl:text>Hello </xsl:text>')
     && defaultXsl.includes('notification_data/user_for_printing/first_name')
     && defaultXsl.includes('notification_data/user_for_printing/last_name'),
-    'The default email must keep its personalized Hello greeting');
+    'An explicitly edited greeting must retain its patron name fields');
   for (const value of ['', 'not JSON', '{}', '[]', '[null]', '[{"text":"   "}]', '[{"tag":"p","children":[{"tag":"br"}]}]']) {
     assert.deepEqual(plain(module.validateState({ ...validState, emailBody: value })).fields, ['emailBody'],
       'An empty or unreadable message must ask the user to enter email text');
@@ -451,13 +465,23 @@ async function validateEmailBodyEditor(generator) {
 function validateEmailMetadata(generator) {
   const letterType = 'document-delivery-notification-letter';
   const module = generator.window.letterModules[letterType];
-  const markup = fs.readFileSync(path.join(projectRoot, 'letters', letterType, 'questions.html'), 'utf8');
+  const markup = readQuestions(letterType);
   const buttons = controls(markup).filter(control => control.attributes['data-email-insert']);
   const expectedTokens = [...Object.keys(module.metadataTokens), ...Object.keys(module.miscTokens), 'download-link', 'department-email'];
   assert.deepEqual(buttons.map(button => button.attributes['data-email-insert']), expectedTokens,
     'Each metadata and email link insertion option must have exactly one button');
-  assert.equal(buttons.find(button => button.attributes['data-email-insert'] === 'item-title').text, 'Title: (Title)',
-    'The title insertion button must show the label and variable together');
+  assert.equal(buttons.find(button => button.attributes['data-email-insert'] === 'item-title').text, 'Title',
+    'The title insertion button must show only the field name');
+  for (const selected of ['local','saml','cas']) {
+    for (const method of ['local','saml','cas']) {
+      const fragment = `<xsl:if xmlns:xsl="http://www.w3.org/1999/XSL/Transform" test="notification_data/download_url_${method} != ''"><p>${method}</p></xsl:if>`;
+      assert.equal(module.isSourceVisible(fragment, {loginMethod:selected}), selected === method, 'Only the chosen login section may be visible');
+    }
+    assert(module.isSourceVisible('<xsl:if test="notification_data/terms_of_use != \'\'">Terms</xsl:if>', {loginMethod:selected}), 'Unrelated conditions must remain visible');
+  }
+  for (const [key, caption] of [['terms_of_use','Terms of Use'], ['borrowing_terms','Borrowing Terms'], ['max_num_of_views','Maximum Views'], ['for_saml_users','SAML Download Link']]) {
+    assert.equal(module.sourceCaption({textContent: '@@' + key + '@@', localName:'if'}), 'Condition: ' + caption, 'Protected source sections must have meaningful Condition captions');
+  }
   const preferredFields = {
     'item-title': 'title',
     author: 'author', 'journal-title': 'journal_title', year: 'year', volume: 'volume', issue: 'issue', pages: 'pages',
@@ -475,14 +499,16 @@ function validateEmailMetadata(generator) {
     assert(compiled.includes(`<xsl:value-of select="normalize-space(${path})"/>`),
       `${token}: emit XML data with incidental whitespace removed`);
     assert(compiled.startsWith('<xsl:if test="') && compiled.endsWith('</xsl:if>') && !compiled.includes('<xsl:otherwise>'),
-      `${token}: label and value must share one guard without an empty-value fallback`);
-    assert.equal((compiled.match(new RegExp(`<xsl:text>${module.metadataTokens[token].label}: </xsl:text>`, 'g')) || []).length, 1,
-      `${token}: the generated email must contain exactly one label for the variable`);
+      `${token}: the value must be guarded without an empty-value fallback`);
+    assert.equal((compiled.match(new RegExp(`<xsl:text>${module.metadataTokens[token].label}: </xsl:text>`, 'g')) || []).length, 0,
+      `${token}: the generated email must not add a built-in label to the variable`);
     assert.equal(buttons.find(button => button.attributes['data-email-insert'] === token).text,
-      `${module.metadataTokens[token].label}: (${module.metadataTokens[token].label})`, `${token}: the insertion label must match the editor chip`);
+      module.metadataTokens[token].label, `${token}: the insertion name must match the value-only editor chip`);
     assert.equal(module.validateState({ loginMethod: 'saml', departmentEmail: 'ill@example.edu', emailBody: JSON.stringify([{ token }]) }), null,
       `${token}: metadata chips must count as editable email content`);
   }
+  const separate = module.renderEmailBody(JSON.stringify([{label:'title'},{text:': '},{token:'item-title'}]), {});
+  assert(separate.includes('@@title@@') && !separate.includes('<xsl:text>Title: </xsl:text>'), 'A separately added Alma label must retain its own marker without duplicating a built-in metadata caption');
   const year = module.renderEmailBody(JSON.stringify([{ token: 'year' }]), {});
   const yearPaths = [
     'notification_data/resource_sharing_request/flat_d/year',
@@ -527,14 +553,14 @@ function validateEmailMetadata(generator) {
   assert(prose.startsWith('<p><xsl:text>Keep this prose.</xsl:text>'),
     'Ordinary email prose must stay visible when nearby metadata is empty');
   const defaultBody = render(JSON.parse(module.defaultEmailBody));
-  assert.equal((defaultBody.match(/<xsl:text>Title: <\/xsl:text>/g) || []).length, 1,
-    'The initial email must not duplicate the label already carried by its Title chip');
+  assert.equal((defaultBody.match(/<xsl:text>Title: <\/xsl:text>/g) || []).length, 0,
+    'The initial email must use value-only Title metadata');
 }
 
 function validateEmailMisc(generator) {
   const letterType = 'document-delivery-notification-letter';
   const module = generator.window.letterModules[letterType];
-  const markup = fs.readFileSync(path.join(projectRoot, 'letters', letterType, 'questions.html'), 'utf8');
+  const markup = readQuestions(letterType);
   const misc = markup.match(/<div[^>]*aria-label="Insert misc\."[^>]*>([\s\S]*?)<\/div>/);
   assert(misc, 'The email editor must group patron details under Insert misc.');
   const buttons = controls(misc[1]);
@@ -573,7 +599,7 @@ function validateEmailMisc(generator) {
 async function validateDownloadLinkText(generator) {
   const letterType = 'document-delivery-notification-letter';
   const module = generator.window.letterModules[letterType];
-  const markup = fs.readFileSync(path.join(projectRoot, 'letters', letterType, 'questions.html'), 'utf8');
+  const markup = readQuestions(letterType);
   const fields = controls(markup).filter(control => control.attributes.name);
   const loginIndex = fields.findIndex(control => control.attributes.name === 'loginMethod');
   const labelField = fields[loginIndex + 1];
@@ -649,6 +675,17 @@ async function validateEmailFormatting(generator) {
       `${fontSize}: supported font sizes must be retained`);
   }
   const transparent = render([{ tag: 'span', style: { backgroundColor: 'transparent' }, children: [{ text: 'No highlight' }] }]);
+  for (const border of ['none', '1px solid #687582', 'url(https://example.edu/tracker)']) {
+    const table = render([{ tag: 'table', style: {border}, children: [{tag: 'tbody', children: [{tag: 'tr', children: [
+      {tag: 'td', style: {border}, children: [{text: 'First cell'}]},
+      {tag: 'td', style: {border}, children: [{tag: 'br'}]}
+    ]}]}]}]);
+    assert(table.includes('<table ') && table.includes('<tbody><tr>') && (table.match(/<td /g) || []).length === 2,
+      'Email tables must preserve their rows, populated cells, and empty cells');
+    assert.equal(declarations(table, 'td').border, border === 'none' ? 'none' : '1px solid #687582',
+      'Table borders must retain the chosen visibility while rejecting arbitrary CSS');
+    assert(!table.includes('tracker') && !table.includes('show-table-guides'), 'Editing guides and unsafe table styling must not enter the email');
+  }
   assert.equal(declarations(transparent, 'span')['background-color'], 'transparent', 'Clearing a highlight must be represented without a retained highlight color');
   const unsafe = render([{ tag: 'span', style: {
     textAlign: 'right', color: 'expression(alert(1))', backgroundColor: 'url(https://example.edu/tracker)',
@@ -677,6 +714,42 @@ async function validateEmailFormatting(generator) {
     'The fully generated notification must include edited formatting and preserve its library footer');
 }
 
+function validateAlmaLabels(generator) {
+  const editor = generator.window.EmailEditor.create({letterId:'label-check'});
+  assert.equal(editor.almaLabelCaption('your_request'), 'Your Request Label');
+  assert.equal(editor.almaLabelCaption('TITLE'), 'Title Label');
+  const parts = plain(editor.splitAlmaLabels('Before @@title@@: @@your_request@@.'));
+  assert.deepEqual(parts, [{text:'Before '},{label:'title'},{text:': '},{label:'your_request'},{text:'.'}], 'Alma markers must be split individually without swallowing neighbouring wording or punctuation');
+  const markup = editor.renderEmailBody(JSON.stringify(parts), {});
+  assert(markup.includes('@@title@@') && markup.includes('@@your_request@@') && !markup.includes('Title Label') && !markup.includes('email-label-token'), 'Export must preserve Alma label keys without editor decorations');
+  assert.equal(editor.validateMessage({emailBody:JSON.stringify([{label:'title'}])}), null, 'An Alma label must count as message content');
+  assert(!editor.renderEmailBody(JSON.stringify([{label:'<script>unsafe</script>'}]), {}).includes('unsafe'), 'Invalid label keys must not inject markup');
+}
+
+function validateReusableEmailEditor(generator) {
+  const template = fs.readFileSync(path.join(projectRoot, 'shared/email-editor.html'), 'utf8');
+  const make = (letterId, path) => generator.window.EmailEditor.create({
+    letterId, defaultEmailBody: JSON.stringify([{tag: 'p', children: [{text: 'A general notification'}]}]),
+    metadataTokens: {title: {label: 'Title', paths: [path]}}
+  });
+  const first = make('example-email-one', 'notification_data/first_title');
+  const second = make('example-email-two', 'notification_data/second_title');
+  const questions = editor => editor.composeQuestions('<template data-letter-questions><div data-email-editor></div></template>', template);
+  for (const editor of [first, second]) {
+    const html = questions(editor);
+    assert(!/loginMethod|downloadLinkText|download-link|Local \/ LDAP|SAML|CAS/.test(html),
+      'General email editors must not include digital-delivery questions or download inserts');
+    assert(html.includes('data-email-table') && html.includes('data-email-color-trigger'), 'General emails must retain the complete formatting interface');
+    assert.equal(editor.validateMessage({emailBody: editor.defaultEmailBody}), null, 'General email content must validate without login settings');
+    assert(editor.validateMessage({emailBody: '[]'}), 'The shared editor must still reject an empty message');
+  }
+  const ids = html => Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]);
+  assert(!ids(questions(first)).some(id => ids(questions(second)).includes(id)), 'Multiple editor instances must have unique accessibility IDs');
+  const body = JSON.stringify([{tag: 'p', children: [{token: 'title'}]}]);
+  assert(first.renderEmailBody(body, {}).includes('notification_data/first_title') && !first.renderEmailBody(body, {}).includes('second_title'), 'One email must retain its own XML mapping');
+  assert(second.renderEmailBody(body, {}).includes('notification_data/second_title'), 'A second email must use its independent XML mapping');
+}
+
 function validateEmailColorPalettes(generator) {
   const letterType = 'document-delivery-notification-letter';
   const module = generator.window.letterModules[letterType];
@@ -699,7 +772,7 @@ function validateEmailColorPalettes(generator) {
       `${color}: selected text and highlight swatches must survive email export`);
   }
 
-  const markup = fs.readFileSync(path.join(projectRoot, 'letters', letterType, 'questions.html'), 'utf8');
+  const markup = readQuestions(letterType);
   assert(!/<input\b[^>]*type="color"/i.test(markup), 'Color selection must use swatches instead of a native color picker');
   const formControls = controls(markup);
   for (const [command, label, inputName, resetText] of [
@@ -756,7 +829,7 @@ async function validateEmailTemplateRegions(generator) {
   const source = fs.readFileSync(path.join(projectRoot, module.definition.templateFile), 'utf8');
   assert.deepEqual(detect(source), { header: true, footer: true }, 'The supplied default XSL must expose its header and footer');
 
-  const markup = fs.readFileSync(path.join(projectRoot, 'letters', letterType, 'questions.html'), 'utf8');
+  const markup = readQuestions(letterType);
   const editor = /<div\b[^>]*class="email-message-editor"[^>]*>\s*<\/div>/.exec(markup);
   assert(editor, 'The message must keep its own editable body element');
   const header = /<div\b[^>]*data-email-template-region="header"[^>]*>/.exec(markup);
@@ -786,6 +859,8 @@ async function run() {
   validateEmailMisc(generator);
   await validateDownloadLinkText(generator);
   await validateEmailFormatting(generator);
+  validateAlmaLabels(generator);
+  validateReusableEmailEditor(generator);
   validateEmailColorPalettes(generator);
   await validateEmailTemplateRegions(generator);
   const failures = [];
@@ -821,4 +896,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { loadGenerator, measureCase, getFormSignature, validateForms };
+module.exports = { loadGenerator, measureCase, getFormSignature, validateForms, readQuestions };

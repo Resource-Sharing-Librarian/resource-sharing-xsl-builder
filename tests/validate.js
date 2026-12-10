@@ -22,6 +22,10 @@ const returnSlipXsl = read('letters/resource-sharing-return-slip-letter/resource
 const shippingSlipXsl = read('letters/resource-sharing-shipping-slip-letter/resource-sharing-shipping-slip-letter.xsl');
 const fulHoldShelfRequestSlipXsl = read('letters/ful-hold-shelf-request-slip-letter/ful-hold-shelf-request-slip-letter.xsl');
 const stylesCss = read('styles.css');
+const documentDeliverySampleXml = read('letters/document-delivery-notification-letter/sample-document-delivery-notification.xml');
+assert(!/(cwlee|calstate|Christopher|csus|Sacramento|01CALS|::enc::|s3\.amazonaws|University of Regina|Archer Library)/i.test(documentDeliverySampleXml), 'Document Delivery sample XML should be anonymized');
+assert(documentDeliverySampleXml.includes('<name>Odinson, Thor</name>') && documentDeliverySampleXml.includes('thor.odinson@asgard.example.edu'), 'Document Delivery sample should use the same Thor Odinson patron as the other samples');
+assert(['CAS', 'local', 'SAML'].every(method => documentDeliverySampleXml.includes(`https://alma.olympus.example.edu/services/login?auth=${method}&amp;`)), 'Anonymized delivery links must retain all three login methods');
 const lettersReadme = read('letters/README.md');
 const sampleXml = read('letters/pull-slip-letter/sample-input.xml');
 const returnSlipSampleXml = read('letters/resource-sharing-return-slip-letter/sample-resource-sharing-return-slip.xml');
@@ -71,6 +75,7 @@ for (const letterId of letterIds) {
     assert(match[1] === letterId, `${letterId} contains a question owned by another letter`);
   }
   const isolatedContext = vm.createContext({ window: {} });
+  vm.runInContext(read('shared/email-editor.js'), isolatedContext);
   vm.runInContext(moduleSource, isolatedContext, { filename: `letters/${letterId}/letter-module.js` });
   const registeredIds = Object.keys(isolatedContext.window.letterModules || {});
   assert(registeredIds.length === 1 && registeredIds[0] === letterId, `${letterId} must register independently and only under its own ID`);
@@ -195,6 +200,6 @@ assert(shippingSlipModuleJs.includes('state.additionalPreventSpecificPodNames'),
 assert(shippingSlipModuleJs.includes('helpers.escapeXml(podName)'), 'Expected Shipping Slip pod print prevention to XML-escape the entered pod name');
 assert(shippingSlipModuleJs.includes('xsl:message terminate="yes"'), 'Expected Shipping Slip pod print prevention to stop the label with xsl:message');
 assert(lettersReadme.includes('letter-module.js'), 'Expected letters README to document the per-letter module pattern');
-assert(lettersReadme.includes('Hard rule: every letter must be wholly separate'), 'Expected letters README to document the letter isolation rule');
+assert(lettersReadme.includes('Keep letter-specific behavior separate') && lettersReadme.includes('shared/'), 'Expected letters README to document the letter isolation rule');
 
 console.log('Validation passed.');

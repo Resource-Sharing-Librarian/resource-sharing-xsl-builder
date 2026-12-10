@@ -279,13 +279,13 @@ function readFormState() {
   return readStateForLetter(form.elements.letterType.value);
 }
 
-function resetLetterFields() {
+function resetLetterFields({restoreSources = false} = {}) {
   Object.entries(defaultStates).forEach(([letterId, state]) => {
     for (const name of getLetterModule(letterId).stateFields) {
       getNamedFields(name).filter(field => field.closest('[data-letter-question]')?.dataset.letterQuestion === letterId)
         .forEach(field => { field.value = state[name]; });
     }
-    getLetterModule(letterId).resetQuestions?.();
+    getLetterModule(letterId).resetQuestions?.({restoreSources});
   });
 }
 
@@ -681,7 +681,8 @@ async function getTemplateText(state) {
     return applyTemplateReplacements(assembleScaffoldXsl(state), state);
   }
 
-  return applyTemplateReplacements(await loadTemplateSource(templateFile), state);
+  const customSource = getLetterModule(state.letterType)?.getSessionTemplate?.();
+  return applyTemplateReplacements(customSource || await loadTemplateSource(templateFile), state);
 }
 
 function syncPreviewSampleButtons() {
@@ -711,8 +712,10 @@ function syncSelectedPreviewSample() {
   }
 }
 
-async function getSampleXml(sampleType = selectedPreviewSample) {
-  const samples = getLetterModule(form.elements.letterType.value)?.previewSamples || {};
+async function getSampleXml(sampleType = selectedPreviewSample, letterType = form.elements.letterType.value) {
+  const customXml = getLetterModule(letterType)?.getSessionSampleXml?.();
+  if (customXml) return customXml;
+  const samples = getLetterModule(letterType)?.previewSamples || {};
   const sampleDefinition = samples[sampleType] || Object.values(samples)[0];
 
   if (sampleXmlCache[sampleDefinition.file]) {
@@ -1013,9 +1016,9 @@ async function renderTransformedOutput(xslText, state) {
     const buildFallback = getLetterModule(state.letterType)?.buildFallbackPreview;
     if (buildFallback) {
       try {
-        let xmlText = applyLibraryNameToPreviewXml(await getSampleXml(selectedPreviewSample), state);
+        let xmlText = applyLibraryNameToPreviewXml(await getSampleXml(selectedPreviewSample, state.letterType), state);
         if (!isEmailPreview) xmlText = applyCurrentDateToPreviewXml(xmlText);
-        const markup = buildFallback(xmlText, state);
+        const markup = buildFallback(xmlText, state, xslText);
         if (markup) {
           renderedPreview.innerHTML = markup;
           cleanPreviewPlaceholderLabels(renderedPreview);
@@ -1032,7 +1035,7 @@ async function renderTransformedOutput(xslText, state) {
   }
 
   try {
-    let xmlText = await getSampleXml(selectedPreviewSample);
+    let xmlText = await getSampleXml(selectedPreviewSample, state.letterType);
     xmlText = applyLibraryNameToPreviewXml(xmlText, state);
     if (!isEmailPreview) xmlText = applyCurrentDateToPreviewXml(xmlText);
     const parser = new DOMParser();
@@ -1063,9 +1066,9 @@ async function renderTransformedOutput(xslText, state) {
     console.error(error);
     const letterModule = getLetterModule(state.letterType);
     if (letterModule?.buildFallbackPreview) {
-      let xmlText = applyLibraryNameToPreviewXml(await getSampleXml(selectedPreviewSample), state);
+      let xmlText = applyLibraryNameToPreviewXml(await getSampleXml(selectedPreviewSample, state.letterType), state);
       if (!isEmailPreview) xmlText = applyCurrentDateToPreviewXml(xmlText);
-      const fallbackMarkup = letterModule.buildFallbackPreview(xmlText, state);
+      const fallbackMarkup = letterModule.buildFallbackPreview(xmlText, state, xslText);
       if (fallbackMarkup) {
         renderedPreview.innerHTML = fallbackMarkup;
         cleanPreviewPlaceholderLabels(renderedPreview);
@@ -1146,7 +1149,29 @@ async function refreshGeneratedPreviewFromCurrentState() {
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  render();
+  const state = readFormState();
+  const result = getLetterModule(state.letterType)?.handleFormSubmit?.(state, event);
+  if (result?.issue) {
+    clearAllFieldErrors();
+    const fields = result.issue.fields.map(name => getActiveField(name, state.letterType));
+    fields.forEach(field => setFieldError(field, result.issue.message));
+    fields[0]?.focus();
+    showToast(result.issue.message, 'error');
+    return;
+  }
+  if (!result?.handled) render();
+});
+
+form.addEventListener('letter-setup-changed', () => {
+  preview.textContent = '';
+  renderedPreview.innerHTML = '';
+  updateXslLineCount('');
+});
+
+form.addEventListener('email-sources-applied', () => {
+  preview.textContent = '';
+  renderedPreview.innerHTML = '';
+  updateXslLineCount('');
 });
 
 form.addEventListener('input', (event) => {
@@ -1255,7 +1280,7 @@ downloadXslButton.addEventListener('click', () => {
 
 resetButton.addEventListener('click', () => {
   window.requestAnimationFrame(() => {
-    resetLetterFields();
+    resetLetterFields({restoreSources: true});
     form.elements.letterType.value = '';
 
     clearAdditionalPodFields();

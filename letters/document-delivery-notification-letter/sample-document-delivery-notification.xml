@@ -4,18 +4,18 @@
     <borrowing_document_delivery_max_num_of_views>99</borrowing_document_delivery_max_num_of_views>
     <delivery_time/>
     <digital_document_delivery>false</digital_document_delivery>
-    <download_url_cas>https://csu-csus.alma.exlibrisgroup.com/services/login?auth=CAS&amp;idpCode=&amp;digitalDoc=27957026___</download_url_cas>
-    <download_url_local>https://csu-csus.alma.exlibrisgroup.com/services/login?auth=local&amp;digitalDoc=27957026___</download_url_local>
+    <download_url_cas>https://alma.olympus.example.edu/services/login?auth=CAS&amp;idpCode=&amp;digitalDoc=10000001___</download_url_cas>
+    <download_url_local>https://alma.olympus.example.edu/services/login?auth=local&amp;digitalDoc=10000001___</download_url_local>
     <download_url_ncip/>
     <download_url_no_authentication/>
-    <download_url_saml>https://csu-csus.alma.exlibrisgroup.com/services/login?auth=SAML&amp;idpCode=&amp;digitalDoc=27957026___</download_url_saml>
+    <download_url_saml>https://alma.olympus.example.edu/services/login?auth=SAML&amp;idpCode=&amp;digitalDoc=10000001___</download_url_saml>
     <enable_quick_print>true</enable_quick_print>
-    <external_request_id>27957026</external_request_id>
+    <external_request_id>10000001</external_request_id>
     <external_system/>
     <general_data>
         <address_c>None;None</address_c>
         <address_c>None;None</address_c>
-        <address_from>Sacramento State University Library &lt;no-reply@csus.edu&gt;</address_from>
+        <address_from>Your.Department@organization.com</address_from>
         <current_date>11/16/2026</current_date>
         <current_time>12:32:25 PM PST</current_time>
         <letter_channel_info/>
@@ -33,7 +33,7 @@
     <normalize_sum_strategy/>
     <organization_unit>
         <address>
-            <city>Sacramento</city>
+            <city>Mt. Olympus</city>
             <country>USA</country>
             <country_display>United States</country_display>
             <create_date>03/21/2013</create_date>
@@ -43,16 +43,16 @@
             <entity_action/>
             <library_id/>
             <library_unit_id/>
-            <line1>California State University, Sacramento</line1>
-            <line2>University Library</line2>
-            <line3>2000 State University Drive, MS 6039</line3>
-            <line4/>
-            <line5/>
+            <line1>12 Thunder Ave</line1>
+            <line2></line2>
+            <line3></line3>
+            <line4></line4>
+            <line5></line5>
             <modification_date_allow_null/>
             <modified_by_user/>
             <note/>
             <originating_id/>
-            <postal_code>95819</postal_code>
+            <postal_code>3000</postal_code>
             <preferred>true</preferred>
             <segment_types_display>
                 <string>Billing</string>
@@ -60,7 +60,7 @@
                 <string>Primary</string>
             </segment_types_display>
             <start_date_beginning_of_day/>
-            <state_province>CA</state_province>
+            <state_province>BC</state_province>
             <user_address_types_display/>
         </address>
         <automatic_creation>true</automatic_creation>
@@ -68,19 +68,19 @@
         <automatically_locate_resource>true</automatically_locate_resource>
         <bibliographic_titles/>
         <cancel_request_on_locate_failure>false</cancel_request_on_locate_failure>
-        <code>sacstate</code>
+        <code>olympus</code>
         <code_rfid/>
         <country/>
         <create_date>03/21/2013</create_date>
         <create_date_allow_null/>
         <created_by_user/>
         <data_encryption_type/>
-        <default_acq_loctaion_id>645977890001671</default_acq_loctaion_id>
-        <default_item_loctaion_id>36197496480001671</default_item_loctaion_id>
-        <default_move_loctaion_id>36197496480001671</default_move_loctaion_id>
-        <default_pickup_loctaion_id>13652010001671</default_pickup_loctaion_id>
+        <default_acq_loctaion_id>7000000000000007</default_acq_loctaion_id>
+        <default_item_loctaion_id>7000000000000001</default_item_loctaion_id>
+        <default_move_loctaion_id>7000000000000001</default_move_loctaion_id>
+        <default_pickup_loctaion_id>7000000000000008</default_pickup_loctaion_id>
         <default_printer/>
-        <description>University Library</description>
+        <description>Olympus State University</description>
         <digital_objects/>
         <digital_storage_size/>
         <disable_call_number_calculation>false</disable_call_number_calculation>
@@ -91,7 +91,7 @@
             <create_date_allow_null/>
             <created_by_user/>
             <description/>
-            <email>lib-ill@csus.edu</email>
+            <email>circulation@olympus.example.edu</email>
             <entity_action/>
             <esploro_display_email/>
             <external_id/>
@@ -119,19 +119,19 @@
         <library_unit_id/>
         <modification_date_allow_null/>
         <modified_by_user/>
-        <name>University Library</name>
+        <name>Olympus State University</name>
         <named_users/>
         <org_scope>
-            <customer_id>1670</customer_id>
-            <institution_id>1671</institution_id>
-            <library_id>13652010001671</library_id>
+            <customer_id>9011</customer_id>
+            <institution_id>9012</institution_id>
+            <library_id>7000000000000008</library_id>
             <library_unit_id/>
         </org_scope>
-        <organization_id>13652010001671</organization_id>
-        <organization_path>1670.1671.13652010001671</organization_path>
+        <organization_id>7000000000000008</organization_id>
+        <organization_path>9011.9012.7000000000000008</organization_path>
         <organization_type>LIBRARY</organization_type>
-        <parent_org_id>1671</parent_org_id>
-        <path>01CALS.01CALS_USL.sacstate</path>
+        <parent_org_id>9012</parent_org_id>
+        <path>01EXAMPLE.01EXAMPLE_UNIV.olympus</path>
         <personal_delivery_by_other_libraries>false</personal_delivery_by_other_libraries>
         <phone>
             <create_date>03/21/2013</create_date>
@@ -145,14 +145,14 @@
             <modification_date_allow_null/>
             <modified_by_user/>
             <originating_id/>
-            <phone>916-278-6708</phone>
+            <phone>555-0100</phone>
             <preferred>true</preferred>
             <preferred_phone/>
             <preferred_sms/>
         </phone>
         <premium_sandbox>0</premium_sandbox>
         <prod_instance_name/>
-        <rapido_symbol>Rapido_40280061030001671</rapido_symbol>
+        <rapido_symbol>Rapido_7000000000000003</rapido_symbol>
         <reject_not_available>true</reject_not_available>
         <reject_not_requestable>true</reject_not_requestable>
         <reject_on_locate_failure>true</reject_on_locate_failure>
@@ -238,13 +238,13 @@
         <statistics_note3/>
         <summary_holding_infos/>
         <suppressed>false</suppressed>
-        <title>Fiction feelings in Harry Potter</title>
+        <title>The Witch's Heart</title>
         <title_abcnph/>
     </phys_item_display>
     <receivers>
         <receiver>
             <address_types/>
-            <attached_to_entity_id>39360379550001671</attached_to_entity_id>
+            <attached_to_entity_id>7000000000000002</attached_to_entity_id>
             <email_types/>
             <params/>
             <preferred_language>en</preferred_language>
@@ -286,7 +286,7 @@
                 <created_by_user/>
                 <default_language>en</default_language>
                 <duplicate_user_name/>
-                <emails_mask>$preferredlabel$ $false$, ::enc::EADC91A447E00C95911075CA6533DE8E514800F205BEEB511A72DE6212D7044B::enc::, $emailtypeslabel$ ::ctvs::::ctvs::, $descriptionlabel$ &lt;br&gt;</emails_mask>
+                <emails_mask>EXAMPLE_MASKED_EMAIL</emails_mask>
                 <enable_password_mf>false</enable_password_mf>
                 <encrypted_pin_number/>
                 <encrypted_pin_number_original_value/>
@@ -438,7 +438,7 @@
                         <create_date_allow_null/>
                         <created_by_user/>
                         <description/>
-                        <email>cwlee@calstate.edu</email>
+                        <email>thor.odinson@asgard.example.edu</email>
                         <entity_action/>
                         <esploro_display_email/>
                         <external_id/>
@@ -482,7 +482,7 @@
         <actual_shipped_format_str>Digital</actual_shipped_format_str>
         <add_borr_load_balance_date/>
         <additional_info/>
-        <additional_lender_information>University of Regina - Archer Library</additional_lender_information>
+        <additional_lender_information>Example Partner University - Partner Library</additional_lender_information>
         <agree_copyright>false</agree_copyright>
         <allow_other_format>false</allow_other_format>
         <allow_other_library/>
@@ -531,7 +531,7 @@
         <desired_due_date/>
         <discovery_delivery>false</discovery_delivery>
         <display/>
-        <document_delivery_data>https://s3.amazonaws.com/na-st01.ext.exlibrisgroup.com/01CALS_USL/upload/documentdelivery/27957026_50113382730001671.pdf</document_delivery_data>
+        <document_delivery_data>https://documents.example.edu/document-delivery/10000001.pdf</document_delivery_data>
         <document_delivery_files_delete_date/>
         <document_delivery_first_access_date/>
         <document_delivery_last_viewed/>
@@ -543,12 +543,12 @@
         <due_date_str/>
         <book_indication>false</book_indication>
         <edit_visible>true</edit_visible>
-        <email_address>cwlee@calstate.edu</email_address>
+        <email_address>thor.odinson@asgard.example.edu</email_address>
         <entity_action/>
         <event_name/>
         <external_barcode/>
         <external_file_url/>
-        <external_request_id>27957026</external_request_id>
+        <external_request_id>10000001</external_request_id>
         <external_resource/>
         <external_url/>
         <file_available_for_delivery>true</file_available_for_delivery>
@@ -560,7 +560,7 @@
             <additional_person_name/>
             <additional_title/>
             <autho_initials/>
-            <author>Hsu, Chun-Ting</author>
+            <author>Gornichec, Genevieve</author>
             <availability/>
             <barcode/>
             <call_number/>
@@ -571,7 +571,7 @@
             <composer/>
             <creator_and_publisher/>
             <creator_and_publisher_for_export/>
-            <doi>10.1097/WNR.0000000000000272 </doi>
+            <doi>10.0000/example.article </doi>
             <edition/>
             <editor/>
             <electronic_location/>
@@ -587,13 +587,13 @@
             <end_page9/>
             <identifier/>
             <isbn/>
-            <issn>1473-558X</issn>
+            <issn>0000-0001</issn>
             <issue>17 </issue>
-            <journal_title>NeuroReport</journal_title>
+            <journal_title>Journal of the Arcane</journal_title>
             <lcc_number/>
             <material_type>Article</material_type>
             <music_part/>
-            <normalized_title>Fiction feelings in Harry Potter</normalized_title>
+            <normalized_title>The Witch's Heart</normalized_title>
             <note/>
             <oclc_number/>
             <opus/>
@@ -601,16 +601,16 @@
             <pages>1356 - 1361 </pages>
             <pages_normalized>1356 - 1361 </pages_normalized>
             <part/>
-            <place_of_publication>PHILADELPHIA</place_of_publication>
+            <place_of_publication>Mt. Olympus</place_of_publication>
             <pmid/>
             <pnx_format/>
             <publication_date>2014</publication_date>
-            <publisher>Wolters Kluwer Health | Lippincott Williams &amp; Wilkins</publisher>
+            <publisher>Asgard Realm University Press</publisher>
             <remote_record_id/>
             <series/>
             <series_title_number/>
             <song_movement/>
-            <source>MEDLINE</source>
+            <source>Example Database</source>
             <start_page>1356</start_page>
             <start_page10/>
             <start_page2/>
@@ -622,7 +622,7 @@
             <start_page8/>
             <start_page9/>
             <subjects/>
-            <title>Fiction feelings in Harry Potter</title>
+            <title>The Witch's Heart</title>
             <upper_title_link>true</upper_title_link>
             <url/>
             <volume>25 </volume>
@@ -634,15 +634,15 @@
         <format_str>DIGITAL</format_str>
         <forward_or_answer_available>false</forward_or_answer_available>
         <from_auto_renew_job>false</from_auto_renew_job>
-        <ful_request_id>50113382840001671</ful_request_id>
+        <ful_request_id>7000000000000005</ful_request_id>
         <fund_code/>
         <fund_fiscal_year/>
         <held_by_changed>false</held_by_changed>
-        <identifier>1473-558X</identifier>
+        <identifier>0000-0001</identifier>
         <ignore_rapido_renew_limit>false</ignore_rapido_renew_limit>
         <progress_with_active_partner>true</progress_with_active_partner>
         <inquire_available>false</inquire_available>
-        <internal_request_id>50113382730001671</internal_request_id>
+        <internal_request_id>7000000000000004</internal_request_id>
         <item_arrival_date/>
         <item_delivery_date/>
         <item_id_for_fill_locally/>
@@ -650,17 +650,17 @@
         <item_loan_id/>
         <item_return_date/>
         <job_title>FulfillmentManager</job_title>
-        <journal_title>NeuroReport</journal_title>
+        <journal_title>Journal of the Arcane</journal_title>
         <keep_running_mediation>false</keep_running_mediation>
         <labels/>
         <language/>
-        <last_active_external_id>27957026</last_active_external_id>
+        <last_active_external_id>10000001</last_active_external_id>
         <last_send_date>11/16/2026</last_send_date>
-        <last_send_partner>40630140480001671</last_send_partner>
-        <lending_institution>University of Regina</lending_institution>
-        <lending_library>Archer Library</lending_library>
+        <last_send_partner>40630140480009012</last_send_partner>
+        <lending_institution>Example Partner University</lending_institution>
+        <lending_library>Partner Library</lending_library>
         <level_of_service/>
-        <library_id>13652010001671</library_id>
+        <library_id>7000000000000008</library_id>
         <library_unit_id/>
         <line1/>
         <line1_encrypted/>
@@ -683,8 +683,8 @@
         <manual_locate_job_delay>false</manual_locate_job_delay>
         <match_id/>
         <max_fee/>
-        <message_id>14775317</message_id>
-        <mms_id>99258366596201671</mms_id>
+        <message_id>9009</message_id>
+        <mms_id>7000000000000006</mms_id>
         <modification_date_allow_null/>
         <modification_date_str>11/16/2026</modification_date_str>
         <modification_date_with_time_str>11/16/2026 11:22:47 AM PST</modification_date_with_time_str>
@@ -730,7 +730,7 @@
         <patron_additional_info/>
         <physical_address/>
         <pickup_circ_id/>
-        <pickup_location_id>13652010001671</pickup_location_id>
+        <pickup_location_id>7000000000000008</pickup_location_id>
         <pickup_location_str/>
         <pickup_partner_data/>
         <pickup_type>LIBRARY</pickup_type>
@@ -772,16 +772,16 @@
             <vat>0.00</vat>
         </request_cost>
         <request_fee_id/>
-        <request_hash_key>-2117682167365242250116980155116038372404620078879482015742159000153724902026111619</request_hash_key>
+        <request_hash_key>EXAMPLE_REQUEST_HASH</request_hash_key>
         <request_metadata>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;dc:record xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;&lt;dc:volume&gt;25&lt;/dc:volume&gt;&lt;dc:source&gt;MEDLINE&lt;/dc:source&gt;&lt;dc:pnx_format&gt;article&lt;/dc:pnx_format&gt;&lt;dc:permalink&gt;https://csu-csus.primo.exlibrisgroup.com/permalink/01CALS_USL/793b4v/cdi_proquest_miscellaneous_1687677415&lt;/dc:permalink&gt;&lt;dc:doi&gt;10.1097/WNR.0000000000000272&lt;/dc:doi&gt;&lt;dc:rlterms_placeOfPublication&gt;PHILADELPHIA&lt;/dc:rlterms_placeOfPublication&gt;&lt;dc:publisher&gt;Wolters Kluwer Health | Lippincott Williams &amp; Wilkins&lt;/dc:publisher&gt;&lt;dc:material_type&gt;Article&lt;/dc:material_type&gt;&lt;dc:identifier_issn&gt;0959-4965&lt;/dc:identifier_issn&gt;&lt;dc:title&gt;Fiction feelings in Harry Potter&lt;/dc:title&gt;&lt;dc:rlterms_journalTitle&gt;NeuroReport&lt;/dc:rlterms_journalTitle&gt;&lt;dc:creator&gt;Hsu, Chun-Ting&lt;/dc:creator&gt;&lt;dc:rlterms_volumePartNumber&gt;25&lt;/dc:rlterms_volumePartNumber&gt;&lt;dc:rlterms_issue&gt;17&lt;/dc:rlterms_issue&gt;&lt;dc:identifier_issn&gt;0959-4965&lt;/dc:identifier_issn&gt;&lt;dc:rlterms_pages&gt;1356 - 1361&lt;/dc:rlterms_pages&gt;&lt;dc:start_page&gt;1356&lt;/dc:start_page&gt;&lt;dc:end_page&gt;1361&lt;/dc:end_page&gt;&lt;dc:date&gt;2014&lt;/dc:date&gt;&lt;/dc:record&gt;</request_metadata>
+&lt;dc:record xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;&lt;dc:volume&gt;25&lt;/dc:volume&gt;&lt;dc:source&gt;Example Database&lt;/dc:source&gt;&lt;dc:pnx_format&gt;article&lt;/dc:pnx_format&gt;&lt;dc:permalink&gt;https://catalog.olympus.example.edu/record/example-article&lt;/dc:permalink&gt;&lt;dc:doi&gt;10.0000/example.article&lt;/dc:doi&gt;&lt;dc:rlterms_placeOfPublication&gt;Mt. Olympus&lt;/dc:rlterms_placeOfPublication&gt;&lt;dc:publisher&gt;Asgard Realm University Press&lt;/dc:publisher&gt;&lt;dc:material_type&gt;Article&lt;/dc:material_type&gt;&lt;dc:identifier_issn&gt;0000-0001&lt;/dc:identifier_issn&gt;&lt;dc:title&gt;The Witch's Heart&lt;/dc:title&gt;&lt;dc:rlterms_journalTitle&gt;Journal of the Arcane&lt;/dc:rlterms_journalTitle&gt;&lt;dc:creator&gt;Gornichec, Genevieve&lt;/dc:creator&gt;&lt;dc:rlterms_volumePartNumber&gt;25&lt;/dc:rlterms_volumePartNumber&gt;&lt;dc:rlterms_issue&gt;17&lt;/dc:rlterms_issue&gt;&lt;dc:identifier_issn&gt;0000-0001&lt;/dc:identifier_issn&gt;&lt;dc:rlterms_pages&gt;1356 - 1361&lt;/dc:rlterms_pages&gt;&lt;dc:start_page&gt;1356&lt;/dc:start_page&gt;&lt;dc:end_page&gt;1361&lt;/dc:end_page&gt;&lt;dc:date&gt;2014&lt;/dc:date&gt;&lt;/dc:record&gt;</request_metadata>
         <request_shipped>true</request_shipped>
         <requested_format>CR</requested_format>
         <requested_format_changed_to/>
         <requested_media>7</requested_media>
         <requester_exists>true</requester_exists>
-        <requester_id>39360379550001671</requester_id>
-        <requester_id_encrypted>229B007D2781D9F675CE60542670BEAD04D4A1E6</requester_id_encrypted>
+        <requester_id>7000000000000002</requester_id>
+        <requester_id_encrypted>EXAMPLE_ENCRYPTED_USER_ID</requester_id_encrypted>
         <requester_name/>
         <requester_primary_id/>
         <requester_visible>true</requester_visible>
@@ -805,13 +805,13 @@
         <should_send_cancel_message>false</should_send_cancel_message>
         <specific_edition>false</specific_edition>
         <status>SHIPPED_DIGITALLY</status>
-        <stub_item_pid>23309373250001671</stub_item_pid>
+        <stub_item_pid>23309373250009012</stub_item_pid>
         <submit_purchase_request_privilege>false</submit_purchase_request_privilege>
         <temp_barcode/>
         <temp_fund_code/>
         <temp_fund_fiscal_year/>
         <temp_new_due_date/>
-        <title>Fiction feelings in Harry Potter</title>
+        <title>The Witch's Heart</title>
         <title_ui_type>Link</title_ui_type>
         <tracking_number/>
         <transaction_qualifier>2</transaction_qualifier>
@@ -819,7 +819,7 @@
         <unavailable_resource/>
         <update_comment/>
         <update_request_id_available>false</update_request_id_available>
-        <user_group>Staff</user_group>
+        <user_group>Patron</user_group>
         <user_statistics1/>
         <user_statistics10/>
         <user_statistics2/>
@@ -849,41 +849,41 @@
             <sum>0.00</sum>
             <vat>0.00</vat>
         </active_balance>
-        <address1/>
-        <address2/>
-        <address3/>
-        <address4/>
-        <address5/>
-        <blocks/>
-        <city/>
-        <country/>
-        <country_display/>
-        <email>cwlee@calstate.edu</email>
-        <first_name>Christopher</first_name>
-        <gender/>
+        <address1>616 Bifrost Way</address1>
+        <address2></address2>
+        <address3></address3>
+        <address4></address4>
+        <address5></address5>
+        <blocks></blocks>
+        <city>Valhalla</city>
+        <country>USA</country>
+        <country_display>United States</country_display>
+        <email>thor.odinson@asgard.example.edu</email>
+        <first_name>Thor</first_name>
+        <gender></gender>
         <identifiers>
             <code_value>
                 <code>Primary Identifier</code>
-                <value>cwlee</value>
+                <value>todinson</value>
             </code_value>
             <code_value>
                 <code>ILLIAD_ID</code>
-                <value>cwlee</value>
+                <value>todinson</value>
             </code_value>
         </identifiers>
-        <last_name>Lee</last_name>
-        <middle_name/>
-        <name>Lee, Christopher</name>
-        <phone/>
-        <postal_code/>
-        <preferred_first_name/>
+        <last_name>Odinson</last_name>
+        <middle_name></middle_name>
+        <name>Odinson, Thor</name>
+        <phone>555-0101</phone>
+        <postal_code>99999</postal_code>
+        <preferred_first_name></preferred_first_name>
         <preferred_language>en</preferred_language>
-        <preferred_last_name/>
-        <preferred_middle_name/>
-        <state/>
-        <title>FulfillmentManager</title>
-        <user_group>Staff</user_group>
-        <user_title/>
+        <preferred_last_name></preferred_last_name>
+        <preferred_middle_name></preferred_middle_name>
+        <state>AD</state>
+        <title></title>
+        <user_group>Patron</user_group>
+        <user_title></user_title>
     </user_for_printing>
     <webhook_data>
         <fees/>

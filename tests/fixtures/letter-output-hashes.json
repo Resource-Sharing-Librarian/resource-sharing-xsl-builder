@@ -6585,8 +6585,8 @@
         "downloadLinkText": "View Digital Item"
       },
       "expected": {
-        "xsl": "e0b10f006f4e489abb640442d4bf111a2d9a8e42ced8a81ad56efdaca1284e60",
-        "previewXsl": "b1ac4976e1ef908f44eca8de86409dab136db0aab54214a01f1f9813b9c9fda4"
+        "xsl": "4b8be8d66a611da8e673f98c2172066107c361029f9ab58d27d39fa771bfb864",
+        "previewXsl": "7a3b4158388911573a57818a4e4487f4cfec5623a946cfa95879b42a67c10977"
       }
     },
     {
@@ -6602,8 +6602,8 @@
         "downloadLinkText": "View Digital Item"
       },
       "expected": {
-        "xsl": "fd6ed69ab3e81e336ccb174ad7c1287b8b0e84be37f7a88689094f0014d96ca3",
-        "previewXsl": "229d8f78635b43018ce44328a40d59e54144812e3ed1183de1c9a7d699e402c5"
+        "xsl": "86479aae58137b5bab24225a00838ab075ac82927b14724e9c736e139e980386",
+        "previewXsl": "5f001e36010704d4843b59025663793e1a536c5bed0866f0fe779b74c599ce2e"
       }
     },
     {
@@ -6619,8 +6619,8 @@
         "downloadLinkText": "View Digital Item"
       },
       "expected": {
-        "xsl": "d56685be7cad0285ff2f846f8059d43636058e4ad35bfd217294bfae112ac1b3",
-        "previewXsl": "e38e8c62d8bed6af977dcf25a4413525c6397f3f2309ce93bdb36a3a1345fab4"
+        "xsl": "0b09141cb39cb8210483edbbc6486bfba81a6a541f9b3ca7216e4ec837b68ecc",
+        "previewXsl": "d5da58655d98cbfc36c596ce0f368060ad70854dc70a1043b7be87dc25afb413"
       }
     },
     {
@@ -6636,8 +6636,8 @@
         "downloadLinkText": "View Digital Item"
       },
       "expected": {
-        "xsl": "c993006ff40a77864d00335cc3beb5648b9dc229e422d0c8b9785e352ebddaea",
-        "previewXsl": "3f7ee86bb9e1292a720a83931a5c455c1a72bc6d44db221714e905640789abd3"
+        "xsl": "5e11c3447e2c46298e8ef86bd1943580321b9df7492bab13562adcca8f00ec59",
+        "previewXsl": "4d0a430d9928b345f849ff76e86658a315d8e519b3e7becfe150fa3ebc46e1ed"
       }
     },
     {
@@ -6653,8 +6653,8 @@
         "downloadLinkText": "View Digital Item"
       },
       "expected": {
-        "xsl": "113ae76e519e2b056083640ab07b0dc787e5bf554b2b059ea18f78043e04385e",
-        "previewXsl": "7b81e9e1c7e4c00d33eeb95fd06f75c8bce8928f4e15e8d4fecfbc942a51d20b"
+        "xsl": "62243007f221a5768f33175d9d98ab060148266bfba22e69cdffece7d4d3aad6",
+        "previewXsl": "8907ddc6c2068f5b5e61475d3c30481e3e9d0b0ce764e49d555460a9dd88e237"
       }
     },
     {
@@ -6670,8 +6670,8 @@
         "downloadLinkText": "View Digital Item"
       },
       "expected": {
-        "xsl": "845c3434fdb6bacb4a260b2b91442c6a10de017b8c47b40f6f364a0e08dcc401",
-        "previewXsl": "a9d7a277ca68ebd825c744564af06fd29dde45cef446b27f8fdf448fffbdd259"
+        "xsl": "5ade4a718a917af5c2988957de0d1f7edc718d4b385b9135edb0176a44c7810d",
+        "previewXsl": "524ae75312d65f0cb772e180b905f99696417bf0bf0e35a9f12093e468830e47"
       }
     },
     {
@@ -6687,8 +6687,8 @@
         "downloadLinkText": "Download & read <now> {copy}"
       },
       "expected": {
-        "xsl": "4c5eb1cb5dd2c6efb28c2d7679dfff829722b8b295a2d8ae9a5acefecf771ce8",
-        "previewXsl": "a9b64b274afb614d10c363447b5f5efec35b2234e57f0402f48c8440c97cbb47"
+        "xsl": "2804025440abbbb439da62389eb310b9cdc5c8a5f94d78ef6475ee280db2450f",
+        "previewXsl": "f1beec40a8e4acfc5d936586d318af7edeb569275c4a69e4006df571f9e33021"
       }
     },
     {
@@ -6704,8 +6704,8 @@
         "emailBody": "[{\"tag\":\"p\",\"style\":{\"textAlign\":\"center\"},\"children\":[{\"tag\":\"span\",\"style\":{\"color\":\"#003e7e\",\"backgroundColor\":\"#fff176\",\"fontSize\":\"24px\"},\"children\":[{\"text\":\"Your document is ready & available.\"}]}]},{\"tag\":\"p\",\"style\":{\"textAlign\":\"right\"},\"children\":[{\"tag\":\"s\",\"children\":[{\"text\":\"Previous notice\"}]}]},{\"tag\":\"p\",\"style\":{\"textAlign\":\"left\"},\"children\":[{\"tag\":\"span\",\"style\":{\"color\":\"#17324d\",\"fontSize\":\"18px\"},\"children\":[{\"token\":\"item-title\"}]}]},{\"tag\":\"p\",\"style\":{\"textAlign\":\"justify\"},\"children\":[{\"token\":\"download-link\"},{\"text\":\" or contact \"},{\"token\":\"department-email\"}]}]"
       },
       "expected": {
-        "xsl": "6dad279d47caf71fd900853e2f54abb6e52cd1a706c523521726cfc53e067f17",
-        "previewXsl": "81a3cd80e61908c92cfdbb1a602fa667511aff4a065b2edbaf81866bdcf192d8"
+        "xsl": "07641e595768b397141ed8fb0b08d941bcd50ea5990242f6adb9d6d226568f05",
+        "previewXsl": "aba3a64ee9cd1c78c4caf9d0614cc40c8c822e1ef3bb301619c5ea596ba320af"
       }
     }
   ]
