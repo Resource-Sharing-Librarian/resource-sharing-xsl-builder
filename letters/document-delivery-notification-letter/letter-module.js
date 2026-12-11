@@ -33,6 +33,9 @@
   <style>body { font-family: Arial, sans-serif; color: #333; }</style>
 </xsl:template>
 <xsl:template name="bodyStyleCss">font-family: Arial, sans-serif; color: #333; margin: 0; padding: 0;</xsl:template>
+<xsl:template name="senderReceiver">
+  <div class="letter-sender-receiver"><xsl:value-of select="notification_data/user_for_printing/name"/><br/><xsl:value-of select="notification_data/organization_unit/name"/></div>
+</xsl:template>
 <xsl:template name="head">
   <div class="letter-header" style="background:#eeeeee; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:78px; padding:12px 10px; width:100%;">
     <strong style="color:#242424; font-size:24px; line-height:1.1;"><xsl:value-of select="notification_data/general_data/letter_name"/></strong>
@@ -46,7 +49,35 @@
   const editor = window.EmailEditor.create({
     letterId: 'document-delivery-notification-letter', metadataTokens, miscTokens,
     defaultTemplateFile, previewIncludeTemplates,
-    linkTokens: { 'download-link': 'Download link' },
+    almaDefaultTemplateFile:'./letters/document-delivery-notification-letter/alma-default.xsl',
+    linkTokens: {
+      'download-link-local': 'Local/LDAP Download Link',
+      'download-link-saml': 'SAML Download Link',
+      'download-link-cas': 'CAS Download Link'
+    },
+    legacyLinkTokens: { 'download-link': 'Download link' },
+    sourceChoiceRequired:true,
+    readGeneratedToken(node) {
+      if (node.localName === 'text' && node.textContent === '(Add Email Here)') return {token:'department-email',emailAddress:''};
+      if (node.localName === 'a' && /^mailto:/i.test(node.getAttribute('href') || '')) return {token:'department-email',emailAddress:node.getAttribute('href').slice(7)};
+      if (node.localName === 'value-of') {
+        const select = node.getAttribute('select');
+        const name = Object.entries(miscTokens).find(([,field]) => field.paths[0] === select)?.[0];
+        if (name) return {token:name};
+      }
+      const link = node.localName === 'a' ? node : node.localName === 'if' && node.children.length === 1 && node.firstElementChild.localName === 'a' ? node.firstElementChild : null;
+      if (!link || link.textContent.includes('@@')) return null;
+      const href = Array.from(link.children).find(child => child.localName === 'attribute' && child.getAttribute('name') === 'href');
+      if (!href) return null;
+      const path = href.querySelector('*[select]')?.getAttribute('select');
+      const method = path?.match(/^notification_data\/download_url_(local|saml|cas)$/)?.[1];
+      if (method && node.localName === 'if' && node.getAttribute('test') !== "normalize-space(" + path + ") != ''") return null;
+      const display = link.cloneNode(true);Array.from(display.children).filter(child=>child.localName==='attribute').forEach(child=>child.remove());
+      const caption = display.textContent.trim();
+      if (method) return {token:'download-link-'+method,linkText:caption};
+      if (node.localName === 'a' && path === 'notification_data/organization_unit/email/email' && href.textContent.trim() === 'mailto:') return {token:'department-email',emailAddress:''};
+      return null;
+    },
     describeValue(node, path) {
       const values = {
         terms_of_use:'Terms of Use', download_url_local:'Local / LDAP Download URL',
@@ -91,100 +122,89 @@
       if (node.localName === 'for-each' && /url_list/.test(node.getAttribute('select') || '')) return 'Additional URL Links';
       return null;
     },
-    isSourceVisible(markup, state) {
-      if (!['local','saml','cas'].includes(state.loginMethod)) return true;
-      const opening = markup.match(/^\s*<[\w.-]+:if\b([^>]*)>/);
-      const test = opening?.[1].match(/\btest=(['"])([\s\S]*?)\1/)?.[2].trim();
-      const login = test?.match(/^\/?notification_data\/download_url_(local|saml|cas)\s*!=\s*(['"])\2$/)?.[1];
-      return !login || login === state.loginMethod;
-    },
-    renderLinkToken(token, state) {
-      if (!['local', 'saml', 'cas'].includes(state.loginMethod)) return {markup: '', condition: 'false()', dynamic: false};
-      const path = `notification_data/download_url_${state.loginMethod}`;
-      const label = escapeXml(String(state.downloadLinkText ?? 'View Digital Item').trim());
-      return {markup: `<a><xsl:attribute name="href"><xsl:value-of select="${path}"/></xsl:attribute><xsl:text>${label}</xsl:text></a>`, condition: `normalize-space(${path}) != ''`, dynamic: true};
+    renderLinkToken(token, state, displayText) {
+      const method = token === 'download-link' ? state.loginMethod : token.replace('download-link-', '');
+      if (!['local', 'saml', 'cas'].includes(method)) return {markup: '', condition: 'false()', dynamic: false};
+      const path = `notification_data/download_url_${method}`;
+      const label = escapeXml(String(displayText ?? state.downloadLinkText ?? 'View Digital Item').trim());
+      return {handlesLinkText:true, markup: `<a><xsl:attribute name="href"><xsl:value-of select="${path}"/></xsl:attribute><xsl:text>${label}</xsl:text></a>`, condition: `normalize-space(${path}) != ''`, dynamic: true};
     }
   });
   const { renderEmailBody } = editor;
-  let setupComplete = false;
-  let setupMount = null;
-
-  function validateSetup(state) {
-    if (!['local','saml','cas'].includes(state.loginMethod)) return {fields:['loginMethod'], message:'Select your library’s login method.'};
-    if (!String(state.downloadLinkText ?? 'View Digital Item').trim()) return {fields:['downloadLinkText'], message:'Enter the text to display for the download link.'};
-    if (!/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(state.departmentEmail || '')) return {fields:['departmentEmail'], message:'Enter a valid department email address.'};
-    return null;
-  }
-
-  function syncSetupView(selectedLetter) {
-    if (!setupMount) return;
+  let sourceChoiceSubmitted = false;
+  let sourceChoiceMount = null;
+  function syncSourceStep(selectedLetter) {
+    if (!sourceChoiceMount) return;
     const active = selectedLetter === 'document-delivery-notification-letter';
-    const step = setupMount.querySelector('[data-document-delivery-editor-step]');
-    step.hidden = !active || !setupComplete;
+    sourceChoiceMount.querySelector('[data-document-delivery-editor-step]').hidden = !active || !sourceChoiceSubmitted;
     const submit = document.querySelector('#submit-button');
-    submit.hidden = active && setupComplete;
-    submit.textContent = active ? 'Submit questions' : 'Submit';
-    submit.setAttribute('aria-label', active ? 'Submit setup questions' : 'Generate customized XSL');
+    if (submit) {
+      submit.textContent = active && sourceChoiceSubmitted ? 'Generate XSL' : 'Submit';
+      submit.setAttribute('aria-label', active && !sourceChoiceSubmitted ? 'Submit source choice' : 'Generate customized XSL');
+    }
   }
-
-  function invalidateSetup() {
-    setupComplete = false;
-    syncSetupView(document.querySelector('#builder-form').elements.letterType.value);
-    setupMount.dispatchEvent(new Event('letter-setup-changed', {bubbles:true}));
+  function invalidateSourceStep() {
+    sourceChoiceSubmitted = false;
+    const selected = sourceChoiceMount.closest('form')?.elements?.letterType?.value || 'document-delivery-notification-letter';
+    syncSourceStep(selected);
+    sourceChoiceMount.dispatchEvent(new Event('letter-setup-changed', {bubbles:true}));
   }
 
   window.letterModules = window.letterModules || {};
   window.letterModules['document-delivery-notification-letter'] = {
     previewFormat: 'email',
-    stateFields: ['loginMethod', 'downloadLinkText', 'departmentEmail', 'emailBody'],
-    trimFields: ['downloadLinkText', 'departmentEmail'],
+    stateFields: ['emailBody'],
+    trimFields: [],
     dependentFields: [],
     refreshFields: [],
     liveFields: [],
     sampleChangeFields: [],
     ...editor,
     composeQuestions(markup, template) {
-      return editor.composeQuestions(markup, '<div class="field-wide email-editor-step" data-document-delivery-editor-step role="region" aria-label="Edit email message" tabindex="-1" hidden>' + template.replace('</fieldset>', '<div class="actions"><button type="submit" class="button primary" data-document-delivery-submit-email>Submit email</button></div></fieldset>') + '</div>');
+      return editor.composeQuestions(markup, '<div class="field-wide email-editor-step" data-document-delivery-editor-step role="region" aria-label="Edit email message" tabindex="-1" hidden>' + template + '</div>');
     },
     initializeQuestions(mount, helpers) {
       editor.initializeQuestions(mount, helpers);
       if (!mount.querySelector?.('[data-document-delivery-editor-step]')) return;
-      setupMount = mount;
-      const isSetupField = target => target.closest('[data-letter-question="document-delivery-notification-letter"]') && (['loginMethod','downloadLinkText','departmentEmail'].includes(target.name) || target.closest('[data-email-source-question]'));
-      mount.addEventListener('input', event => { if (isSetupField(event.target)) invalidateSetup(); });
-      mount.addEventListener('change', event => { if (isSetupField(event.target)) invalidateSetup(); });
-      mount.addEventListener('email-sources-applied', invalidateSetup);
+      sourceChoiceMount = mount;
+      const changed = event => { if (event.target.closest('[data-email-source-question][data-letter-question="document-delivery-notification-letter"]')) invalidateSourceStep(); };
+      mount.addEventListener('input', changed);
+      mount.addEventListener('change', changed);
+      mount.addEventListener('email-sources-applied', event => { if (event.target.closest('[data-letter-question="document-delivery-notification-letter"]')) invalidateSourceStep(); });
+      syncSourceStep(mount.closest('form')?.elements?.letterType?.value || 'document-delivery-notification-letter');
     },
-    syncQuestions(state) { syncSetupView(state.letterType); },
+    syncQuestions(state) { syncSourceStep(state.letterType); },
     resetQuestions(settings) {
-      setupComplete = false;
+      sourceChoiceSubmitted = false;
       editor.resetQuestions(settings);
-      if (setupMount) syncSetupView(document.querySelector('#builder-form').elements.letterType.value);
+      if (sourceChoiceMount) {
+        const question = sourceChoiceMount.querySelector('[data-email-source-question][data-letter-question="document-delivery-notification-letter"]');
+        question.querySelector('[data-email-use-sources]').value = 'no';
+        question.querySelector('[data-email-use-sources]').setAttribute('aria-expanded','false');
+        question.querySelector('[data-email-source-inputs]').hidden = true;
+        syncSourceStep(sourceChoiceMount.closest('form')?.elements?.letterType?.value || 'document-delivery-notification-letter');
+      }
     },
-    validateSetup,
-    handleFormSubmit(state, event) {
-      if (setupComplete && event.submitter?.hasAttribute('data-document-delivery-submit-email')) return {handled:false};
-      const issue = validateSetup(state);
-      if (issue) return {handled:true, issue};
-      const question = setupMount.querySelector('[data-email-source-question][data-letter-question="document-delivery-notification-letter"]');
-      if (question.querySelector('[data-email-use-sources]').value === 'yes') {
-        const xsl = question.querySelector('[data-email-existing-xsl]').value.trim();
-        const xml = question.querySelector('[data-email-existing-xml]').value.trim();
-        if (xsl !== (editor.getSessionTemplate() || '') || xml !== (editor.getSessionSampleXml() || '')) {
-          question.querySelector('[data-email-apply-sources]').click();
-          if (!question.querySelector('[data-email-source-error]').hidden) {
-            question.querySelector(xsl ? '[data-email-existing-xsl]' : '[data-email-existing-xml]').focus();
-            return {handled:true};
-          }
+    handleFormSubmit() {
+      if (sourceChoiceSubmitted) return {handled:false};
+      const question = sourceChoiceMount?.querySelector('[data-email-source-question][data-letter-question="document-delivery-notification-letter"]');
+      const choice = question?.querySelector('[data-email-use-sources]').value;
+      if (!['yes','no'].includes(choice)) return {handled:true,issue:{fields:['useExistingSources'],message:'Choose whether to use existing XSL and XML.'}};
+      if (choice === 'yes') {
+        question.querySelector('[data-email-apply-sources]').click();
+        if (!question.querySelector('[data-email-source-error]').hidden) {
+          question.querySelector('[data-email-existing-xsl]').focus();
+          return {handled:true};
         }
       }
-      editor.setEditorContext(state);
-      setupComplete = true;
-      syncSetupView(state.letterType);
-      setupMount.querySelector('[data-document-delivery-editor-step]').focus();
+      sourceChoiceSubmitted = true;
+      syncSourceStep('document-delivery-notification-letter');
+      sourceChoiceMount.querySelector('[data-document-delivery-editor-step]').focus();
       return {handled:true};
     },
+
     get defaultEmailBody() { return editor.defaultEmailBody; },
+    getUnchangedTemplate(state) { return editor.getUnchangedTemplate(state); },
     definition: {
       code: 'G',
       shortName: 'Document Delivery Notification Letter',
@@ -202,36 +222,18 @@
       return ['document-delivery-notification'];
     },
     validateState(state) {
-      return validateSetup(state) || editor.validateMessage(state);
+      return editor.validateMessage(state);
     },
     applyTemplateReplacements(templateText, state) {
-      if (editor.getSessionTemplate()) return editor.applyEmailBodyToTemplate(templateText, state);
+      if (templateText === editor.getUnchangedTemplate(state)) return templateText;
+      if (!state.emailBody) return templateText;
+      if (editor.getSessionTemplate() && !editor.isUsingAlmaDefault()) return editor.applyEmailBodyToTemplate(templateText, state);
       templateText = templateText.replace(/^[ \t]*<xsl:call-template name="senderReceiver"\s*\/>[ \t]*\r?\n(?:[ \t]*<!-- SenderReceiver\.xsl -->[ \t]*\r?\n)?/gm, '');
-      const method = state.loginMethod;
-      if (!['local', 'saml', 'cas'].includes(method)) return templateText;
 
-      if (state.emailBody) {
-        const body = /<div class="messageArea">[\s\S]*?(?=\s*<xsl:call-template name="lastFooter")/;
-        if (!body.test(templateText)) throw new Error('Email message area was not found.');
-        return templateText.replace(body, () => `<div class="messageArea"><div class="messageBody">${renderEmailBody(state.emailBody, state)}</div></div>`);
-      }
-
-      const allLinksCondition = "((notification_data/download_url_local != '' ) or (notification_data/download_url_saml != '') or (notification_data/download_url_cas != ''))";
-      if (!templateText.includes(allLinksCondition)) throw new Error('Download link heading was not found.');
-      let result = templateText.replace(allLinksCondition, `notification_data/download_url_${method} != ''`);
-      if (state.downloadLinkText !== undefined) {
-        const label = escapeXml(String(state.downloadLinkText).trim());
-        result = result.replace(/@@click_here@@/g, () => `<xsl:text>${label}</xsl:text>`);
-      }
-      for (const otherMethod of ['local', 'saml', 'cas'].filter(value => value !== method)) {
-        const block = new RegExp(`[ \\t]*<xsl:if test="notification_data/download_url_${otherMethod} != ''">[\\s\\S]*?<\\/xsl:if>[ \\t]*`, 'g');
-        result = result.replace(block, '');
-      }
-      const signoff = '<td>@@sincerely@@<br />@@department@@</td>';
-      if (!result.includes(signoff)) throw new Error('Department signoff was not found.');
-      const email = escapeXml((state.departmentEmail || '').trim());
-      result = result.replace(signoff, `<td>@@sincerely@@<br />@@department@@<br /><a href="mailto:${email}">${email}</a></td>`);
-      return result;
+      if (typeof DOMParser !== 'undefined') return editor.applyEmailBodyToTemplate(templateText, state);
+      const body = /<div class="messageArea">[\s\S]*?(?=\s*<xsl:call-template name="lastFooter")/;
+      if (!body.test(templateText)) throw new Error('Email message area was not found.');
+      return editor.applyTemplateRegions(templateText.replace(body, () => `<div class="messageArea"><div class="messageBody">${renderEmailBody(state.emailBody, state)}</div></div>`), state);
     },
     buildPreviewSafeXsl(xslText) {
       return xslText

@@ -674,6 +674,8 @@ async function loadTemplateSource(templateFile) {
 }
 
 async function getTemplateText(state) {
+  const unchanged = getLetterModule(state.letterType)?.getUnchangedTemplate?.(state);
+  if (unchanged !== null && unchanged !== undefined) return unchanged;
   const definition = getLetterDefinition(state.letterType);
   const templateFile = getLetterModule(state.letterType)?.getTemplateFile?.(state) || definition.templateFile;
 
@@ -682,7 +684,8 @@ async function getTemplateText(state) {
   }
 
   const customSource = getLetterModule(state.letterType)?.getSessionTemplate?.();
-  return applyTemplateReplacements(customSource || await loadTemplateSource(templateFile), state);
+  const xsl = applyTemplateReplacements(customSource || await loadTemplateSource(templateFile), state);
+  return getLetterModule(state.letterType)?.renderEmailBody ? window.EmailEditor.formatXsl(window.EmailEditor.cleanNamespaces(xsl)) : xsl;
 }
 
 function syncPreviewSampleButtons() {

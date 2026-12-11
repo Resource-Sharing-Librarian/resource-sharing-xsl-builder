@@ -3593,7 +3593,8 @@
                 "aria-expanded": "false",
                 "aria-label": "Do you want to use existing XSL and XML?",
                 "data-email-use-sources": true,
-                "name": "useExistingSources"
+                "name": "useExistingSources",
+                "required": true
               },
               "options": [
                 {
@@ -3643,89 +3644,7 @@
               "text": "Apply sources"
             }
           ],
-          "markupHash": "9987424c44379b571203456e043cac5c1e14e6a06777d56190ce4df86c9a31c6"
-        },
-        {
-          "tag": "label",
-          "attributes": {
-            "class": "field field-wide",
-            "data-letter-question": "document-delivery-notification-letter"
-          },
-          "controls": [
-            {
-              "tag": "select",
-              "attributes": {
-                "name": "loginMethod",
-                "required": true
-              },
-              "options": [
-                {
-                  "attributes": {
-                    "selected": true,
-                    "value": ""
-                  },
-                  "text": "Select a login method"
-                },
-                {
-                  "attributes": {
-                    "value": "local"
-                  },
-                  "text": "Local / LDAP"
-                },
-                {
-                  "attributes": {
-                    "value": "saml"
-                  },
-                  "text": "SAML"
-                },
-                {
-                  "attributes": {
-                    "value": "cas"
-                  },
-                  "text": "CAS"
-                }
-              ]
-            }
-          ],
-          "markupHash": "a090e199b963a54284d036cbe05f7caa1a3e9e41cff53fb5e440f826658304ef"
-        },
-        {
-          "tag": "label",
-          "attributes": {
-            "class": "field field-wide",
-            "data-letter-question": "document-delivery-notification-letter"
-          },
-          "controls": [
-            {
-              "tag": "input",
-              "attributes": {
-                "name": "downloadLinkText",
-                "required": true,
-                "type": "text",
-                "value": "View Digital Item"
-              }
-            }
-          ],
-          "markupHash": "930fc168d177c451f48777a7fa7189476a9870f5cdc35180c3b6252b40c2cec2"
-        },
-        {
-          "tag": "label",
-          "attributes": {
-            "class": "field field-wide",
-            "data-letter-question": "document-delivery-notification-letter"
-          },
-          "controls": [
-            {
-              "tag": "input",
-              "attributes": {
-                "autocomplete": "email",
-                "name": "departmentEmail",
-                "required": true,
-                "type": "email"
-              }
-            }
-          ],
-          "markupHash": "dfd65deebafd68f26e6a280b048082d6ee51558f000b78d45c71f5f2224057f3"
+          "markupHash": "de26b395e88ccab0cf66ab091cfdda39b7f3f181b6db44046c6875bca0f082ec"
         },
         {
           "tag": "fieldset",
@@ -4043,11 +3962,29 @@
             {
               "tag": "button",
               "attributes": {
-                "data-email-insert": "download-link",
+                "data-email-insert": "download-link-local",
                 "title": "",
                 "type": "button"
               },
-              "text": "Download link"
+              "text": "Local/LDAP Download Link"
+            },
+            {
+              "tag": "button",
+              "attributes": {
+                "data-email-insert": "download-link-saml",
+                "title": "",
+                "type": "button"
+              },
+              "text": "SAML Download Link"
+            },
+            {
+              "tag": "button",
+              "attributes": {
+                "data-email-insert": "download-link-cas",
+                "title": "",
+                "type": "button"
+              },
+              "text": "CAS Download Link"
             },
             {
               "tag": "button",
@@ -4056,197 +3993,23 @@
                 "title": "",
                 "type": "button"
               },
-              "text": "Department email"
-            },
-            {
-              "tag": "input",
-              "attributes": {
-                "data-email-condition-search": true,
-                "placeholder": "Search name or XML path",
-                "type": "search"
-              }
-            },
-            {
-              "tag": "select",
-              "attributes": {
-                "data-email-condition-field": true
-              },
-              "options": [
-                {
-                  "attributes": {
-                    "value": ""
-                  },
-                  "text": "Select a metadata field"
-                },
-                {
-                  "attributes": {
-                    "value": "author"
-                  },
-                  "text": "Author - notification_data/resource_sharing_request/flat_d/author or notification_data/phys_item_display/author"
-                },
-                {
-                  "attributes": {
-                    "value": "chapter-author"
-                  },
-                  "text": "Chapter Author - notification_data/resource_sharing_request/flat_d/chapter_author"
-                },
-                {
-                  "attributes": {
-                    "value": "chapter-title"
-                  },
-                  "text": "Chapter Title - notification_data/resource_sharing_request/flat_d/chapter_title"
-                },
-                {
-                  "attributes": {
-                    "value": "doi"
-                  },
-                  "text": "DOI - notification_data/resource_sharing_request/flat_d/doi"
-                },
-                {
-                  "attributes": {
-                    "value": "edition"
-                  },
-                  "text": "Edition - notification_data/resource_sharing_request/flat_d/edition or notification_data/phys_item_display/edition"
-                },
-                {
-                  "attributes": {
-                    "value": "isbn"
-                  },
-                  "text": "ISBN - notification_data/resource_sharing_request/flat_d/isbn or notification_data/phys_item_display/isbn"
-                },
-                {
-                  "attributes": {
-                    "value": "issn"
-                  },
-                  "text": "ISSN - notification_data/resource_sharing_request/flat_d/issn or notification_data/phys_item_display/issn"
-                },
-                {
-                  "attributes": {
-                    "value": "issue"
-                  },
-                  "text": "Issue - notification_data/resource_sharing_request/flat_d/issue or notification_data/phys_item_display/enum_b"
-                },
-                {
-                  "attributes": {
-                    "value": "journal-title"
-                  },
-                  "text": "Journal Title - notification_data/resource_sharing_request/flat_d/journal_title or notification_data/resource_sharing_request/journal_title"
-                },
-                {
-                  "attributes": {
-                    "value": "material-type"
-                  },
-                  "text": "Material Type - notification_data/resource_sharing_request/flat_d/material_type or notification_data/phys_item_display/material_type"
-                },
-                {
-                  "attributes": {
-                    "value": "oclc-number"
-                  },
-                  "text": "OCLC Number - notification_data/resource_sharing_request/flat_d/oclc_number"
-                },
-                {
-                  "attributes": {
-                    "value": "pages"
-                  },
-                  "text": "Pages - notification_data/resource_sharing_request/flat_d/pages or notification_data/resource_sharing_request/flat_d/pages_normalized"
-                },
-                {
-                  "attributes": {
-                    "value": "publication-place"
-                  },
-                  "text": "Place of Publication - notification_data/resource_sharing_request/flat_d/place_of_publication or notification_data/phys_item_display/publication_place"
-                },
-                {
-                  "attributes": {
-                    "value": "publisher"
-                  },
-                  "text": "Publisher - notification_data/resource_sharing_request/flat_d/publisher or notification_data/phys_item_display/publisher"
-                },
-                {
-                  "attributes": {
-                    "value": "item-title"
-                  },
-                  "text": "Title - notification_data/phys_item_display/title or notification_data/resource_sharing_request/flat_d/title or notification_data/resource_sharing_request/title"
-                },
-                {
-                  "attributes": {
-                    "value": "volume"
-                  },
-                  "text": "Volume - notification_data/resource_sharing_request/flat_d/volume or notification_data/phys_item_display/enum_a"
-                },
-                {
-                  "attributes": {
-                    "value": "year"
-                  },
-                  "text": "Year - notification_data/resource_sharing_request/flat_d/year or notification_data/resource_sharing_request/flat_d/publication_date or notification_data/phys_item_display/publication_date"
-                }
-              ]
-            },
-            {
-              "tag": "select",
-              "attributes": {
-                "data-email-condition-operator": true
-              },
-              "options": [
-                {
-                  "attributes": {
-                    "value": "notEmpty"
-                  },
-                  "text": "is not empty"
-                },
-                {
-                  "attributes": {
-                    "value": "empty"
-                  },
-                  "text": "is empty"
-                },
-                {
-                  "attributes": {
-                    "value": "equals"
-                  },
-                  "text": "equals"
-                },
-                {
-                  "attributes": {
-                    "value": "notEquals"
-                  },
-                  "text": "does not equal"
-                },
-                {
-                  "attributes": {
-                    "value": "contains"
-                  },
-                  "text": "contains"
-                },
-                {
-                  "attributes": {
-                    "value": "greater"
-                  },
-                  "text": "is greater than"
-                },
-                {
-                  "attributes": {
-                    "value": "less"
-                  },
-                  "text": "is less than"
-                }
-              ]
-            },
-            {
-              "tag": "input",
-              "attributes": {
-                "data-email-condition-value": true,
-                "type": "text"
-              }
+              "text": "Email"
             },
             {
               "tag": "button",
               "attributes": {
-                "data-email-add-condition": true,
-                "disabled": true,
+                "data-email-add-condition": "if",
                 "type": "button"
               },
-              "text": "Insert condition"
+              "text": "Insert IF condition"
+            },
+            {
+              "tag": "button",
+              "attributes": {
+                "data-email-add-condition": "choose",
+                "type": "button"
+              },
+              "text": "Insert Choose / Otherwise"
             },
             {
               "tag": "button",
@@ -4600,6 +4363,25 @@
               "text": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 4h14M11 4l-3 13m6 1 5-5 3 3-5 5h-3l-2-2m1 2h9\"/></svg>"
             },
             {
+              "tag": "button",
+              "attributes": {
+                "aria-label": "Clear message",
+                "data-email-clear-message": true,
+                "title": "Clear everything between the header and footer. Undo restores it.",
+                "type": "button"
+              },
+              "text": "Clear"
+            },
+            {
+              "tag": "button",
+              "attributes": {
+                "data-email-alma-default": true,
+                "title": "Replace the message with the original Alma default XSL. Undo restores your edits.",
+                "type": "button"
+              },
+              "text": "Replace With Alma Default XSL"
+            },
+            {
               "tag": "input",
               "attributes": {
                 "aria-label": "Table rows",
@@ -4667,24 +4449,35 @@
               "text": "Cancel"
             },
             {
+              "tag": "button",
+              "attributes": {
+                "aria-label": "Remove header",
+                "data-email-remove-region": "header",
+                "title": "Remove the header from this letter. Undo restores it.",
+                "type": "button"
+              },
+              "text": "Remove header"
+            },
+            {
+              "tag": "button",
+              "attributes": {
+                "aria-label": "Remove footer",
+                "data-email-remove-region": "footer",
+                "title": "Remove the footer from this letter. Undo restores it.",
+                "type": "button"
+              },
+              "text": "Remove footer"
+            },
+            {
               "tag": "textarea",
               "attributes": {
                 "hidden": true,
                 "name": "emailBody"
               },
               "text": ""
-            },
-            {
-              "tag": "button",
-              "attributes": {
-                "class": "button primary",
-                "data-document-delivery-submit-email": true,
-                "type": "submit"
-              },
-              "text": "Submit email"
             }
           ],
-          "markupHash": "50a164d73996d0cc4a92eeeaf14e88a2b394cc945d9b0a189561010a03068e7e"
+          "markupHash": "874aed8d09edcced71c0eb87f04ac5672dbc235c747da565077a66f64833504f"
         }
       ],
       "previewButtons": [

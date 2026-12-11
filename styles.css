@@ -1294,3 +1294,87 @@ textarea[aria-invalid="true"] {
   box-shadow: 0 3px 7px rgb(23 50 77 / 12%);
 }
 .email-formatting-panel .email-editor-toolbar { margin-top: 0; }
+
+.email-condition-heading-editable { grid-template-columns: minmax(0,1fr); }
+.email-condition-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: #254b70; font-size: .85rem; }
+.email-message-editor .email-condition-sentence > strong { font-size: .9rem; }
+.email-condition-sentence .email-condition-bubble {
+  border: 1px solid transparent; border-radius: 18px; color: #fff;
+  font: 600 .85rem/1.4 Arial,sans-serif; min-height: 34px; padding: 6px 12px;
+  max-width: 100%; margin: 0; cursor: pointer;
+}
+.email-condition-sentence .email-condition-variable { background-color: var(--accent); }
+.email-condition-sentence .email-condition-rule-select { background-color: #54708b; }
+.email-condition-sentence .email-condition-comparison { background-color: var(--brand); cursor: text; }
+.email-condition-sentence .email-condition-bubble option { color: #17324d; background: #fff; }
+.email-condition-sentence .email-condition-bubble:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.email-condition-heading-editable > button { grid-column: 1; grid-row: auto; justify-self: start; }
+.email-condition-edit-error { color: #a32320 !important; }
+
+.email-condition-variable-bubble { position: relative; display: inline-flex; max-width: 100%; background: var(--accent); border-radius: 18px; color: #fff; font-weight: 600; padding: 6px 12px; min-height: 34px; align-items: center; }
+.email-condition-variable-bubble > span { overflow-wrap: anywhere; }
+.email-condition-sentence .email-condition-variable-bubble > select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.email-condition-variable-bubble:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.email-message-editor .email-condition-variable-bubble > span { color: #fff; }
+
+.email-condition-expression { display: grid; gap: 8px; min-width: 0; }
+.email-condition-logic-group { display: grid; gap: 8px; border-left: 2px solid #b9cbdc; padding-left: 10px; margin-left: 2px; min-width: 0; }
+.email-condition-expression .email-condition-sentence { padding: 2px 0; }
+.email-condition-join { justify-self: start; width: auto; min-height: 30px; border-radius: 16px; padding: 4px 12px; background: #54708b; color: white; font-weight: 700; }
+.email-condition-join option { background: white; color: #17324d; }
+.email-condition-branch-bubble { background: #54708b; border-radius: 18px; color: #fff !important; padding: 6px 12px; }
+.email-condition-variable-bubble > .email-repeat-field { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+.email-condition-heading .email-add-branch { grid-column: 1; grid-row: auto; justify-self: start; background: #fff; border: 1px solid #b9cbdc; border-radius: 16px; padding: 6px 12px; text-decoration: none; }
+
+.email-editor-toolbar .email-format-group button[data-email-clear-message] { width: auto; padding-inline: 10px; }
+
+.email-editor-toolbar .email-format-group[aria-label="Message actions"] { margin-left: auto; border-right: 0; padding-right: 0; }
+
+.email-condition-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; grid-column: 1 / -1; }
+.email-condition-heading .email-remove-condition { background: #fff; border: 1px solid #c9a1a1; border-radius: 6px; color: #8e3030; padding: 5px 9px; text-decoration: none; }
+.email-condition-heading .email-remove-condition:hover { background: #fff0f0; }
+.email-condition-heading .email-remove-condition:focus-visible { outline: 2px solid #8e3030; outline-offset: 2px; }
+
+.email-message-editor .email-imported-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; max-width: 100%; }
+.email-message-editor .email-link-display-text {
+  display: inline-block; background: #287a3e; border: 1px solid #1d6130; border-radius: 5px;
+  color: #fff; font: 600 .95em/1.45 Arial,sans-serif; min-height: 25px;
+  padding: 2px 6px; margin: 0; max-width: 100%; min-width: 0; cursor: text;
+}
+.email-message-editor .email-link-display-text::placeholder { color: #e0f0e2; opacity: 1; }
+.email-message-editor .email-link-display-text:focus { outline: 2px solid #fff; outline-offset: 1px; }
+
+.email-condition-heading button { color: var(--brand); }
+.email-condition-sentence .email-condition-rule-select,
+.email-condition-sentence .email-condition-comparison,
+.email-condition-join { background-color: #54708b; border-color: #54708b; color: #ffffff; }
+.email-condition-branch-bubble { color: #ffffff !important; }
+.email-condition-variable-bubble:focus-within,
+.email-condition-sentence .email-condition-bubble:focus-visible { outline-color: var(--brand); }
+.email-template-region { position: relative; }
+.email-template-region [data-email-remove-region] {
+  position: absolute; right: 10px; top: 10px; background: #fff; border: 1px solid #a5afb8;
+  border-radius: 6px; color: #333; cursor: pointer; font: 600 .75rem/1.4 Arial,sans-serif; padding: 4px 8px;
+}
+.email-template-region [data-email-remove-region]:hover { background: #f4f4f4; }
+@media (max-width: 550px) { .email-template-region [data-email-remove-region] { position: static; } }
+
+.email-condition-tools, .email-condition-tools .email-tools-heading { color: #254b70; }
+.email-condition-controls button { background: var(--brand); border: 1px solid var(--brand); color: #ffffff; }
+
+.email-condition-sentence .email-condition-comparison { background-color: var(--brand); border-color: var(--brand); }
+
+.email-message-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #b7c8db; background: #f1f5fa; }
+.email-message-actions button { background: #fff; border: 1px solid #b7c8db; border-radius: 5px; color: var(--brand); cursor: pointer; font: 600 .8rem/1.4 Arial,sans-serif; min-height: 34px; padding: 6px 10px; }
+.email-message-actions button:hover { background: var(--brand-soft); }
+.email-message-actions button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.email-atomic-selected,
+.email-message-editor [data-email-source]:focus-visible,
+.email-message-editor [data-email-token]:focus-visible,
+.email-message-editor [data-email-label]:focus-visible,
+.email-condition-section:focus-visible,
+.email-template-region:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.email-template-region { cursor: text; }

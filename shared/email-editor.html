@@ -1,6 +1,6 @@
   <fieldset class="field email-message-field field-wide" data-letter-question="__LETTER_ID__">
     <legend id="email-message-label">Email message</legend>
-    <p id="email-message-help">Write the message that appears between your library header and footer. Metadata inserts show only the value from the request. Add labels separately. Type and format text inside the shaded conditional sections; their rules stay protected. Hover over metadata to see a sample value.</p>
+    <p id="email-message-help">Write the message that appears between your library header and footer. Metadata inserts show only the value from the request. Add labels separately. Use a condition to hide a variable's entire line when it is empty. Edit the condition bubbles to choose when a section appears. Type and format its message below the bubbles. Hover over metadata to see a sample value.</p>
     <div class="email-editor-inserts">
     <div class="email-editor-tokens email-metadata-tools" role="group" aria-label="Insert metadata">
       <h3 class="email-tools-heading">Insert metadata</h3>
@@ -94,6 +94,10 @@
           <button type="button" data-email-command="removeFormat" aria-label="Clear formatting" title="Clear formatting"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h14M11 4l-3 13m6 1 5-5 3 3-5 5h-3l-2-2m1 2h9"/></svg></button>
         </div>
       </div>
+      <div class="email-message-actions" role="group" aria-label="Message actions">
+        <button type="button" data-email-clear-message aria-label="Clear message" title="Clear everything between the header and footer. Undo restores it.">Clear</button>
+        <button type="button" data-email-alma-default title="Replace the message with the original Alma default XSL. Undo restores your edits.">Replace With Alma Default XSL</button>
+      </div>
       <div class="email-table-controls" data-email-table-panel role="group" aria-label="Insert table options" hidden>
         <label>Rows<input type="number" data-email-table-rows aria-label="Table rows" min="1" max="10" value="2"></label>
         <label>Columns<input type="number" data-email-table-columns aria-label="Table columns" min="1" max="10" value="2"></label>
@@ -109,13 +113,15 @@
         <p id="email-link-error" role="alert" hidden>Enter a full https://, http://, or mailto: address.</p>
       </div>
       </div>
-      <div class="email-template-region" data-email-template-region="header" role="note" aria-label="Header from original letter" contenteditable="false" hidden>
+      <div class="email-template-region" data-email-template-region="header" role="note" aria-label="Header from original letter" tabindex="0" title="Select the header, then press Backspace or Delete to remove it." contenteditable="false" hidden>
         <span class="email-template-region-title">Header</span>
+        <button type="button" data-email-remove-region="header" aria-label="Remove header" title="Remove the header from this letter. Undo restores it.">Remove header</button>
         <span class="email-template-region-description">From your library's letter template</span>
       </div>
       <div class="email-message-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="email-message-label" aria-describedby="email-message-help" spellcheck="true"></div>
-      <div class="email-template-region email-template-footer" data-email-template-region="footer" role="note" aria-label="Footer from original letter" contenteditable="false" hidden>
+      <div class="email-template-region email-template-footer" data-email-template-region="footer" role="note" aria-label="Footer from original letter" tabindex="0" title="Select the footer, then press Backspace or Delete to remove it." contenteditable="false" hidden>
         <span class="email-template-region-title">Footer</span>
+        <button type="button" data-email-remove-region="footer" aria-label="Remove footer" title="Remove the footer from this letter. Undo restores it.">Remove footer</button>
         <span class="email-template-region-description">From your library's letter template</span>
       </div>
     </div>

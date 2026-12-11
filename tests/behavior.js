@@ -400,9 +400,11 @@ function expectedOutput(generator, testCase) {
 async function validateEmailBodyEditor(generator) {
   const letterType = 'document-delivery-notification-letter';
   const module = generator.window.letterModules[letterType];
-  assert.deepEqual(plain(module.validateSetup({loginMethod:'',departmentEmail:'ill@example.edu',downloadLinkText:'View Digital Item'})).fields, ['loginMethod'], 'Document Delivery must require an explicit login method before the editor opens');
-  assert.equal(module.validateSetup({loginMethod:'saml',departmentEmail:'ill@example.edu',downloadLinkText:'View Digital Item',emailBody:''}), null, 'Setup validation must not require an edited email before the editor opens');
-  assert(readQuestions(letterType).includes('data-document-delivery-editor-step') && readQuestions(letterType).includes('data-document-delivery-submit-email'), 'Document Delivery must provide a separate editor step and email submit button');
+  assert(!/name="(?:loginMethod|downloadLinkText|departmentEmail)"/.test(readQuestions(letterType)), 'Obsolete setup questions are absent');
+  assert(readQuestions(letterType).includes('data-document-delivery-editor-step') && module.handleFormSubmit, 'The editor waits for source-choice submission');
+  const sourceChoice=controls(readQuestions(letterType)).find(control=>control.attributes.name==='useExistingSources');
+  assert(Object.hasOwn(sourceChoice.attributes,'required') && sourceChoice.options.find(option=>Object.hasOwn(option.attributes,'selected')).attributes.value==='no', 'The source choice is required with No selected by default');
+  assert.deepEqual(plain(module.stateFields), ['emailBody'], 'The form collects only the edited message');
   const validState = { letterType, loginMethod: 'saml', departmentEmail: 'ill+books@example.edu', emailBody: JSON.stringify([{tag:'p',children:[{text:'Hello '},{token:'patron-first-name'},{text:' '},{token:'patron-last-name'}]}]) };
   assert.equal(module.validateState(validState), null, 'An edited message must be ready to customize');
   const defaultXsl = await generator.getTemplateText(validState);
@@ -410,7 +412,7 @@ async function validateEmailBodyEditor(generator) {
     'The generated email must not add a built-in recipient line above its greeting');
   assert(!generator.buildPreviewSafeXsl(defaultXsl, validState).includes('To:'),
     'The email preview must not add a second patron-name line');
-  assert(defaultXsl.includes('<xsl:text>Hello </xsl:text>')
+  assert(defaultXsl.includes('<p>Hello ')
     && defaultXsl.includes('notification_data/user_for_printing/first_name')
     && defaultXsl.includes('notification_data/user_for_printing/last_name'),
     'An explicitly edited greeting must retain its patron name fields');
@@ -426,20 +428,20 @@ async function validateEmailBodyEditor(generator) {
   ]);
   for (const loginMethod of ['local', 'saml', 'cas']) {
     const xsl = await generator.getTemplateText({ ...validState, loginMethod, emailBody: body });
-    assert(xsl.includes('<strong><xsl:text>Ready &amp; available &lt;today&gt;</xsl:text></strong>'),
+    assert(/<strong>Ready &amp; available &lt;today&gt;<\/strong>/.test(xsl),
       'Rich formatting and XML-sensitive text must survive email export');
-    assert(xsl.includes('<ul><li><em>') && xsl.includes('</li></ul>') && xsl.includes('<u>'),
+    assert(/<ul>\s*<li>\s*<em>/.test(xsl) && /<\/li>\s*<\/ul>/.test(xsl) && xsl.includes('<u>'),
       'Lists, emphasis, and underlining must remain in the generated email');
-    assert(xsl.includes('<xsl:value-of select="normalize-space(notification_data/phys_item_display/title)"/>'),
+    assert(xsl.includes('<xsl:value-of select="notification_data/phys_item_display/title"/>'),
       'The title chip must use the current item title from XML');
     assert(xsl.includes(`<xsl:value-of select="notification_data/download_url_${loginMethod}"/>`),
       'The download chip must use the chosen login URL');
     for (const otherMethod of ['local', 'saml', 'cas'].filter(value => value !== loginMethod)) {
       assert(!xsl.includes(`notification_data/download_url_${otherMethod}`), 'The custom message must not include other login URLs');
     }
-    assert(xsl.includes('<a href="mailto:ill+books@example.edu"><xsl:text>ill+books@example.edu</xsl:text></a>'),
+    assert(/<a href="mailto:ill\+books@example.edu">ill\+books@example.edu<\/a>/.test(xsl),
       'The department email chip must use the department answer as a clickable address');
-    assert(!xsl.includes('@@your_request@@') && xsl.includes('<xsl:call-template name="lastFooter" />'),
+    assert(!xsl.includes('@@your_request@@') && /<xsl:call-template name="lastFooter"\s*\/>/.test(xsl),
       'Editing the message must replace the default body while preserving the library footer');
   }
 
@@ -453,9 +455,9 @@ async function validateEmailBodyEditor(generator) {
   ]), { ...validState, departmentEmail: 'ill&help@example.edu' });
   assert(compiled.includes('href="https://example.edu/{{guide}}?a=1&amp;b=2"'),
     'User links must escape XML and XSL attribute expressions');
-  assert(compiled.includes('<xsl:text>Guide &amp; help</xsl:text>') && compiled.includes('<xsl:text>Unsafe link text</xsl:text>'),
+  assert(compiled.includes('Guide &amp; help') && compiled.includes('Unsafe link text'),
     'Link labels must remain readable even when an unsafe address is removed');
-  assert(compiled.includes('mailto:ill&amp;help@example.edu') && compiled.includes('<xsl:text>ill&amp;help@example.edu</xsl:text>'),
+  assert(compiled.includes('mailto:ill&amp;help@example.edu') && compiled.includes('ill&amp;help@example.edu'),
     'Department addresses must be escaped in both links and visible text');
   assert(!/<script|<img|javascript:|onclick=|onerror=|select="secret"/.test(compiled),
     'Pasted attributes, unsafe links, and arbitrary HTML or XSL must not enter exported email markup');
@@ -467,15 +469,24 @@ function validateEmailMetadata(generator) {
   const module = generator.window.letterModules[letterType];
   const markup = readQuestions(letterType);
   const buttons = controls(markup).filter(control => control.attributes['data-email-insert']);
-  const expectedTokens = [...Object.keys(module.metadataTokens), ...Object.keys(module.miscTokens), 'download-link', 'department-email'];
+  const expectedTokens = [...Object.keys(module.metadataTokens), ...Object.keys(module.miscTokens), 'download-link-local', 'download-link-saml', 'download-link-cas', 'department-email'];
   assert.deepEqual(buttons.map(button => button.attributes['data-email-insert']), expectedTokens,
     'Each metadata and email link insertion option must have exactly one button');
+  for (const [method, label] of [['local','Local/LDAP Download Link'],['saml','SAML Download Link'],['cas','CAS Download Link']]) {
+    assert.equal(buttons.find(button=>button.attributes['data-email-insert']==='download-link-'+method).text,label);
+    for (const loginMethod of ['local','saml','cas']) {
+      const output=module.renderEmailBody(JSON.stringify([{token:'download-link-'+method}]),{loginMethod,downloadLinkText:'View Digital Item'});
+      assert(output.includes('notification_data/download_url_'+method), 'Explicit link inserts always use their named authentication method');
+      assert(!output.includes('download_url_'+({local:'saml',saml:'cas',cas:'local'}[method])), 'Explicit links must not switch destinations with the setup answer');
+    }
+  }
+
   assert.equal(buttons.find(button => button.attributes['data-email-insert'] === 'item-title').text, 'Title',
     'The title insertion button must show only the field name');
   for (const selected of ['local','saml','cas']) {
     for (const method of ['local','saml','cas']) {
       const fragment = `<xsl:if xmlns:xsl="http://www.w3.org/1999/XSL/Transform" test="notification_data/download_url_${method} != ''"><p>${method}</p></xsl:if>`;
-      assert.equal(module.isSourceVisible(fragment, {loginMethod:selected}), selected === method, 'Only the chosen login section may be visible');
+      assert(module.isSourceVisible(fragment, {loginMethod:selected}), 'All login sections remain available for direct editing');
     }
     assert(module.isSourceVisible('<xsl:if test="notification_data/terms_of_use != \'\'">Terms</xsl:if>', {loginMethod:selected}), 'Unrelated conditions must remain visible');
   }
@@ -494,12 +505,8 @@ function validateEmailMetadata(generator) {
   for (const [token, field] of Object.entries(preferredFields)) {
     const compiled = module.renderEmailBody(JSON.stringify([{ token }]), {});
     const path = `notification_data/${token === 'item-title' ? 'phys_item_display' : 'resource_sharing_request/flat_d'}/${field}`;
-    assert(compiled.includes(`<xsl:choose><xsl:when test="normalize-space(${path}) != ''">`),
-      `${token}: prefer the nonempty bibliographic field from the actual request XML`);
-    assert(compiled.includes(`<xsl:value-of select="normalize-space(${path})"/>`),
-      `${token}: emit XML data with incidental whitespace removed`);
-    assert(compiled.startsWith('<xsl:if test="') && compiled.endsWith('</xsl:if>') && !compiled.includes('<xsl:otherwise>'),
-      `${token}: the value must be guarded without an empty-value fallback`);
+    assert.equal(compiled, `<xsl:value-of select="${path}"/>`,
+      `${token}: insert the XML field directly without guards, fallback branches, or helper variables`);
     assert.equal((compiled.match(new RegExp(`<xsl:text>${module.metadataTokens[token].label}: </xsl:text>`, 'g')) || []).length, 0,
       `${token}: the generated email must not add a built-in label to the variable`);
     assert.equal(buttons.find(button => button.attributes['data-email-insert'] === token).text,
@@ -510,47 +517,32 @@ function validateEmailMetadata(generator) {
   const separate = module.renderEmailBody(JSON.stringify([{label:'title'},{text:': '},{token:'item-title'}]), {});
   assert(separate.includes('@@title@@') && !separate.includes('<xsl:text>Title: </xsl:text>'), 'A separately added Alma label must retain its own marker without duplicating a built-in metadata caption');
   const year = module.renderEmailBody(JSON.stringify([{ token: 'year' }]), {});
-  const yearPaths = [
-    'notification_data/resource_sharing_request/flat_d/year',
-    'notification_data/resource_sharing_request/flat_d/publication_date',
-    'notification_data/phys_item_display/publication_date'
-  ];
-  assert(year.indexOf(yearPaths[0]) < year.indexOf(yearPaths[1]) && year.indexOf(yearPaths[1]) < year.indexOf(yearPaths[2]),
-    'Year must fall back to request publication_date, then item publication_date when year is empty');
-  const author = module.renderEmailBody(JSON.stringify([{ token: 'author' }]), {});
-  assert(author.includes('normalize-space(notification_data/phys_item_display/author)'),
-    'Author must retain the item-display fallback when request metadata is empty');
+  assert.equal(year, '<xsl:value-of select="notification_data/resource_sharing_request/flat_d/year"/>',
+    'Year outputs its XML field without conditional fallback logic');
   assert.equal(module.renderEmailBody(JSON.stringify([{ token: 'unknown-metadata' }]), {}), '',
     'Unknown metadata must not leak raw token names into the email');
 
   const render = nodes => module.renderEmailBody(JSON.stringify(nodes), {});
   const tokenNode = token => ({ token });
   const paragraph = children => ({ tag: 'p', children });
-  const isbnPath = 'notification_data/resource_sharing_request/flat_d/isbn';
-  const itemIsbnPath = 'notification_data/phys_item_display/isbn';
-  const isbnGuard = `(normalize-space(${isbnPath}) != '') or (normalize-space(${itemIsbnPath}) != '')`.replace(/'/g, '&apos;');
   const emptyParagraph = render([paragraph([{ tag: 'strong', children: [tokenNode('isbn')] }, { text: '\u00a0' }])]);
-  assert(emptyParagraph.startsWith(`<xsl:if test="${isbnGuard}"><p>`),
-    'A paragraph containing only missing metadata must be omitted with its margins');
-  assert(emptyParagraph.includes(`<xsl:if test="${isbnGuard}"><strong>`),
-    'Formatting around a missing metadata token must be omitted too');
-  assert(!emptyParagraph.includes('<xsl:text>\u00a0</xsl:text>'),
-    'A trailing editor spacer must not reserve room after an absent field');
+  assert.equal(emptyParagraph, '<p><strong><xsl:value-of select="notification_data/resource_sharing_request/flat_d/isbn"/></strong><xsl:text>\u00a0</xsl:text></p>',
+    'Blank variables preserve their paragraph, formatting, and user-entered spacing');
   const emptyList = render([{ tag: 'ul', children: [{ tag: 'li', children: [tokenNode('isbn')] }] }]);
-  assert(emptyList.startsWith(`<xsl:if test="${isbnGuard}"><ul><xsl:if test="${isbnGuard}"><li>`),
-    'Missing metadata must remove its list item and empty list container');
+  assert(emptyList.startsWith('<ul><li>') && !emptyList.includes('<xsl:if'),
+    'Lists remain ordinary markup unless the user adds a condition');
   const inline = render([tokenNode('author'), { text: ' ' }, tokenNode('isbn'), { text: ' ' }, tokenNode('doi')]);
-  const spaces = Array.from(inline.matchAll(/<xsl:if test="([^"]+)"><xsl:text> <\/xsl:text><\/xsl:if>/g), match => match[1]);
-  assert.equal(spaces.length, 2, 'Each separator between metadata must have a visibility condition');
-  assert(spaces[0].includes(isbnPath) && spaces[1].includes('/author') && spaces[1].includes('/doi'),
-    'Separators must follow the next visible field and retain the gap when an intervening field disappears');
+  assert.equal((inline.match(/<xsl:text> <\/xsl:text>/g)||[]).length, 2,
+    'Spaces between variables remain literal text');
+  assert(!inline.includes('<xsl:if') && !inline.includes('<xsl:choose') && !inline.includes('<xsl:variable'),
+    'Inserting variables never creates automatic conditional logic');
   const lineBreaks = render([tokenNode('isbn'), { tag: 'br' }, tokenNode('doi')]);
-  assert(lineBreaks.includes('<br />') && !lineBreaks.startsWith('<br />'),
-    'A metadata line break must be conditional, never a leading unconditional blank line');
-  assert(/<xsl:if test="[^"]*\/isbn[^\"]*\/doi[^\"]*"><br \/><\/xsl:if>/.test(lineBreaks),
-    'A break between metadata entries must disappear unless both sides have visible content');
+  assert(lineBreaks.includes('<br />') && !lineBreaks.includes('<xsl:if'),
+    'Line breaks remain ordinary markup');
+  const conditional=render([{condition:{field:'isbn',operator:'notEmpty',value:''},children:[paragraph([tokenNode('isbn')])]}]);
+  assert.equal((conditional.match(/<xsl:if /g)||[]).length,1,'Only an explicitly inserted condition adds an IF');
   const prose = render([paragraph([{ text: 'Keep this prose.' }, tokenNode('isbn')])]);
-  assert(prose.startsWith('<p><xsl:text>Keep this prose.</xsl:text>'),
+  assert(prose.includes('<p>Keep this prose.'),
     'Ordinary email prose must stay visible when nearby metadata is empty');
   const defaultBody = render(JSON.parse(module.defaultEmailBody));
   assert.equal((defaultBody.match(/<xsl:text>Title: <\/xsl:text>/g) || []).length, 0,
@@ -575,22 +567,11 @@ function validateEmailMisc(generator) {
   for (const [token, { label, field }] of Object.entries(fields)) {
     const compiled = module.renderEmailBody(JSON.stringify([{ token }]), {});
     const primary = `notification_data/user_for_printing/${field}`;
-    const fallback = `notification_data/receivers/receiver[1]/user/${field}`;
-    assert(compiled.includes(`<xsl:when test="normalize-space(${primary}) != ''">`),
-      `${token}: prefer the patron name in user_for_printing`);
-    assert(compiled.includes(`<xsl:value-of select="normalize-space(${primary})"/>`)
-      && compiled.includes(`<xsl:value-of select="normalize-space(${fallback})"/>`),
-      `${token}: support the current patron value and receiver fallback`);
-    assert(compiled.indexOf(primary) < compiled.indexOf(fallback),
-      `${token}: the receiver fallback must not replace the primary patron name`);
-    assert(!compiled.includes('<xsl:text>') && !compiled.includes(label),
-      `${token}: export the name value alone so it can be used naturally in a greeting`);
-    assert(compiled.startsWith('<xsl:if test="') && compiled.endsWith('</xsl:if>') && !compiled.includes('<xsl:otherwise>'),
-      `${token}: missing patron names must disappear without placeholder text`);
+    assert.equal(compiled, `<xsl:value-of select="${primary}"/>`,
+      `${token}: output the separate name field with one direct value-of instruction`);
     const paragraph = module.renderEmailBody(JSON.stringify([{ tag: 'p', children: [{ token }, { text: '\u00a0' }] }]), {});
-    assert(/^<xsl:if test="[^"]+"><p>/.test(paragraph)
-      && !paragraph.includes('<xsl:text>\u00a0</xsl:text>'),
-      `${token}: an absent name must remove its empty paragraph and trailing insert space`);
+    assert.equal(paragraph, `<p><xsl:value-of select="${primary}"/><xsl:text>\u00a0</xsl:text></p>`,
+      `${token}: names do not add automatic conditions or remove their surrounding spacing`);
     assert.equal(module.validateState({ loginMethod: 'saml', departmentEmail: 'ill@example.edu', emailBody: JSON.stringify([{ token }]) }), null,
       `${token}: a patron-name insert must count as email content`);
   }
@@ -600,41 +581,16 @@ async function validateDownloadLinkText(generator) {
   const letterType = 'document-delivery-notification-letter';
   const module = generator.window.letterModules[letterType];
   const markup = readQuestions(letterType);
-  const fields = controls(markup).filter(control => control.attributes.name);
-  const loginIndex = fields.findIndex(control => control.attributes.name === 'loginMethod');
-  const labelField = fields[loginIndex + 1];
-  assert.equal(labelField.attributes.name, 'downloadLinkText', 'The download-link text question must immediately follow the login method');
-  assert.equal(labelField.tag, 'input', 'Download link text must be editable in a text field');
-  assert.equal(labelField.attributes.value, 'View Digital Item', 'The initial link text must preserve the existing wording');
-  assert(markup.includes('What text should display for the download link?'), 'The new question must explain what the answer controls');
-
-  const state = {
-    letterType, loginMethod: 'saml', departmentEmail: 'ill@example.edu',
-    downloadLinkText: 'Read your document', emailBody: JSON.stringify([{ tag: 'p', children: [{ token: 'download-link' }] }])
-  };
-  assert.equal(module.validateState(state), null, 'A custom download link label must be accepted');
-  for (const downloadLinkText of ['', '  \n  ']) {
-    assert.deepEqual(plain(module.validateState({ ...state, downloadLinkText })).fields, ['downloadLinkText'],
-      'An empty label must ask the user to enter download-link text');
+  assert(!/name="(?:loginMethod|downloadLinkText|departmentEmail)"/.test(markup), 'Removed questions must not remain hidden form requirements');
+  for (const method of ['local','saml','cas']) {
+    const state={letterType,emailBody:JSON.stringify([{token:'download-link-'+method,linkText:'Read your document'}])};
+    assert.equal(module.validateState(state),null,'Email content requires no setup answers');
+    const code=await generator.getTemplateText(state);
+    assert(code.includes('Read your document') && code.includes('notification_data/download_url_'+method),'Link captions and destinations are controlled directly in the editor');
   }
-  const customLabel = 'Download & read <now> {copy} "today"';
-  const escapedLabel = 'Download &amp; read &lt;now&gt; {copy} &quot;today&quot;';
-  for (const loginMethod of ['local', 'saml', 'cas']) {
-    const xsl = await generator.getTemplateText({ ...state, loginMethod, downloadLinkText: customLabel });
-    assert(xsl.includes(`<xsl:text>${escapedLabel}</xsl:text></a>`),
-      `${loginMethod}: the selected link must show the entered label as escaped literal text`);
-    assert(xsl.includes(`<xsl:value-of select="notification_data/download_url_${loginMethod}"/>`),
-      `${loginMethod}: changing the label must preserve the selected login URL`);
-    assert(!xsl.includes('View Digital Item') && !xsl.includes('@@click_here@@'),
-      `${loginMethod}: the custom message must not retain the old link label`);
-    const legacy = await generator.getTemplateText({ ...state, loginMethod, emailBody: '', downloadLinkText: customLabel });
-    assert(legacy.includes(`<xsl:text>${escapedLabel}</xsl:text>`) && !legacy.includes('@@click_here@@'),
-      `${loginMethod}: the label answer must also apply to the supplied-template download links`);
-  }
-  const harness = createFormHarness();
-  harness.fill({ ...state, downloadLinkText: '  Read your document  ', metadataOptions: [], additionalPreventSpecificPodNames: [] });
-  assert.equal(loadGenerator(projectRoot, harness).readFormState().downloadLinkText, 'Read your document',
-    'The form must collect and trim the download-link text answer');
+  const email=module.renderEmailBody(JSON.stringify([{token:'department-email'}]),{});
+  assert.equal(email,'(Add Email Here)','An empty Email bubble outputs a placeholder instead of reading XML');
+  assert.equal(module.renderEmailBody(JSON.stringify([{token:'department-email',emailAddress:'help+ill@example.edu'}]),{}),'<a href="mailto:help+ill@example.edu">help+ill@example.edu</a>','The entered address supplies both the email text and destination');
 }
 
 async function validateEmailFormatting(generator) {
@@ -663,8 +619,8 @@ async function validateEmailFormatting(generator) {
   assert.deepEqual(declarations(compiled, 'span'), {
     color: '#123456', 'background-color': '#fff176', 'font-size': '24px'
   }, 'Text color, highlight, and font size must survive export as safe inline CSS');
-  assert(compiled.includes('<s><xsl:text>Old wording</xsl:text></s>')
-    && compiled.includes('<sup><xsl:text>2</xsl:text></sup>') && compiled.includes('<sub><xsl:text>n</xsl:text></sub>'),
+  assert(compiled.includes('<s>Old wording</s>')
+    && compiled.includes('<sup>2</sup>') && compiled.includes('<sub>n</sub>'),
   'Standard inline formatting must retain its semantic elements');
   for (const textAlign of ['left', 'center', 'right', 'justify']) {
     assert.equal(declarations(render([{ tag: 'p', style: { textAlign }, children: [{ text: 'Aligned text' }] }]), 'p')['text-align'], textAlign,
@@ -703,14 +659,14 @@ async function validateEmailFormatting(generator) {
   const styledMetadata = render([{ tag: 'p', style: { textAlign: 'center' }, children: [
     { tag: 'span', style: { color: '#003e7e' }, children: [{ token: 'isbn' }] }
   ] }]);
-  assert(styledMetadata.startsWith('<xsl:if test="') && declarations(styledMetadata, 'p')['text-align'] === 'center'
+  assert(!styledMetadata.includes('<xsl:if ') && declarations(styledMetadata, 'p')['text-align'] === 'center'
     && declarations(styledMetadata, 'span').color === '#003e7e',
-  'Formatting around metadata must retain its styles inside the existing empty-value guard');
+  'Formatting around metadata retains its styles without an automatic empty-value guard');
   const state = {
     letterType, loginMethod: 'saml', departmentEmail: 'ill@example.edu', downloadLinkText: 'View Digital Item', emailBody: JSON.stringify(body)
   };
   const xsl = await generator.getTemplateText(state);
-  assert(xsl.includes(compiled) && xsl.includes('<xsl:call-template name="lastFooter" />'),
+  assert(xsl.replace(/>\s+</g, '><').includes(compiled.replace(/>\s+</g, '><')) && /<xsl:call-template name="lastFooter"\s*\/>/.test(xsl),
     'The fully generated notification must include edited formatting and preserve its library footer');
 }
 
@@ -849,10 +805,44 @@ async function validateEmailTemplateRegions(generator) {
     'Editor-only Header and Footer bubbles must never be exported as email body content');
 }
 
+function validateXslFormatting(generator) {
+  const format = generator.window.EmailEditor.formatXsl;
+  const input = '<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:template match="/"><p><xsl:text>Hello </xsl:text><xsl:value-of select="notification_data/first_name"/><xsl:text> </xsl:text><xsl:value-of select="notification_data/last_name"/></p></xsl:template></xsl:stylesheet>';
+  const output = format(input);
+  assert(output.includes('\n  <xsl:template match="/">\n    <p>\n      <xsl:text>Hello </xsl:text>'), 'Generated XSL must use nested two-space indentation');
+  assert(output.includes('<xsl:text> </xsl:text>'), 'Formatting must preserve explicit greeting spaces');
+  assert.equal(format(output), output, 'Formatting must be stable when applied again');
+  for (const content of ['<p>Hello <strong>reader</strong>!</p>', '<p xml:space="preserve"> <strong>reader</strong> </p>', '<xsl:text>  \n  </xsl:text>', '<script><![CDATA[if (a < b) { call(); }]]></script>', '<xsl:if test="3 > 2"><p>Yes</p></xsl:if>']) {
+    const formatted = format('<root>' + content + '</root>');
+    if (!content.startsWith('<xsl:if')) assert(formatted.includes(content), 'Mixed content, preserved whitespace, and CDATA must remain intact');
+    else assert(formatted.includes('test="3 > 2"'), 'Greater-than signs in quoted attributes are not tag boundaries');
+  }
+  const declaration = '<?xml version="1.0"?><!DOCTYPE root [<!ENTITY greeting "hello > world">]><root><p>&greeting;</p></root>';
+  assert(format(declaration).includes('<!DOCTYPE root [<!ENTITY greeting "hello > world">]>'), 'XML declarations and internal DTDs must remain intact');
+  assert.equal(format('<root><p></root>'), '<root><p></root>', 'Malformed input must be returned intact');
+}
+
+function validateCleanEmailOutput(generator) {
+  const editor = generator.window.letterModules['document-delivery-notification-letter'];
+  const render = nodes => editor.renderEmailBody(JSON.stringify(nodes), {});
+  assert.equal(render([{tag:'p',children:[{text:'Hello '},{token:'patron-first-name'},{text:','}]}]), '<p>Hello <xsl:value-of select="notification_data/user_for_printing/first_name"/>,</p>', 'A simple greeting must compile to straightforward paragraph text and one XML value');
+  assert.equal(render([{tag:'p',children:[{label:'title'},{text:': '},{token:'item-title'}]}]), '<p>@@title@@: <xsl:value-of select="notification_data/phys_item_display/title"/></p>', 'Alma labels remain plain markers beside their XML values');
+  const conditional = render([{condition:{field:'item-title',operator:'notEmpty',value:''},children:[{tag:'p',children:[{token:'item-title'}]}]}]);
+  assert.equal(conditional, '<xsl:if test="normalize-space(notification_data/phys_item_display/title) != \'\'"><p><xsl:value-of select="notification_data/phys_item_display/title"/></p></xsl:if>', 'Explicit conditions use readable quotes and add no duplicate checks or helper variables');
+}
+
 async function run() {
   validateForms();
   const fixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
   const generator = loadGenerator();
+  validateXslFormatting(generator);
+  validateCleanEmailOutput(generator);
+  const delivery = generator.window.letterModules['document-delivery-notification-letter'];
+  const originalGetter = delivery.getUnchangedTemplate;
+  const untouchedXsl = '<?xml version="1.0"?>\r\n<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform">  <!-- original spacing -->\r\n</xsl:stylesheet>\r\n';
+  delivery.getUnchangedTemplate = () => untouchedXsl;
+  assert.equal(await generator.getTemplateText({letterType:'document-delivery-notification-letter'}), untouchedXsl, 'The final output path must preserve unchanged XSL exactly, including original formatting and line endings');
+  delivery.getUnchangedTemplate = originalGetter;
   await validateConditionReports(generator, fixture);
   await validateEmailBodyEditor(generator);
   validateEmailMetadata(generator);
@@ -870,20 +860,8 @@ async function run() {
       if (actual[kind] !== expectedOutput(generator, testCase)[kind]) failures.push(`${testCase.name}: ${kind} changed`);
     }
   }
-  for (const selectedMethod of ['local', 'saml', 'cas']) {
-    const xsl = await generator.getTemplateText({
-      letterType: 'document-delivery-notification-letter', loginMethod: selectedMethod,
-      departmentEmail: 'ill+books@example.edu'
-    });
-    for (const method of ['local', 'saml', 'cas']) {
-      assert.equal(xsl.includes(`@@for_${method}_users@@`), method === selectedMethod,
-        `${selectedMethod}: the generated email must include only its chosen login link`);
-    }
-    assert(xsl.includes(`<xsl:if test="notification_data/download_url_${selectedMethod} != ''"`),
-      `${selectedMethod}: the download heading must follow the chosen URL`);
-    assert(xsl.includes('<a href="mailto:ill+books@example.edu">ill+books@example.edu</a>'),
-      `${selectedMethod}: the department email must appear as a mail link`);
-  }
+  const original=await generator.getTemplateText({letterType:'document-delivery-notification-letter'});
+  for (const method of ['local','saml','cas']) assert(original.includes('notification_data/download_url_'+method),'An unchanged letter retains all original login sections');
   assert.equal(failures.length, 0, `Generated letter output must match the approved baseline:\n${failures.join('\n')}`);
   await validateFormState(fixture);
   console.log(`Behavior validation passed (${fixture.cases.length} configurations through both direct state and actual form controls, generated and preview XSL, all seven forms, module isolation, and two-column condition reports).`);
